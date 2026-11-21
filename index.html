@@ -157,6 +157,37 @@ header .top-actions{flex-wrap:nowrap}
 .jump button{flex:0 0 auto;font-size:.8rem;font-weight:800;padding:7px 11px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .card{scroll-margin-top:92px}
 .card h3 .h3-extra{margin-left:auto}
+
+/* secciones plegables */
+.card.fold > h3{cursor:pointer;user-select:none;margin-bottom:0}
+.card.fold.open > h3{margin-bottom:14px}
+.card.fold > h3 .foldcount{margin-left:auto;font-size:.78rem;font-weight:800;color:var(--muted);background:var(--soft);border-radius:999px;padding:3px 9px}
+.card.fold > h3 .foldcount:empty{display:none}
+.card.fold > h3 .foldarrow{margin-left:10px;color:var(--red);font-size:1.05rem;transition:transform .15s}
+.card.fold > h3 .foldcount + .foldarrow{margin-left:8px}
+.card.fold:not(.open) > h3 .foldarrow{transform:rotate(-90deg)}
+.card.fold:not(.open) > .foldbody{display:none}
+
+/* qué toca ahora */
+.nowcard{background:var(--ink);color:#fff;border-radius:20px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow)}
+.nowtag{font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
+.nowbig{display:flex;gap:11px;align-items:baseline;margin-top:5px}
+.nowbig .nowtime{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:900;color:#ffb3bb}
+.nowbig b{font-size:1.18rem;letter-spacing:-.01em;overflow-wrap:anywhere}
+.nowcard p{margin:7px 0 0;opacity:.8;font-size:.9rem;line-height:1.45}
+.nownext{margin-top:11px;padding-top:11px;border-top:1px solid rgba(255,255,255,.18);font-size:.85rem;opacity:.75}
+
+/* datos de transporte */
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 2px}
+.fact{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:4px 10px;font-size:.8rem;font-weight:800;white-space:nowrap}
+.fact i{font-style:normal}
+.reservation small.lead{display:block;margin-top:6px}
+details.mini{margin-top:6px}
+details.mini summary{font-size:.8rem;font-weight:800;color:var(--red);cursor:pointer;list-style:none}
+details.mini summary::-webkit-details-marker{display:none}
+details.mini summary::before{content:"⌄ "}
+details.mini[open] summary::before{content:"⌃ "}
+details.mini small{display:block;margin-top:7px}
 .btn.small{padding:6px 10px;font-size:.76rem}
 .btn.danger{color:var(--red);border-color:#ecc6ca}
 .btn.big{padding:12px 18px;font-size:.95rem}
@@ -374,6 +405,9 @@ select{max-width:100%}
 .more-list button .count{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;display:inline-grid;place-items:center}
 #addFab{position:fixed;right:16px;z-index:45;bottom:calc(86px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.8rem;line-height:1;box-shadow:0 8px 20px rgba(168,31,43,.35);display:none;place-items:center}
 @media(max-width:850px){
+  header h1{font-size:1.32rem}
+  .routeline{display:none}
+  .nowcard p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .only-mobile{display:flex!important}
   .only-desktop{display:none!important}
   .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -418,6 +452,7 @@ select{max-width:100%}
         <button id="fxPill" class="condition-pill fx-pill" data-action="open-fx">💱 —</button>
       </section>
       <section id="wxAlert" class="wx-alert" hidden></section>
+      <section id="nowCard" class="nowcard" hidden></section>
       <nav id="jump" class="jump" aria-label="Ir a"></nav>
       <div class="grid">
         <div>
@@ -426,29 +461,29 @@ select{max-width:100%}
             <div id="timeline" class="timeline"></div>
           </section>
 
-          <section id="routeCard" class="card" style="display:none">
+          <section id="routeCard" class="card" data-fold style="display:none">
             <h3>🗺️ Ruta del día</h3>
             <div id="routeList"></div>
           </section>
 
-          <section id="sec-do" class="card">
+          <section id="sec-do" class="card" data-fold>
             <h3>✨ Cosas que hacer</h3>
             <div id="activities"></div>
           </section>
 
-          <section id="sec-food" class="card">
+          <section id="sec-food" class="card" data-fold>
             <h3>🍜 Dónde comer</h3>
             <div id="restaurants"></div>
           </section>
         </div>
 
         <aside>
-          <section id="sec-move" class="card">
+          <section id="sec-move" class="card" data-fold>
             <h3>🚆 Cómo movernos</h3>
             <div id="transport"></div>
           </section>
 
-          <section id="sec-res" class="card">
+          <section id="sec-res" class="card" data-fold>
             <h3>🎟 Reservas y billetes</h3>
             <div id="reservations"></div>
             <div class="upload" style="margin-top:12px">
@@ -459,7 +494,7 @@ select{max-width:100%}
             <div id="docs"></div>
           </section>
 
-          <section id="sec-ours" class="card">
+          <section id="sec-ours" class="card" data-fold>
             <h3>📌 Añadido por nosotros</h3>
             <p id="oursNote" class="section-note"></p>
             <div id="ideas"></div>
@@ -470,7 +505,7 @@ select{max-width:100%}
             </form>
           </section>
 
-          <section id="sec-notes" class="card">
+          <section id="sec-notes" class="card" data-fold>
             <h3>📝 Notas del día <span id="noteStatus" class="muted h3-extra"></span></h3>
             <textarea id="notes" placeholder="Ideas, horarios, compras pendientes, qué nos gustó…"></textarea>
             <div class="muted" style="margin-top:6px">Se guarda solo mientras escribes.</div>
@@ -489,7 +524,7 @@ select{max-width:100%}
   <!-- ================= VISTA: FRASES ================= -->
   <div class="view" data-view="phrases" hidden><div id="phrasesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v32 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v33 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -642,7 +677,7 @@ const daysData = [
   ],
   transport:[
    ["KIX · Llegadas","Kansai-airport Station","Desde Terminal 1 seguir “Trains”. Cruzar el puente a la estación. Allí JR-WEST está señalizado en AZUL (Nankai es rojo). Para nuestro tren usar JR-WEST. Las máquinas normales para billetes/ICOCA son AZULES y tienen interfaz en inglés.","https://www.westjr.co.jp/global/en/travel/shopping/access/train.html","Guía oficial JR-WEST"],
-   ["KIX","JR Taisho Station","🚆 JR Kansai-Airport Rapid / 関空快速 · SIN TRANSBORDOS · ¥1.060 por persona (≈ 5,89 €). Horarios objetivo actuales: 13:32 → ~14:32 · 13:47 → ~14:47 · 14:02 → ~15:02. No reservar: cogemos el primero que nos cuadre. Estos horarios se volverán a comprobar cerca del viaje.","https://www.jorudan.co.jp/time/to/%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF_%E5%A4%A9%E7%8E%8B%E5%AF%BA/?r=%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E7%B7%9A","Ver horario"],
+   ["KIX","JR Taisho Station","🚆 JR Kansai-Airport Rapid / 関空快速 · SIN TRANSBORDOS · ¥1.060 por persona (≈ 5,89 €). Horarios objetivo actuales: 13:32 → ~14:32 · 13:47 → ~14:47 · 14:02 → ~15:02. No hace falta reservar: cogemos el primero que nos cuadre.","https://www.jorudan.co.jp/time/to/%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF_%E5%A4%A9%E7%8E%8B%E5%AF%BA/?r=%E9%96%A2%E8%A5%BF%E7%A9%BA%E6%B8%AF%E7%B7%9A","Ver horario"],
    ["JR Taisho","Hotel Sobial Osaka Dome","Bajarse exactamente en 大正 / TAISHO. El hotel está en 1-17-29 Sangenyahigashi y queda aproximadamente a 1 minuto andando desde la estación.","https://www.google.com/maps/search/?api=1&query=Hotel+Sobial+Osaka+Dome","Google Maps"],
    ["Hotel / Taisho (N11)","Dotonbori","🚇 Nagahori Tsurumi-ryokuchi Line dirección Kadoma-minami → Shinsaibashi (N15). 4 paradas · ~7 min · ¥190/persona (≈ 1,06 €). Frecuencia por la tarde: aprox. cada 4–7 min. Último metro actual de vuelta Shinsaibashi → Taisho: 00:23. Desde Shinsaibashi quedan ~10–12 min andando hasta Dotonbori.<br><br>Si no estamos cansados, podemos ir directamente andando desde el hotel y ver la ciudad por el camino: ~2,5–2,8 km.<br><strong>🚶 ANDANDO DESDE EL HOTEL: ~29–33 MIN</strong>","https://www.google.com/maps/dir/?api=1&origin=Hotel+Sobial+Osaka+Dome&destination=Dotonbori+Osaka&travelmode=walking","Ruta andando en Maps"]
   ],
@@ -805,7 +840,7 @@ const daysData = [
    ["Yakiniku Nikudoushi Kyoto Gion","Yakiniku de wagyu. Curso con sirloin ¥5.500/persona (≈ 30,56 €); opción especial pero bastante contenida de precio.","€€","maps","Yakiniku Nikudoushi Kyoto Gion","Cena","https://www.tablecheck.com/en/nikudoushi-kyotogion/reserve/experiences"],
    ["Kawaramachi / Pontocho","Plan flexible sin reserva: izakaya, yakitori, ramen o sushi por el centro.","€€","maps","Kawaramachi Kyoto restaurants","Cena"]
   ],
-  transport:[["Centro Kioto","Arashiyama","Cerraremos la ruta desde el hotel según JR/Hankyu y la hora de salida."],["Arashiyama","Nijo Castle","Hacer Nijo de vuelta hacia el centro. Cerraremos la combinación exacta cuando revisemos horarios de diciembre."]],
+  transport:[["Centro Kioto","Arashiyama","JR Sagano desde Kyoto Station hasta Saga-Arashiyama, ~15 min · ¥240. Alternativa: Hankyu hasta Arashiyama."],["Arashiyama","Nijo Castle","De vuelta hacia el centro. JR Sagano hasta Nijo Station, ~12 min · ¥200."]],
   reservations:[["🏨","Hotel Resol Trinity Kyoto","Última noche"],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"],["🧳","Envío de 2 maletas · Kioto → Takayama","Hotel Resol Trinity Kyoto → Takayama Ouan. Pedir en recepción y pagar en origen. Estimación actual: 2 maletas size 140 = ¥4.380 (≈ 24,33 €) · 2 maletas size 160 = ¥5.020 (≈ 27,89 €). Confirmar entrega para el 26; si no, enviarlas el 24.","https://www.kuronekoyamato.co.jp/ytc/en/send/services/takkyubin/","Yamato TA-Q-BIN"]]
  },
  {id:"2026-12-26",label:"Sáb 26",city:"Nara → Takayama",title:"Nara y traslado a Takayama",subtitle:"Cambio importante: vamos directos desde Nara, sin volver a Kioto",
@@ -819,7 +854,7 @@ const daysData = [
    ["11:25","Regreso hacia Kintetsu-Nara","Volver por el parque sin entretenernos demasiado."],
    ["11:50–12:30","Comida cerca de Kintetsu-Nara","Sí: la comida está incluida. Mejor comer cerca de la estación para tener el tren controlado."],
    ["12:40","Kintetsu-Nara Station","Baño / comprar agua-snack / estar listos para salir."],
-   ["~13:00","Nara → Nagoya","Conexión hacia Kintetsu-Nagoya. Cerraremos el tren exacto con horario de diciembre."],
+   ["~13:00","Nara → Nagoya","Kintetsu Hinotori vía Yamato-Yagi, ~2 h 20 min. Dos transbordos: Yamato-Saidaiji y Yamato-Yagi."],
    ["~16:00","Nagoya → Takayama","Limited Express Hida reservado."],
    ["~18:30","Takayama","Check-in, cena y onsen."]
   ],
@@ -836,7 +871,7 @@ const daysData = [
    ["Kamameshi Shizuka","Kamameshi japonés. Solo si el horario/cuando lleguemos permite comer sin prisas; si no, priorizar un local cercano a Kintetsu-Nara.","€€","maps","Kamameshi Shizuka Nara Park","Comida"],
    ["Takayama · Hida beef","La cena importante del día la movería a Takayama, al llegar.","€€€","maps","Hida beef Takayama","Cena"]
   ],
-  transport:[["Kioto","Nara","Salida temprana. Objetivo: estar en Kintetsu-Nara sobre 08:15. Al llegar, ruta circular a pie y comida al final junto a la estación."],["Nara","Nagoya","Ruta que cerraremos con horarios reales de diciembre."],["Nagoya","Takayama","Limited Express Hida; conviene reservar asiento."]],
+  transport:[["Kioto","Nara","Salida temprana. Objetivo: estar en Kintetsu-Nara sobre 08:15. Al llegar, ruta circular a pie y comida al final junto a la estación."],["Nara","Nagoya","🚆 Kintetsu Hinotori vía Yamato-Yagi · ~2 h 20 min · ¥4.550/persona. Dos transbordos: Yamato-Saidaiji y Yamato-Yagi. Es ¥1.900 más barato por cabeza que el shinkansen vía Kioto (¥6.450) a cambio de 50 min. Venta desde el 26 de noviembre a las 10:30 de Japón.","https://www.kintetsu.co.jp/foreign/english/hinotori/","Hinotori"],["Nagoya","Takayama","Limited Express Hida; conviene reservar asiento."]],
   reservations:[["🏨","Takayama Ouan","26–29 dic · 613 €"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"],["🚆","Nagoya → Takayama","PENDIENTE · reservar cuando se publiquen/cerremos horarios"]]
  },
  {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",
@@ -890,7 +925,7 @@ const daysData = [
    ["Shirakawa-go","Prioridad: comida caliente y sencilla sin perder el bus de vuelta.","€€","maps","Shirakawa-go restaurants","Comida"],
    ["Takayama al regreso","Cena final en la ciudad si queremos repetir Hida beef o izakaya.","€€","maps","Takayama Station restaurants","Cena"]
   ],
-  transport:[["Takayama","Shirakawa-go","Bus. En temporada alta/nieve conviene reservar; añadiremos enlace oficial y horas."],["Shirakawa-go","Takayama","Regreso en bus reservado."]],
+  transport:[["Takayama","Shirakawa-go","🚌 Nohi Bus desde la estación de autobuses de Takayama · ~50 min · ¥2.900/persona. Reserva obligatoria en los servicios marcados R. Objetivo: 07:50 → 08:40.","https://japanbusonline.com/en/CourseSearch/11900040002","Reservar bus"],["Shirakawa-go","Takayama","🚌 Mismo bus de vuelta · ~50 min · ¥2.900/persona. Objetivo: 15:45 → 16:35. Ida y vuelta sale ¥5.800 por persona.","https://japanbusonline.com/en/CourseSearch/11900040002","Reservar bus"]],
   reservations:[
    ["🚌","BUS POR LIBRE · Takayama ↔ Shirakawa-go","Opción recomendada si queremos verlo a nuestro ritmo. Tarifa actual: ¥2.800 por persona y trayecto (≈ 15,56 €). Objetivo actual: 07:50 Takayama → 08:40 Shirakawa-go · vuelta 15:45 → 16:35. Elegir servicios marcados R (reserva obligatoria).","https://japanbusonline.com/en/CourseSearch/11900040002","Reservar bus"],
    ["🗺️","TOUR OFICIAL · Shirakawa-go + Ainokura","Alternativa al bus por libre. 08:30–15:50 · ¥9.000/persona (≈ 50,00 €). Reserva requerida; se puede reservar hasta 3 meses antes según la página oficial.","https://japanbusonline.com/en/CourseDetail/index/12102010001","Reservar tour"],
@@ -976,10 +1011,10 @@ const daysData = [
    ["Paseo suave","No cargar el día: muchas cosas tendrán horarios especiales.","Flexible"]
   ],
   restaurants:[
-   ["Hotel / grandes complejos","Priorizaremos sitios con apertura de Año Nuevo confirmada.","€€€","maps","Tokyo restaurants open New Year's Day"],
+   ["Hotel / grandes complejos","El 1 de enero casi todo cierra. Los hoteles y los grandes complejos son lo que seguro abre.","€€€","maps","Tokyo restaurants open New Year's Day"],
    ["Takadanobaba","Plan B cerca del Airbnb; cadenas y zonas universitarias pueden dar más opciones.","€–€€","maps","Takadanobaba restaurants"]
   ],
-  transport:[["Tokio","Festivo","Rutas simples y margen extra. Confirmaremos horarios especiales de transporte."]],
+  transport:[["Tokio","Festivo","Festivo: el metro va con horario especial y menos frecuencia. Margen extra en todo."]],
   reservations:[["🍽️","Comida/cena 1 de enero","PENDIENTE · verificar apertura real"],["🏠","Airbnb Tokio","Noche 4 de 7"]]
  },
  {id:"2027-01-02",label:"Sáb 2",city:"Tokio",title:"Meiji Jingu → Harajuku → Shibuya",subtitle:"Santuario, moda, Omotesando y luces de Shibuya",
@@ -1045,7 +1080,7 @@ const daysData = [
   ],
   restaurants:[
    ["Azabudai Hills","Buen día para reservar comida allí y simplificar desplazamientos.","€€–€€€","maps","Azabudai Hills restaurants","Comida"],
-   ["Roppongi","Elegiremos la cena final según presupuesto: sushi, yakiniku o izakaya.","€€–€€€","maps","Roppongi restaurants Tokyo","Cena"]
+   ["Roppongi","Cena final: sushi, yakiniku o izakaya según presupuesto.","€€–€€€","maps","Roppongi restaurants Tokyo","Cena"]
   ],
   transport:[["Airbnb","Azabudai Hills","Metro; ruta exacta cuando tengamos hora de teamLab."]],
   reservations:[["🎨","teamLab Borderless","PENDIENTE · comprar entrada con hora"],["🍽️","Cena final","PENDIENTE"],["🏠","Airbnb Tokio","Última noche"]]
@@ -1657,6 +1692,95 @@ function goDay(id) {
 }
 const ext = (href, label, cls = "btn soft") => `<a class="${cls}" target="_blank" rel="noopener" href="${href}">${label}</a>`;
 
+/* ---------- secciones plegables ---------- */
+function setupFolds() {
+  document.querySelectorAll("[data-fold]").forEach(sec => {
+    if (sec.dataset.foldReady) return;
+    const h = sec.querySelector("h3");
+    if (!h) return;
+    const body = document.createElement("div");
+    body.className = "foldbody";
+    while (h.nextSibling) body.appendChild(h.nextSibling);
+    sec.appendChild(body);
+    h.insertAdjacentHTML("beforeend", '<span class="foldcount"></span><span class="foldarrow" aria-hidden="true">⌄</span>');
+    h.setAttribute("role", "button");
+    h.tabIndex = 0;
+    const toggle = () => { sec.classList.toggle("open"); h.setAttribute("aria-expanded", sec.classList.contains("open")); };
+    h.addEventListener("click", toggle);
+    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    sec.dataset.foldReady = "1";
+  });
+}
+
+function setFold(id, count, { hideIfEmpty = false, open = false } = {}) {
+  const sec = document.getElementById(id); if (!sec) return;
+  sec.classList.add("fold");
+  sec.classList.toggle("open", open);
+  const h = sec.querySelector("h3");
+  if (h) h.setAttribute("aria-expanded", open);
+  const c = sec.querySelector(".foldcount");
+  if (c) c.textContent = count ? String(count) : "";
+  if (hideIfEmpty) sec.style.display = count ? "block" : "none";
+}
+
+/* ---------- transporte: sacar los datos de la prosa ---------- */
+function transportFacts(raw) {
+  const t = String(raw).replace(/<[^>]+>/g, " ");
+  const out = [];
+  const stops = t.match(/(\d+)\s*paradas?/i);
+  const hrs = t.match(/(\d+)\s*h(?:oras?)?\s*(?:y\s*)?(\d{1,2})?\s*(?:min)?/i);
+  const mins = t.match(/~?\s*(\d+\s*(?:[–—-]\s*\d+)?)\s*min/i);
+  const yenM = t.match(/¥\s?([\d.,]+)/);
+  if (stops) out.push(["🚏", stops[1] + " paradas"]);
+  if (hrs) out.push(["⏱", hrs[2] ? `${hrs[1]} h ${hrs[2]} min` : `${hrs[1]} h`]);
+  else if (mins) out.push(["⏱", mins[1].replace(/\s/g, "") + " min"]);
+  if (yenM) out.push(["💴", "¥" + yenM[1]]);
+  return out;
+}
+
+function splitLead(raw) {
+  const str = String(raw);
+  const cut = str.search(/\.\s/);
+  if (cut < 0 || cut > 170) return [str, ""];
+  return [str.slice(0, cut + 1), str.slice(cut + 2).trim()];
+}
+
+function transportRow(t) {
+  const [lead, rest] = splitLead(t[2]);
+  const facts = transportFacts(t[2]);
+  const chips = facts.length ? `<div class="facts">${facts.map(f => `<span class="fact"><i>${f[0]}</i>${f[1]}</span>`).join("")}</div>` : "";
+  const more = rest ? `<details class="mini"><summary>Detalles</summary><small>${yen(rest)}</small></details>` : "";
+  const link = t[3] ? `<div class="actions">${ext(t[3], `↗ ${t[4] || "Abrir"}`)}</div>` : "";
+  return `<div class="reservation"><div class="emoji">🚉</div><div style="flex:1;min-width:0">
+    <b>${t[0]} → ${t[1]}</b>${chips}<small class="lead">${yen(lead)}</small>${more}${link}</div></div>`;
+}
+
+/* ---------- qué toca ahora ---------- */
+function renderNow(d) {
+  const box = document.getElementById("nowCard");
+  if (!box) return;
+  const now = new Date();
+  if (d.id !== todayId() || !d.timeline || !d.timeline.length) { box.hidden = true; return; }
+  const mins = now.getHours() * 60 + now.getMinutes();
+  const at = e => {
+    const m = String(e[0]).match(/(\d{1,2}):(\d{2})/);
+    return m ? +m[1] * 60 + +m[2] : null;
+  };
+  let cur = null, nxt = null;
+  d.timeline.forEach(e => {
+    const v = at(e); if (v === null) return;
+    if (v <= mins) cur = e; else if (!nxt) nxt = e;
+  });
+  if (!cur && !nxt) { box.hidden = true; return; }
+  const head = cur || nxt;
+  const label = cur ? "Ahora" : "Lo siguiente";
+  box.hidden = false;
+  box.innerHTML = `<div class="nowtag">${label}</div>
+    <div class="nowbig"><span class="nowtime">${head[0]}</span><b>${yen(head[1])}</b></div>
+    ${head[2] ? `<p>${yen(head[2])}</p>` : ""}
+    ${cur && nxt ? `<div class="nownext">Después · <b>${nxt[0]}</b> ${yen(nxt[1])}</div>` : ""}`;
+}
+
 function renderDay() {
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
@@ -1667,7 +1791,7 @@ function renderDay() {
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
       <button class="iconbtn" data-action="go-day" data-day="${next?.id || ""}" ${next ? "" : "disabled"} aria-label="Día siguiente">›</button>
     </div></div>`;
-  renderConditions(d); renderWeatherAlert(d); renderFx();
+  renderConditions(d); renderWeatherAlert(d); renderFx(); renderNow(d);
 
   $("#timeline").innerHTML = d.timeline.map(e => `<div class="event"><div class="time">${e[0]}</div><div class="rail"><div class="dot"></div></div><div><h4>${yen(e[1])}</h4><p>${yen(e[2])}</p></div></div>`).join("");
 
@@ -1688,12 +1812,20 @@ function renderDay() {
       `<div style="font-weight:900;margin:20px 0 12px;font-size:.92rem">🌙 Cena</div>${d.restaurants.filter(r => r[5] === "Cena").map(restaurantHtml).join("")}`;
   } else rest.innerHTML = d.restaurants.map(restaurantHtml).join("");
 
-  $("#transport").innerHTML = d.transport.map(t => `<div class="reservation"><div class="emoji">🚉</div><div><b>${t[0]} → ${t[1]}</b><small>${yen(t[2])}</small>${t[3] ? `<div class="actions">${ext(t[3], `↗ ${t[4] || "Abrir"}`)}</div>` : ""}</div></div>`).join("");
+  $("#transport").innerHTML = d.transport.map(transportRow).join("");
 
   const jumps = [["sec-plan", "🧭 Plan"], d.routes?.length && ["routeCard", "🗺️ Ruta"], ["sec-move", "🚆 Moverse"], ["sec-do", "✨ Qué hacer"], ["sec-food", "🍜 Comer"], ["sec-res", "🎟 Reservas"], ["sec-ours", "📌 Nuestro"], ["sec-notes", "📝 Notas"]].filter(Boolean);
   $("#jump").innerHTML = jumps.map(([id, l]) => `<button data-action="jump" data-target="${id}">${l}</button>`).join("");
 
   $("#notes").value = S.cols.notes[current]?.text || "";
+  setupFolds();
+  setFold("routeCard", d.routes?.length || 0, { hideIfEmpty: true });
+  setFold("sec-do", d.activities.length, { hideIfEmpty: true });
+  setFold("sec-food", d.restaurants.length, { hideIfEmpty: true });
+  setFold("sec-move", d.transport.length, { hideIfEmpty: true });
+  setFold("sec-res", d.reservations.length);
+  setFold("sec-ours", 0);
+  setFold("sec-notes", 0);
   renderDocs();
   renderDayDynamic();
 }
@@ -1719,6 +1851,12 @@ function renderDayDynamic() {
   $("#oursNote").textContent = syncReady() ? "Sitios, ideas o enlaces para este día. También aparecen en el otro móvil." : "Sitios, ideas o enlaces para este día.";
   $("#ideas").innerHTML = ideas.map(x => `<div class="reservation"><div class="emoji">📌</div><div style="flex:1;min-width:0"><b style="overflow-wrap:anywhere">${esc(x.title)}</b>${x.note ? `<small style="overflow-wrap:anywhere">${esc(x.note)}</small>` : ""}<div class="actions">${x.url ? ext(esc(x.url), "↗ Abrir enlace") : ext(mapsLink(x.title), "📍 Buscar en Maps")}<button class="btn" data-action="delete-idea" data-id="${esc(x.id)}">Quitar</button></div></div></div>`).join("");
 
+  const pend = d.reservations.filter(r => isPendingRes(r) && !S.cols.checks[resKey(d.id, r)]?.done).length;
+  setFold("sec-res", d.reservations.length, { open: document.getElementById("sec-res")?.classList.contains("open") });
+  const c = document.querySelector("#sec-res .foldcount");
+  if (c) c.textContent = pend ? `${d.reservations.length} · ${pend} sin hacer` : String(d.reservations.length || "");
+  const io_ = document.querySelector("#sec-ours .foldcount");
+  if (io_) io_.textContent = ideas.length ? String(ideas.length) : "";
   syncNotesField();
 }
 
@@ -2251,7 +2389,11 @@ document.addEventListener("click", ev => {
       if (el.closest("dialog")) el.closest("dialog").close();
       if (view !== "day") setView("day");
       goDay(el.dataset.day); break;
-    case "jump": document.getElementById(el.dataset.target)?.scrollIntoView({ behavior: "smooth", block: "start" }); break;
+    case "jump": {
+      const sec = document.getElementById(el.dataset.target);
+      if (sec) { sec.classList.add("open"); sec.querySelector("h3")?.setAttribute("aria-expanded", "true"); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      break;
+    }
     case "add-expense": openExpense(); break;
     case "edit-expense": openExpense(id); break;
     case "delete-expense":

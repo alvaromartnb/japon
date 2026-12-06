@@ -528,7 +528,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v36 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v37 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -645,7 +645,7 @@ const daysData = [
    ["06:20","Llegada a Shanghái PVG","Escala de 2 h 35 min."],
    ["08:55","PVG → KIX · MU225","China Eastern · 2 h 15 min · 2 asientos seleccionados."],
    ["12:10","Llegada a Kansai KIX","Inmigración + maletas. Después ir a Terminal 1 / estación JR-WEST siguiendo los carteles “Trains”."],
-   ["12:50–13:20","ICOCA + internet","En la estación: buscar JR-WEST en AZUL y las máquinas azules con logo ICOCA. Comprar 1 ICOCA por persona. Si usamos eSIM Sakura Mobile, activarla aquí."],
+   ["12:50–13:20","ICOCA + internet","En la estación: buscar JR-WEST en AZUL y las máquinas azules con logo ICOCA. Comprar 1 ICOCA por persona. Las eSIM de Ubigi se activan solas al aterrizar si las dejamos instaladas desde casa."],
    ["13:32 / 13:47 / 14:02","Trenes objetivo","JR Kansai-Airport Rapid (関空快速) hacia Osaka/Kyobashi. Sin transbordos. Elegir el primero que podamos coger sin correr."],
    ["14:32–15:02","Bajarse en TAISHO","Parada: JR Taisho Station (大正駅). Precio: ¥1.060 por persona (≈ 5,89 €). El hotel está a ~1 min andando."],
    ["15:00","Hotel Sobial Osaka Dome","Check-in. Si tenemos hambre: takoyaki, udon o ramen cerca de Taisho antes de ir al centro."],
@@ -663,7 +663,7 @@ const daysData = [
   ],
   activities:[
    ["Comprar ICOCA","Máquinas azules de JR-WEST junto a los tornos, con el logo ICOCA. English → Purchase ICOCA. ¥2.000 en efectivo: ¥1.500 de saldo y ¥500 de depósito.","Importante"],
-   ["Internet para todo el viaje","2 eSIM Sakura Mobile Unlimited de 16 días, una por móvil. Se compran online antes de salir; el enlace está en Reservas. Activarlas al llegar.","Importante"],
+   ["Internet para todo el viaje","2 eSIM de Ubigi, 25 GB cada una, una por móvil. Red NTT Docomo + KDDI, la que mejor cubre la montaña. Se compran online antes de salir y se instalan en casa.","Importante"],
    ["Kuromon Ichiba","Mercado cubierto de 190 años, unos 150 puestos de marisco, wagyu y fruta que se comen allí mismo de pie. CIERRA A LAS 17:00.","Imprescindible"],
    ["Dotonbori","El canal con los neones gigantes y el corredor de Glico. Mejor de noche.","Imprescindible"],
    ["Hozenji Yokocho","Callejón de piedra con farolillos a un minuto del bullicio, con una estatua cubierta de musgo a la que se echa agua al rezar.","Corto"],
@@ -689,8 +689,7 @@ const daysData = [
    ["🏨","Hotel Sobial Osaka Dome","21–23 dic · 91 € · reserva confirmada","https://www.google.com/maps/search/?api=1&query=Hotel+Sobial+Osaka+Dome","Google Maps"],["♨️","Baño público · Hotel Sobial Osaka Dome","3F hombres / 2F mujeres · 15:00–01:00 y 05:00–09:00.","https://sobial.jp/facilities/index.html","Web oficial"],
    ["✈️","Vuelo MU225","PVG 08:55 → KIX 12:10 · localizador PJ1HKT"],
    ["💱","Cambiar efectivo al llegar · KIX","KIX CURRENCY EXCHANGE · Terminal 1, planta 1, zona de llegadas internacionales norte. Dirección: 1 Senshukukokita, Izumisano, Osaka 549-0001, Japan. Horario actual: 06:15–23:00.","https://www.google.com/maps/search/?api=1&query=KIX+CURRENCY+EXCHANGE+International+Arrival+Area+1F+North+Shop","Abrir en Google Maps"],
-   ["📶","COMPRAR eSIM · Sakura Mobile Unlimited","Comprar 2 × plan de 16 días, una por móvil. Datos 5G ilimitados; seleccionar las fechas del viaje al comprar. Revisar compatibilidad antes del pago.","https://www.sakuramobile.jp/travel/esim/","Comprar eSIM oficial"],
-   ["📱","Alternativa SIM física","Sakura Mobile ofrece SIM Unlimited y recogida en aeropuerto. Para cubrir todo el viaje habría que escoger 21 días y pedirla antes. En KIX T1 1F hay mostrador Sakura Mobile 06:00–23:00.","https://www.sakuramobile.jp/travel/sim/","Ver SIM física"]
+   ["📶","COMPRAR eSIM · Ubigi 25 GB","2 × plan de 25 GB / 30 días, una por móvil. Unos 28 € cada una. Red NTT Docomo + KDDI, que es la que mejor llega a Takayama y Shirakawa-go. Llega un QR al correo: instalarlo en casa y activar al aterrizar. Permite compartir datos sin límite.","https://cellulardata.ubigi.com/esim-japan/","Comprar en Ubigi"]
   ]
  },
  {id:"2026-12-22",label:"Mar 22",city:"Osaka",title:"Castillo y norte de Osaka",subtitle:"Castillo · santuario · la arcada más larga de Japón · Nakazakicho · mirador de noche",
@@ -1172,13 +1171,14 @@ const BUY_DATES = [
   why:"<b>El que más riesgo tiene de llenarse.</b> Sale a la venta exactamente un mes antes, a las 10:00 de Japón = las 02:00 de la madrugada aquí. Es sábado, principio de temporada de esquí y el Hida es un tren corto, de pocos vagones."},
  {key:"buy-tren29", open:"2026-11-29", hour:"02:00", day:"2026-12-29", what:"Reservar Hida 11 + Kagayaki 512",
   why:"También a las 10:00 de Japón = 02:00 aquí. Vamos en dirección contraria a la salida masiva de Tokio, así que hay más margen que el día 26, pero del 28 de diciembre al 6 de enero los expresos suelen ser <b>todo asiento reservado</b>: sin reserva no se puede subir ni de pie."},
- {key:"buy-airhelp", open:"2026-12-15", day:"2026-12-20", what:"Dar de alta los 4 vuelos en AirHelp",
-  why:"Va incluido en el seguro, pero <b>solo funciona si el vuelo está registrado al menos 24 h antes de salir</b>. Son los cuatro tramos: MU710, MU225, FM896 y MU709. Si luego cancelan o se retrasan más de 3 horas, reclaman ellos y te quedas el 100 %.",
+ {key:"buy-airhelp", open:"2026-12-06", day:"2026-12-20", what:"Dar de alta los vuelos en AirHelp",
+  why:"Se puede hacer ya y conviene. Va incluido en el seguro, pero <b>solo cubre los vuelos añadidos al menos 48 h antes de salir</b>. Si los cuatro tramos (MU710, MU225, FM896, MU709) van en la misma reserva, se añaden de una vez. <b>Cada uno necesita su propia cuenta</b>: la de Álvaro no cubre a Violeta. Cubre retraso de 3 h o más a la llegada, cancelación dentro de los 28 días previos y desvío.",
   link:"https://www.airhelp.com/es/", linkText:"AirHelp"},
  {key:"buy-icoca", open:"2026-12-06", day:"2026-12-20", what:"Crear la ICOCA en el movil (Alvaro y Vio)",
   why:"Se hace en 5 minutos desde Cartera del iPhone y no caduca, asi que mejor hecho en casa que en el aeropuerto con prisa. Cada uno la suya. Se puede recargar alli con la tarjeta y lo que sobre se puede pedir de vuelta en una ventanilla de JR West (¥220 de gestion)."},
- {key:"buy-esim", open:"2026-12-05", day:"2026-12-21", what:"Comprar las dos eSIM de Sakura Mobile",
-  why:"Sin prisa, pero mejor tenerlas instaladas y probadas unos días antes de volar, no en el aeropuerto."},
+ {key:"buy-esim", open:"2026-12-05", day:"2026-12-21", what:"Comprar las dos eSIM de Ubigi · 25 GB",
+  why:"Red <b>NTT Docomo + KDDI</b>, que es la que mejor llega a Takayama y Shirakawa-go. Unos 28 € cada una, ~57 € las dos: la mitad que Sakura Mobile. No hace falta pasaporte ni papeleo, llega un QR al correo. Instalarlas y activarlas unos días antes de volar, no en el aeropuerto.",
+  link:"https://cellulardata.ubigi.com/esim-japan/", linkText:"Ubigi Japón"},
  {key:"buy-vjw", open:"2026-12-13", day:"2026-12-20", what:"Rellenar Visit Japan Web y guardar los QR",
   why:"Inmigración y aduanas, los dos, y para los dos. Guardar captura de pantalla por si al aterrizar no hay cobertura.",
   link:"https://www.vjw.digital.go.jp/", linkText:"Visit Japan Web"}

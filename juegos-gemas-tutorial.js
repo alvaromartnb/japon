@@ -10,6 +10,18 @@
   const COLS = ["d", "s", "e", "r", "o"];
   const ALLT = [...COLS, "p", "g"];
 
+  /* El CSS del motor pone display:block a todos los <b> de la burbuja, que
+     parte en dos las negritas del texto. Lo acotamos solo al título. */
+  (() => {
+    if (document.getElementById("gqTutCSS")) return;
+    const s = document.createElement("style");
+    s.id = "gqTutCSS";
+    s.textContent = `.gqtut p b{display:inline;font-size:inherit;margin:0}
+      .gqtut p{margin:0}
+      .gqtut > b{display:block}`;
+    document.head.appendChild(s);
+  })();
+
   /* ---- mínimos duplicados del motor (no exportados) ---- */
   const totalTok = p => ALLT.reduce((a, c) => a + (p.tok[c] || 0), 0);
   const emptyPlayer = () => ({
@@ -128,6 +140,7 @@
       title: "Comprar una carta",
       body: "Las cartas se pagan con fichas. Tienes 3 rubíes: compra la del <b>nivel 1 que cuesta 3 rubíes</b> y da una corona. Tócala y dale a «Comprar».",
       msg: "Busca en el nivel 1 la carta con tres círculos rojos.",
+      look: "lv1",
       need: st => st.pl.A.cards.length >= 1,
       done: "Las fichas que pagas vuelven a la bolsa. Te has llevado tu primera corona 👑.",
       skip(st) {
@@ -139,6 +152,7 @@
       title: "Las bonificaciones mandan",
       body: "Esa carta te dio una <b>bonificación de zafiro</b>: cuenta como un zafiro fijo en cada compra, para siempre. Ahora compra la de <b>2 zafiros y 1 diamante</b>: solo tienes 1 zafiro, y aun así te llega.",
       msg: "La bonificación te descuenta un zafiro del precio.",
+      look: "lv1",
       need: st => st.pl.A.cards.length >= 2,
       done: "Esa es la bola de nieve del juego: cada carta abarata las siguientes.",
       skip(st) {
@@ -150,6 +164,7 @@
       title: "El oro y las reservas",
       body: "Si una carta se te escapa, <b>resérvala</b>: coges una ficha de oro y la guardas para ti. El oro vale por <b>cualquier gema</b>. Toca una carta del nivel 3 y dale a «Reservar + oro».",
       msg: "Nivel 3, la fila de arriba de las cartas.",
+      look: "lv3",
       need: st => st.pl.A.res.length >= 1,
       done: "Ya es tuya: nadie te la puede quitar. Puedes tener 3 reservadas como mucho.",
       skip(st) {
@@ -163,6 +178,7 @@
       title: "Gastar un privilegio",
       body: "Te he dado uno para que lo pruebes. Un privilegio es <b>una ficha gratis</b> fuera de turno. Dale a «Gastar privilegio» y toca la ficha que quieras.",
       msg: "El botón está debajo del tablero.",
+      look: "priv",
       setup(st) { if (st.privPool > 0) { st.privPool--; st.pl.A.priv++; } else st.pl.A.priv++; },
       need: st => st.pl.A.priv === 0,
       done: "Gratis y sin gastar el turno. El privilegio vuelve al montón central."
@@ -170,7 +186,8 @@
     {
       title: "Coronas y realeza",
       body: "Cada corona 👑 cuenta. Al llegar a <b>3 coronas</b> te llevas una carta de realeza, y otra al llegar a <b>6</b>. Son 3 de prestigio cada una, más su habilidad.",
-      msg: "Las cuatro cartas de realeza son las del recuadro beige."
+      msg: "Las cuatro cartas de realeza son las del recuadro beige.",
+      look: "royal"
     },
     {
       title: "Ya sabes jugar",
@@ -246,12 +263,26 @@
       enter();
     }
 
+    // Lleva la vista a lo que toca mirar: las cartas quedan debajo de la burbuja.
+    function lookAt(where) {
+      if (!where) { api.host.scrollTop = 0; return; }
+      const rows = api.host.querySelectorAll(".gqrow");   // se pintan 3, 2 y 1
+      const target = where === "lv3" ? rows[0]
+        : where === "lv1" ? rows[2]
+          : where === "priv" ? api.host.querySelector(".gqpriv")
+            : where === "royal" ? api.host.querySelector(".gqroy") : null;
+      if (!target) return;
+      const top = target.offsetTop - 90;
+      api.host.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
     function enter() {
       const s = step();
       if (s.setup) s.setup(api.st);
       api.st.sel = []; api.st.pend = null; api.st.t = "A";
       api.st.msg = s.msg || "";
       repaint();
+      lookAt(s.look);
       bubbleAsk();
     }
 

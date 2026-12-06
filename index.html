@@ -528,7 +528,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v37 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v38 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1171,9 +1171,6 @@ const BUY_DATES = [
   why:"<b>El que más riesgo tiene de llenarse.</b> Sale a la venta exactamente un mes antes, a las 10:00 de Japón = las 02:00 de la madrugada aquí. Es sábado, principio de temporada de esquí y el Hida es un tren corto, de pocos vagones."},
  {key:"buy-tren29", open:"2026-11-29", hour:"02:00", day:"2026-12-29", what:"Reservar Hida 11 + Kagayaki 512",
   why:"También a las 10:00 de Japón = 02:00 aquí. Vamos en dirección contraria a la salida masiva de Tokio, así que hay más margen que el día 26, pero del 28 de diciembre al 6 de enero los expresos suelen ser <b>todo asiento reservado</b>: sin reserva no se puede subir ni de pie."},
- {key:"buy-airhelp", open:"2026-12-06", day:"2026-12-20", what:"Dar de alta los vuelos en AirHelp",
-  why:"Se puede hacer ya y conviene. Va incluido en el seguro, pero <b>solo cubre los vuelos añadidos al menos 48 h antes de salir</b>. Si los cuatro tramos (MU710, MU225, FM896, MU709) van en la misma reserva, se añaden de una vez. <b>Cada uno necesita su propia cuenta</b>: la de Álvaro no cubre a Violeta. Cubre retraso de 3 h o más a la llegada, cancelación dentro de los 28 días previos y desvío.",
-  link:"https://www.airhelp.com/es/", linkText:"AirHelp"},
  {key:"buy-icoca", open:"2026-12-06", day:"2026-12-20", what:"Crear la ICOCA en el movil (Alvaro y Vio)",
   why:"Se hace en 5 minutos desde Cartera del iPhone y no caduca, asi que mejor hecho en casa que en el aeropuerto con prisa. Cada uno la suya. Se puede recargar alli con la tarjeta y lo que sobre se puede pedir de vuelta en una ventanilla de JR West (¥220 de gestion)."},
  {key:"buy-esim", open:"2026-12-05", day:"2026-12-21", what:"Comprar las dos eSIM de Ubigi · 25 GB",
@@ -2069,10 +2066,13 @@ function seguroCard() {
     </details>
     <details class="dets">
       <summary>Si China Eastern cancela o retrasa un vuelo</summary>
-      <p class="section-note">Con el seguro contrataste <b>AirHelp Plus</b> (los 4 € del final). Reclama por ti las compensaciones de vuelos cancelados o con más de 3 horas de retraso.</p>
-      <p class="section-note"><b>Hay que dar de alta cada vuelo en AirHelp al menos 24 h antes de que salga</b>, o no entra. Y si pasa algo, avisar en los 7 días siguientes.</p>
-      <p class="section-note">Además, el vuelo <b>Madrid → Shanghái</b> sale de la UE, así que el reglamento europeo obliga a China Eastern a reubicarte o devolverte el dinero, y a pagarte hotel y comidas. A la vuelta no aplica, porque sale de Japón con aerolínea no europea.</p>
-      <div class="actions"><a class="btn soft small" target="_blank" rel="noopener" href="https://www.airhelp.com/es/">↗ AirHelp</a></div>
+      <p class="section-note"><b>No hay que dar de alta nada por adelantado.</b> El servicio AirHelp que pagaste con la póliza (los 4 € del final) es un <b>servicio de reclamación</b>: solo se usa cuando ya ha pasado algo. No hay cuenta que crear ni vuelos que registrar antes de salir.</p>
+      <p class="section-note">Si un vuelo llega con <b>más de 3 horas de retraso</b>, lo <b>cancelan con menos de 14 días</b> de aviso o <b>pierdes un enlace</b>, abres la reclamación en el enlace de abajo y AirHelp reclama a la aerolínea en tu nombre. Hasta <b>600 €</b> por persona y sin comisión, porque ya va pagado en la póliza.</p>
+      <p class="section-note">No entra si la causa es el <b>tiempo</b>, una <b>huelga del aeropuerto o de los controladores</b> o motivos de seguridad: solo cuando la culpa es de la aerolínea. Para la pérdida de enlace, los vuelos tienen que ir <b>en la misma reserva</b>.</p>
+      <p class="section-note">Aparte de AirHelp, la propia póliza paga <b>200 € por retraso de salida</b> (50 € cada 6 horas) y <b>150 € por pérdida de enlace</b>. Eso se reclama a Heymondo, no a AirHelp, y son cosas distintas que se pueden cobrar las dos.</p>
+      <p class="section-note">El vuelo <b>Madrid → Shanghái</b> sale de la UE, así que el reglamento europeo obliga además a China Eastern a reubicarte o devolverte el dinero y a pagarte hotel y comidas. A la vuelta eso no aplica, porque sale de Japón con aerolínea no europea.</p>
+      <p class="section-note"><b>Guarda las tarjetas de embarque y el justificante del retraso.</b> Sin eso no se puede reclamar.</p>
+      <div class="actions"><a class="btn soft small" target="_blank" rel="noopener" href="https://funnel.airhelp.com/claims/new/trip-details?lang=es&amp;referrer=&amp;partner=heymondo">↗ Abrir una reclamación</a></div>
     </details>
   </section>`;
 }

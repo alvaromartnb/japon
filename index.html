@@ -191,6 +191,13 @@ details.mini small{display:block;margin-top:7px}
 .btn.small{padding:6px 10px;font-size:.76rem}
 .btn.danger{color:var(--red);border-color:#ecc6ca}
 .btn.big{padding:12px 18px;font-size:.95rem}
+    .malrow{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line)}
+    .malrow:first-of-type{border-top:0}
+    .malrow>div{flex:1;min-width:0}
+    .malrow b{display:block;font-size:.93rem;font-weight:750;overflow-wrap:anywhere}
+    .malrow small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.35}
+    .malrow.done-row b{text-decoration:line-through;opacity:.5}
+    .malrow.done-row small{opacity:.45}
 
 /* gastos */
 .expense-list{gap:6px}
@@ -528,7 +535,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v38 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v39 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -617,9 +624,11 @@ const PREPAID = [
   { concept: "Hotel Sobial Osaka Dome", detail: "21–23 dic · 2 noches", nights: 2, category: "alojamiento", amount: 91, day: "2026-12-21" },
   { concept: "Hotel Resol Trinity Kyoto", detail: "23–26 dic · 3 noches", nights: 3, category: "alojamiento", amount: 162, day: "2026-12-23" },
   { concept: "Takayama Ouan", detail: "26–29 dic · 3 noches", nights: 3, category: "alojamiento", amount: 613, day: "2026-12-26" },
-  { concept: "Airbnb Tokio", detail: "29 dic–5 ene · 7 noches", nights: 7, category: "alojamiento", amount: 510, day: "2026-12-29" }
+  { concept: "Airbnb Tokio", detail: "29 dic–5 ene · 7 noches", nights: 7, category: "alojamiento", amount: 510, day: "2026-12-29" },
+  { concept: "Seguro de viaje Heymondo", detail: "Póliza 2608953 · 2 personas · con anulación · incluye el servicio AirHelp", category: "otros", amount: 192, day: "2026-12-20" },
+  { concept: "Bus Takayama ↔ Shirakawa-go", detail: "28 dic · ida 07:20 y vuelta 15:45 · 2 personas · ¥11.600", category: "transporte", amount: 64.44, day: "2026-12-28" }
 ];
-const BASE_COST = PREPAID.reduce((a, x) => a + x.amount, 0); // 3.605,22 €
+const BASE_COST = PREPAID.reduce((a, x) => a + x.amount, 0);
 const PEOPLE = 2;                // para el cálculo "por persona"
 const FALLBACK_JPY = 180;        // yenes por euro si aún no hay tipo online
 
@@ -2133,6 +2142,120 @@ function openDocView(id) {
 }
 let docViewing = null;
 
+/* =====================================================================
+   MALETA · lista de equipaje compartida
+   ===================================================================== */
+const MALETA = [
+  ["🛂", "Documentos y dinero", [
+    ["Pasaporte", "Que caduque después de junio de 2027"],
+    ["Foto del pasaporte en el móvil", "Por si lo pierdes"],
+    ["QR de Visit Japan Web", "Ya están guardados en Documentos"],
+    ["Tarjetas de crédito y débito", "Avisar al banco de que viajáis"],
+    ["Algo de efectivo en yenes", "Para el primer día: taquillas y puestos pequeños solo cogen monedas"],
+    ["Nº de póliza del seguro", "2608953 · +34 913 536 323"],
+    ["E-tickets del bus de Shirakawa-go", "Impresos además del móvil"],
+    ["DNI", "Para el aeropuerto de Madrid"]
+  ]],
+  ["🔌", "Electrónica", [
+    ["Cargador del móvil", ""],
+    ["Adaptador de enchufe tipo A", "Japón usa clavija plana de dos patillas. El nuestro no entra"],
+    ["Power bank con sello 3C", "Sin el sello impreso te la quitan en Shanghái"],
+    ["Cables de sobra", "Uno se rompe siempre"],
+    ["Regleta pequeña o ladrón", "Los hoteles japoneses tienen pocos enchufes y vais dos"],
+    ["Auriculares", ""],
+    ["Cámara, cargador y tarjeta", ""],
+    ["eSIM instalada antes de salir", "Ubigi, instalada en casa y activada al aterrizar"]
+  ]],
+  ["🧥", "Ropa de frío", [
+    ["Abrigo de invierno impermeable", "Takayama y Shirakawa-go bajan de cero y nieva"],
+    ["Chubasquero o capa fina", "Para llevar encima sin ocupar"],
+    ["Paraguas plegable", "O comprarlo allí: en cualquier konbini valen ¥700"],
+    ["Gorro", ""],
+    ["Guantes", ""],
+    ["Bufanda", ""],
+    ["Ropa térmica", "Si no, Heattech de Uniqlo allí, que es barato y hay en todas partes"],
+    ["Jerseys o forro polar", ""],
+    ["Calcetines gruesos", ""],
+    ["Pantalones cómodos", ""],
+    ["Pijama", ""],
+    ["Ropa interior", ""],
+    ["Bolsa para la ropa sucia", ""]
+  ]],
+  ["👟", "Calzado", [
+    ["Zapatos impermeables con buena suela", "Shirakawa-go es nieve pisada y hielo"],
+    ["Zapatillas cómodas", "Vais a andar 15–20 km algunos días"],
+    ["Calcetines sin agujeros", "En templos y ryokan te descalzas y se ve todo"]
+  ]],
+  ["🧴", "Aseo y botiquín", [
+    ["Neceser", "Los hoteles dan champú, gel y cepillo"],
+    ["Medicación habitual", "Con la receta, por si la piden en la aduana"],
+    ["Ibuprofeno y paracetamol", "Allí hay que ir a farmacia y es un lío"],
+    ["Tiritas y algo para rozaduras", "Con tanto andar salen"],
+    ["Protector labial y crema", "El invierno japonés reseca mucho"],
+    ["Pañuelos de papel", "Muchos baños públicos no tienen papel"],
+    ["Toallita de mano", "Casi ningún baño tiene secamanos: allí la lleva todo el mundo"],
+    ["Mascarillas", "Si te resfrías, allí se usan"]
+  ]],
+  ["✈️", "Para el avión", [
+    ["Almohada de cuello", "Son 17 horas con la escala"],
+    ["Antifaz y tapones", ""],
+    ["Cambio de ropa en la mochila", "Por si la maleta se retrasa"],
+    ["Medicación en el equipaje de mano", "Nunca en la bodega"],
+    ["Series y música descargadas", "En el avión no hay datos"],
+    ["Algo de comer", "La escala en Shanghái es larga"]
+  ]],
+  ["🧳", "Maleta y varios", [
+    ["Bolsas de vacío de Daiso", "O comprarlas allí el primer día"],
+    ["Bolsa plegable extra", "Para lo que compréis a la vuelta"],
+    ["Candado", ""],
+    ["Botella reutilizable", "Hay fuentes y máquinas por todas partes"],
+    ["Bolsita para la basura", "En Japón casi no hay papeleras en la calle"]
+  ]]
+];
+
+const malKey = t => "mal-" + String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44);
+const malExtra = () => Object.entries(S.cols.checks || {})
+  .filter(([k, v]) => k.startsWith("malx-") && v && v.text)
+  .map(([id, v]) => ({ id, ...v }))
+  .sort((a, b) => (a.at || 0) - (b.at || 0));
+
+function maletaCard() {
+  const isDone = k => !!(S.cols.checks[k] && S.cols.checks[k].done);
+  const extra = malExtra();
+  let total = extra.length, done = extra.filter(x => x.done).length;
+  MALETA.forEach(([, , items]) => items.forEach(([t]) => { total++; if (isDone(malKey(t))) done++; }));
+
+  const row = (key, text, note, delId) => `<div class="malrow${isDone(key) ? " done-row" : ""}">
+      <button class="check${isDone(key) ? " on" : ""}" data-action="toggle-check" data-key="${key}" aria-pressed="${isDone(key)}" aria-label="Marcar">${isDone(key) ? "✓" : ""}</button>
+      <div><b>${esc(text)}</b>${note ? `<small>${note}</small>` : ""}</div>
+      ${delId ? `<button class="btn small" data-action="delete-mal" data-id="${esc(delId)}">Quitar</button>` : ""}
+    </div>`;
+
+  const groups = MALETA.map(([em, name, items]) => {
+    const d = items.filter(([t]) => isDone(malKey(t))).length;
+    return `<details class="dets"${d < items.length ? " open" : ""}>
+      <summary>${em} ${esc(name)} · ${d}/${items.length}</summary>
+      ${items.map(([t, n]) => row(malKey(t), t, n)).join("")}
+    </details>`;
+  }).join("");
+
+  return `<section class="card">
+    <h3>🧳 La maleta</h3>
+    <p class="section-note">Marcad lo que ya esté metido. Se sincroniza, así que lo que marque uno lo ve el otro.</p>
+    <div><b>${done} de ${total}</b> <span class="muted">metidos</span></div>
+    <div class="progress"><b style="width:${total ? (done / total * 100).toFixed(1) : 0}%"></b></div>
+    ${groups}
+    <details class="dets"${extra.length ? " open" : ""}>
+      <summary>➕ Lo que añadáis vosotros · ${extra.filter(x => x.done).length}/${extra.length}</summary>
+      ${extra.map(x => row(x.id, x.text, "", x.id)).join("") || `<div class="empty">De momento nada.</div>`}
+    </details>
+    <form id="maletaForm" class="inline-form" autocomplete="off" style="margin-top:12px">
+      <input name="mtext" placeholder="Añadir algo a la maleta" required maxlength="80">
+      <button class="btn red">Añadir</button>
+    </form>
+  </section>`;
+}
+
 function renderTodo() {
   const auto = autoPending(), custom = tasksArr();
   const total = auto.length + custom.length;
@@ -2156,6 +2279,7 @@ function renderTodo() {
             <button class="btn red">Añadir</button>
           </form>
         </section>
+        ${maletaCard()}
         ${seguroCard()}
         ${docsCard()}
         ${buyCard()}
@@ -2403,9 +2527,10 @@ document.addEventListener("click", ev => {
       if (editingId && confirm("¿Borrar este gasto? Desaparecerá también del otro móvil.")) { store.del("expenses", editingId); $("#expDialog").close(); toast("Gasto borrado"); }
       break;
     case "close-dialog": el.closest("dialog").close(); break;
-    case "toggle-check": { const k = el.dataset.key; store.put("checks", k, { done: !S.cols.checks[k]?.done, at: Date.now() }); break; }
+    case "toggle-check": { const k = el.dataset.key; const prev = S.cols.checks[k] || {}; store.put("checks", k, { ...prev, done: !prev.done, at: Date.now() }); break; }
     case "toggle-task": { const t = S.cols.tasks[id]; if (t) store.put("tasks", id, { ...t, done: !t.done, doneAt: Date.now() }); break; }
     case "delete-task": if (confirm("¿Quitar esta tarea?")) store.del("tasks", id); break;
+    case "delete-mal": store.del("checks", id); break;
     case "delete-idea": if (confirm("¿Quitar este elemento?")) store.del("ideas", id); break;
     case "delete-doc": deleteDoc(id); break;
     case "open-settings": openSettings(); break;
@@ -2472,6 +2597,11 @@ document.addEventListener("submit", ev => {
     else note = extra;
     store.put("ideas", uid(), { day: current, title, url, note, createdAt: Date.now() });
     f.reset(); toast("Añadido");
+  } else if (f.id === "maletaForm") {
+    ev.preventDefault();
+    const text = f.elements.mtext.value.trim(); if (!text) return;
+    store.put("checks", "malx-" + uid(), { text, done: false, at: Date.now() });
+    f.reset(); toast("Añadido a la maleta");
   } else if (f.id === "taskForm") {
     ev.preventDefault();
     const text = f.elements.text.value.trim(); if (!text) return;

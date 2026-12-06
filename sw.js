@@ -1,6 +1,6 @@
 /* Service worker · permite abrir la web sin conexión (metro, avión…) */
-const CACHE = "japon-v39";
-const CORE = ["./", "index.html", "juegos.js", "juegos-duelos.js", "juegos-tablero.js", "juegos-ocultos.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+const CACHE = "japon-v40";
+const CORE = ["./", "index.html", "juegos.js", "juegos-duelos.js", "juegos-tablero.js", "juegos-ocultos.js", "juegos-gemas.js", "juegos-gemas-tutorial.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

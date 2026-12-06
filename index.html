@@ -436,6 +436,7 @@ select{max-width:100%}
     <button class="tab" data-action="view" data-view="phrases"><span class="ico">🌐</span><span class="lbl">Traducir</span></button>
     <button class="tab" data-action="open-fx"><span class="ico">💱</span><span class="lbl">Cambio</span></button>
     <button class="tab" data-action="view" data-view="todo"><span class="ico">✅</span><span class="lbl">Pendientes</span><span id="todoCount" class="count" hidden></span></button>
+    <button class="tab" data-action="view" data-view="games"><span class="ico">🎮</span><span class="lbl">Juegos</span></button>
 
   </nav>
 
@@ -524,7 +525,10 @@ select{max-width:100%}
   <!-- ================= VISTA: FRASES ================= -->
   <div class="view" data-view="phrases" hidden><div id="phrasesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v35 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <!-- ================= VISTA: JUEGOS ================= -->
+  <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
+
+  <footer>Viaje a Japón · Vio y Álvaro · v36 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1231,7 +1235,7 @@ const POIS = [
 /* =====================================================================
    APP · a partir de aquí no hace falta tocar nada
    ===================================================================== */
-const COLLECTIONS = ["expenses", "notes", "checks", "tasks", "ideas", "docs"];
+const COLLECTIONS = ["expenses", "notes", "checks", "tasks", "ideas", "docs", "games"];
 const CATEGORIES = [
   ["comida", "🍜", "Comida"], ["transporte", "🚆", "Transporte"], ["alojamiento", "🏨", "Alojamiento"],
   ["entradas", "🎟", "Entradas y tours"], ["compras", "🛍", "Compras"], ["otros", "📦", "Otros"]
@@ -1581,6 +1585,7 @@ function onData() {
     renderDayDynamic(); renderBanner(); renderTodoCount();
     if (view === "expenses") renderExpensesView();
     if (view === "todo") renderTodo();
+    if (view === "games" && window.JUEGOS) window.JUEGOS.onData();
     const sd = $("#settingsDialog"), ae = document.activeElement;
     if (sd.open && !(ae && sd.contains(ae) && ae.tagName === "INPUT")) renderSettings();
   });
@@ -1660,6 +1665,7 @@ function setView(v) {
   if (v === "expenses") renderExpensesView();
   if (v === "todo") renderTodo();
   if (v === "phrases") renderPhrases();
+  if (v === "games") window.JUEGOS && window.JUEGOS.render();
   if (v === "day") renderDaysBar();
   $("#addFab").classList.toggle("on", v === "expenses" || v === "day");
   window.scrollTo({ top: 0, behavior: "instant" });
@@ -2505,7 +2511,20 @@ addEventListener("offline", renderSync);
 document.addEventListener("visibilitychange", () => { if (document.hidden) flushNote(); else refreshAll(); });
 setInterval(() => { if (!document.hidden) syncNow(); }, 20000);               // gastos y notas: cada 20 s
 setInterval(() => { if (!document.hidden) { refreshWeather(); refreshRate(); renderCountdown(); const d = dayById(current); if (d) renderConditions(d); syncNotesField(); } }, 5 * 60e3);
+window.JP = {
+  $, esc, uid,
+  store,
+  cols: () => S.cols,
+  sync: () => syncNow(),
+  soon: ms => scheduleSync(ms),
+  online: () => syncReady(),
+  view: () => view
+};
 boot();
 </script>
+<script defer src="juegos.js"></script>
+<script defer src="juegos-duelos.js"></script>
+<script defer src="juegos-tablero.js"></script>
+<script defer src="juegos-ocultos.js"></script>
 </body>
 </html>

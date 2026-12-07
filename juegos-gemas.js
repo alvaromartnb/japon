@@ -331,6 +331,7 @@
         ${st.sel.length ? `<button class="btn red" data-gq="take">Coger ${st.sel.length} ficha${st.sel.length > 1 ? "s" : ""}</button>
         <button class="btn" data-gq="clear">Quitar selección</button>` : ""}
       </div>
+      <div class="gqlab" style="text-align:center">Realeza · una a las 3 coronas y otra a las 6, la eliges tú</div>
       <div class="gqroy">${roy}</div>
       ${rows}
       ${resHTML}
@@ -444,19 +445,33 @@
       pl.tok[c]--; st.bag.push(c);
     }
     shuffle(st.bag);
-    // realeza
+    // realeza: una al llegar a 3 coronas y otra al llegar a 6. La eliges tú.
+    const ganadas = [];
     while (checkRoyals(st, who)) {
-      const free = st.royals.find(r => !r.by);
-      if (!free) break;
-      free.by = who; pl.royals++; pl.pts += free.pts;
-      if (free.ab === "priv") givePriv(st, who);
-      if (free.ab === "steal") await stealAny(api.host, st, who);
-      if (free.ab === "again") st.extra = true;
+      const libres = st.royals.map((r, i) => ({ r, i })).filter(x => !x.r.by);
+      if (!libres.length) break;
+      let pick = libres[0].i;
+      if (libres.length > 1) {
+        pick = await ask(api.host,
+          `${P[who].name}, has llegado a ${pl.cr} coronas. Elige carta de realeza:`,
+          libres.map(x => ({ label: `★3 · ${x.r.txt}`, value: x.i })));
+      }
+      const r = st.royals[pick];
+      r.by = who; pl.royals++; pl.pts += r.pts;
+      ganadas.push(r);
+      if (r.ab === "priv") givePriv(st, who);
+      if (r.ab === "steal") await stealAny(api.host, st, who);
+      if (r.ab === "again") st.extra = true;
+    }
+    if (ganadas.length) {
+      st.royalMsg = `Realeza para ${P[who].name}: +${ganadas.length * 3} de prestigio`
+        + (ganadas.some(r => r.ab) ? ` · ${ganadas.filter(r => r.ab).map(r => r.txt.toLowerCase()).join(" y ")}` : "");
     }
     const win = checkWin(st, who);
     if (win) { st.over = 1; st.w = who; st.detail = win; }
-    else if (st.extra) { st.extra = false; st.msg = "Juegas otro turno"; }
-    else { st.t = swap(who); st.msg = ""; }
+    else if (st.extra) { st.extra = false; st.msg = st.royalMsg || "Juegas otro turno"; }
+    else { st.t = swap(who); st.msg = st.royalMsg || ""; }
+    st.royalMsg = "";
     st.log.unshift(`${P[who].name}: ${logline}`);
     if (api.mode === "online") api.pushState(st);
     paint(api);

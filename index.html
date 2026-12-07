@@ -198,6 +198,11 @@ details.mini small{display:block;margin-top:7px}
     .malrow small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.35}
     .malrow.done-row b{text-decoration:line-through;opacity:.5}
     .malrow.done-row small{opacity:.45}
+    .malbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px}
+    .malrow .malbtns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+    .malrow.asking{background:rgba(168,31,43,.07);border-radius:9px;padding-left:7px;padding-right:7px}
+    .malrow.asking>div b{text-decoration:none;opacity:1}
+    .malhint{font-size:.78rem;color:var(--muted);margin:2px 0 6px;line-height:1.4}
 
 /* gastos */
 .expense-list{gap:6px}
@@ -535,7 +540,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v45 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v47 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -626,7 +631,8 @@ const PREPAID = [
   { concept: "Takayama Ouan", detail: "26–29 dic · 3 noches", nights: 3, category: "alojamiento", amount: 613, day: "2026-12-26" },
   { concept: "Airbnb Tokio", detail: "29 dic–5 ene · 7 noches", nights: 7, category: "alojamiento", amount: 510, day: "2026-12-29" },
   { concept: "Seguro de viaje Heymondo", detail: "Póliza 2608953 · 2 personas · con anulación · incluye el servicio AirHelp", category: "otros", amount: 192, day: "2026-12-20" },
-  { concept: "Bus Takayama ↔ Shirakawa-go", detail: "28 dic · ida 07:20 y vuelta 15:45 · 2 personas · ¥11.600", category: "transporte", amount: 64.44, day: "2026-12-28" }
+  { concept: "Bus Takayama ↔ Shirakawa-go", detail: "28 dic · ida 07:20 y vuelta 15:45 · 2 personas · ¥11.600", category: "transporte", amount: 64.44, day: "2026-12-28" },
+  { concept: "Trenes Kioto → Takayama", detail: "26 dic · Nozomi 24 + Hida 13 · 2 personas · ¥24.240 · reserva 49820", category: "transporte", amount: 134.67, day: "2026-12-26" }
 ];
 const BASE_COST = PREPAID.reduce((a, x) => a + x.amount, 0);
 const PEOPLE = 2;                // para el cálculo "por persona"
@@ -752,43 +758,53 @@ const daysData = [
    ["♨️","Baño público · Hotel Sobial Osaka Dome","3F hombres / 2F mujeres · 15:00–01:00 y 05:00–09:00.","https://sobial.jp/facilities/index.html","Web oficial"]
   ]
  },
-{id:"2026-12-23",label:"Mié 23",city:"Kioto",title:"Osaka → Kioto",subtitle:"JR Taisho → Osaka → 新快速 a Kyoto · dejar maletas · Fushimi Inari",
+ {id:"2026-12-23",label:"Mié 23",city:"Osaka → Nara → Kioto",title:"Nara de camino a Kioto",subtitle:"Ciervos y el Gran Buda por el camino · llegada a Kioto por la tarde",
   timeline:[
-   ["08:10","Check-out Osaka","Salir andando hacia JR Taisho Station (~1 min)."],
-   ["08:20 aprox.","Taisho → Osaka","JR Osaka Loop Line 外回り / Outer Loop dirección Nishikujo · Osaka. Sin reserva. ~13 min · ¥200/persona (≈ 1,11 €)."],
-   ["08:56","Osaka → Kyoto · 新快速","OBJETIVO: JR Kyoto Line Special Rapid (新快速) hacia Kusatsu. En el horario actual sale sobre 08:56 (andén 9) y tarda ~29–30 min. No reservar; ICOCA."],
-   ["09:25 aprox.","Llegada JR Kyoto","Seguir a Kyoto City Subway."],
-   ["09:35 aprox.","Kyoto → Kyoto Shiyakusho-mae","Karasuma Line dirección Kokusaikaikan → cambio en Karasuma Oike → Tozai Line → Kyoto Shiyakusho-mae. ~11 min · ¥260/persona (≈ 1,44 €)."],
-   ["09:50–10:00","Hotel Resol Trinity Kyoto","Salida 9 de Zest Oike; con maletas mejor salida 11 (ascensor/escalera mecánica). Hotel ~2 min andando. Dejar maletas."],
-   ["10:10","Hotel → Sanjo (Keihan)","Andando ~6 min. Coger el Keihan dirección Yodoyabashi: tren LOCAL o SEMI-EXPRESS, los expresos no paran en Fushimi-Inari."],
-   ["10:30–13:30","Fushimi Inari","Los miles de torii naranjas. La subida entera al monte son ~2 h ida y vuelta; con llegar al mirador de Yotsutsuji (~40 min) ya se ve lo mejor y hay menos gente."],
-   ["14:00–16:00","Nishiki Market","La calle cubierta de puestos de comida de Kioto, 400 m. Comer por partes de puesto en puesto."],
-   ["16:00–19:00","Centro y río Kamo","Teramachi y Shinkyogoku (arcadas comerciales) están pegadas a Nishiki, y el paseo del río Kamo queda a 5 min."],
-   ["19:00","Pontocho","Callejón estrecho junto al río, lleno de restaurantes. Cena y paseo nocturno; vuelta al hotel andando (~12 min)."]
+   ["08:10","Check-out Osaka","Salir andando hacia JR Taisho Station (~1 min). Las mochilas van con nosotros y se dejan en consigna en Nara."],
+   ["08:25","Taisho → Nara · DIRECTO","JR 大和路快速 / <b>Yamatoji Rapid</b>. Sale de nuestra propia estación y llega a Nara sin ningún cambio. ~48 min · ¥820/persona (≈ 4,56 €). <b>Sin reserva</b>: se entra con la ICOCA. Salen cada 15 min, así que si perdemos uno no pasa nada."],
+   ["09:15","Consigna en JR Nara","Taquillas de monedas dentro de la estación, ¥500–700 la grande. Dejamos las dos mochilas y pasamos el día ligeros."],
+   ["09:35","JR Nara → Nara Park","Bus urbano línea 2 desde la salida este, ~8 min · ¥220/persona. Andando son ~20 min por Sanjo-dori y también está bien."],
+   ["09:50","Kofuku-ji","Templo con una pagoda de cinco pisos, la segunda más alta de Japón. Está justo en la entrada del parque, se ve de paso."],
+   ["10:20","Nara Park","Los ciervos sueltos. Hay puestos que venden galletas para ellos (<i>shika senbei</i>, ¥200). Si les haces una reverencia, muchos la devuelven."],
+   ["10:50","Todai-ji","<b>Lo imprescindible de Nara.</b> Uno de los edificios de madera más grandes del mundo, y dentro un Buda de bronce de 15 metros del año 752. ¥800/persona. En invierno abre a las 08:00."],
+   ["11:50","Nigatsudo","Un pabellón de madera en la ladera, justo detrás del Todai-ji. Subida corta y la mejor vista de Nara desde arriba. Gratis."],
+   ["12:20","Kasuga Taisha","Camino de bosque entre tres mil linternas de piedra hasta el santuario más importante de Nara. Si vamos justos, el paseo ya merece la pena aunque no entremos al recinto de pago."],
+   ["13:15","Comida en Naramachi","El barrio antiguo de casas de comerciantes, al sur del parque. De camino, mochi recién machacado a martillo en Nakatanidou."],
+   ["14:40","Volver a JR Nara","Recoger las mochilas de la consigna."],
+   ["15:10","Nara → Kioto · DIRECTO","JR みやこ路快速 / <b>Miyakoji Rapid</b>. También directo, sin cambios. ~45 min · ¥720/persona (≈ 4 €). Sin reserva, ICOCA. Salen cada 15 min."],
+   ["15:55","Kyoto Station","⚠️ <b>Aquí hay que recoger los billetes del tren del día 26</b>, en la máquina verde. Está explicado abajo, en reservas."],
+   ["16:30","Hotel Resol Trinity Kyoto","Metro desde Kyoto Station (~11 min). Check-in y soltar las mochilas."],
+   ["17:45","Río Kamo y centro","Paseo por la orilla y por las arcadas de Teramachi y Shinkyogoku, que están pegadas al hotel."],
+   ["19:00","Pontocho","Callejón estrecho junto al río, lleno de restaurantes con farolillos. Cena y paseo nocturno; vuelta al hotel andando (~12 min)."]
   ],
   activities:[
-   ["Fushimi Inari Taisha","Recorrido por los torii. No es obligatorio subir hasta arriba.","Principal"],
-   ["Nishiki Market","Comida y compras de productos japoneses.","Centro"],
-   ["Pontocho + río Kamo","Muy agradable de noche.","Noche"],
-   ["⭐ Tour a pie por Gion con guía","Opcional de unas 2 h en grupo pequeño (máx. 6) para entender mejor Gion, Pontocho, Hanamikoji, Yasaka y la cultura geisha. Guías disponibles en español/inglés/francés según disponibilidad. Lo haría solo si nos apetece contexto histórico, no porque sea necesario para movernos.","Opcional tour","https://www.getyourguide.com/kyoto-l96826/kyoto-gion-walking-tour-t675540/","Ver disponibilidad"]
+   ["Todai-ji","El Gran Buda. Lo principal del día.","Principal"],
+   ["Nara Park","Los ciervos y el paseo entre templos.","Principal"],
+   ["Kofuku-ji","Pagoda de cinco pisos a la entrada del parque.","Templo"],
+   ["Nigatsudo","Mirador sobre Nara, subida corta y gratis.","Vistas"],
+   ["Kasuga Taisha","Las linternas de piedra. Opcional entrar al recinto de pago.","Opcional"],
+   ["Naramachi","Barrio antiguo de casas de comerciantes. Es donde comemos.","Paseo"],
+   ["Pontocho + río Kamo","Muy agradable de noche. Cena en Kioto.","Noche"]
   ],
   restaurants:[
-   ["Nishiki Market","Puestos y pequeñas tiendas para comer por partes.","€–€€","maps","Nishiki Market Kyoto","Comida"],
-   ["Pontocho Alley","Zona con muchas opciones; escogeremos 2–3 concretas para reservar.","€€–€€€","maps","Pontocho Alley Kyoto","Cena"],
-   ["Gion Tanto","Okonomiyaki cerca de Gion; verificar horarios y reserva.","€€","maps","Gion Tanto Kyoto","Cena"]
+   ["Nakatanidou","Parada obligatoria de camino a Naramachi: hacen el mochi a la vista, dos tíos machacándolo a martillo a toda velocidad. ¥150 la pieza. Es un espectáculo de dos minutos y se come andando.","€","maps","Nakatanidou Nara","Snack"],
+   ["Harishin","Casa de comerciantes del siglo XVIII reconvertida en restaurante, en pleno Naramachi. Menú <i>kamitsumichi</i> de mediodía por ¥2.800 (≈ 15,50 €) con una bandeja de ocho o nueve platitos. Mismo sitio desde hace generaciones.","€€","maps","Harishin Naramachi Nara","Comida"],
+   ["Kamameshi Shizuka","Arroz cocinado en su propia olla de hierro, especialidad de Nara. Local sencillo y antiguo junto al parque. Desde ¥1.500.","€€","maps","Kamameshi Shizuka Nara Park","Comida"],
+   ["Pontocho Alley","Para la cena en Kioto. Sin reserva: se baja el callejón y se mira. Hay desde yakitori barato hasta kaiseki.","€€–€€€","maps","Pontocho Alley Kyoto","Cena"],
+   ["Gion Tanto","Okonomiyaki cerca de Gion, por si llueve o apetece algo rápido y caliente.","€€","maps","Gion Tanto Kyoto","Cena"]
   ],
   transport:[
-   ["Hotel Sobial / JR Taisho","JR Osaka Station","🚆 JR Osaka Loop Line 外回り (Outer Loop) vía Nishikujo → Osaka. Objetivo: salir sobre 08:20. ~13 min · ¥200/persona (≈ 1,11 €) · ICOCA. No reservar.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Sobial+Osaka+Dome&destination=Osaka+Station&travelmode=transit","Ruta a Osaka Station"],
-   ["JR Osaka Station","JR Kyoto Station","🚆 TREN OBJETIVO: JR Kyoto Line SPECIAL RAPID / 新快速. Horario de referencia laborable 2026: 08:56 salida de Osaka, actualmente andén 9, dirección Kusatsu; llegada ~09:25. ~29–30 min · ¥580/persona (≈ 3,22 €). NO necesita reserva: entrar con ICOCA. Si lo perdemos, hay otros 新快速 cada ~10–15 min. Revisar hora/andén cerca del viaje.","https://www.google.com/maps/dir/?api=1&origin=Osaka+Station&destination=Kyoto+Station&travelmode=transit","Abrir ruta en Maps"],
-   ["Kyoto Station","Hotel Resol Trinity Kyoto","🚇 Kyoto Subway: Karasuma Line dirección Kokusaikaikan → Karasuma Oike → cambiar a Tozai Line → Kyoto Shiyakusho-mae. ~11 min · ¥260/persona (≈ 1,44 €). Salida 9 de Zest Oike; con maletas, salida 11 tiene ascensor/escalera mecánica. Hotel ~2 min andando.","https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=Hotel+Resol+Trinity+Kyoto&travelmode=transit","Ruta al hotel"],
-   ["Hotel / Sanjo (Keihan)","Fushimi-Inari (Keihan)","🚉 Andando ~6 min del hotel a Sanjo Station (Keihan). Keihan Main Line dirección Yodoyabashi, tren LOCAL o SEMI-EXPRESS (los expresos NO paran en Fushimi-Inari). 5 paradas · ~9 min · ¥220/persona (≈ 1,22 €) · ICOCA. De la estación a los torii, ~5 min andando.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan&destination=Fushimi+Inari+Taisha%2C+Kyoto%2C+Japan&travelmode=transit","Ruta a Fushimi Inari"],
-   ["Fushimi-Inari (Keihan)","Gion-Shijo","🚉 Mismo Keihan de vuelta, dirección Demachiyanagi. ~7 min · ¥220/persona (≈ 1,22 €) · ICOCA. Desde Gion-Shijo: Pontocho queda cruzando el río (~4 min) y Nishiki ~10 min andando.","https://www.google.com/maps/dir/?api=1&origin=Fushimi+Inari+Taisha%2C+Kyoto%2C+Japan&destination=Nishiki+Market%2C+Kyoto%2C+Japan&travelmode=transit","Ruta de vuelta al centro"]
+   ["Hotel Sobial / JR Taisho","JR Nara","🚆 <b>JR Yamatoji Rapid (大和路快速), directo y sin cambios.</b> ~48 min · ¥820/persona (≈ 4,56 €). NO necesita reserva: se entra con ICOCA. Frecuencia cada ~15 min. Es el mismo tren que ya pasa por Taisho, no hay que ir a Osaka Station.","https://www.google.com/maps/dir/?api=1&origin=Taisho+Station%2C+Osaka%2C+Japan&destination=Nara+Station%2C+Nara%2C+Japan&travelmode=transit","Abrir ruta en Maps"],
+   ["JR Nara Station","Nara Park","🚌 Bus urbano línea 2 desde la salida este, ~8 min · ¥220/persona · ICOCA. Andando son ~20 min por Sanjo-dori."],
+   ["JR Nara","JR Kyoto Station","🚆 <b>JR Miyakoji Rapid (みやこ路快速), directo y sin cambios.</b> ~45 min · ¥720/persona (≈ 4 €). Sin reserva, ICOCA. Cada ~15 min, así que la hora de salida es flexible según cómo vaya el día.","https://www.google.com/maps/dir/?api=1&origin=Nara+Station%2C+Nara%2C+Japan&destination=Kyoto+Station%2C+Kyoto%2C+Japan&travelmode=transit","Abrir ruta en Maps"],
+   ["Kyoto Station","Hotel Resol Trinity Kyoto","🚇 Karasuma Line dirección Kokusaikaikan → Karasuma Oike → cambiar a Tozai Line → Kyoto Shiyakusho-mae. ~11 min · ¥260/persona (≈ 1,44 €). Con mochilas, la salida 11 de Zest Oike tiene ascensor. Hotel a ~2 min andando.","https://www.google.com/maps/dir/?api=1&origin=Kyoto+Station&destination=Hotel+Resol+Trinity+Kyoto&travelmode=transit","Ruta al hotel"]
   ],
   routes:[
-   ["Kioto · llegada, Fushimi Inari y centro","Hotel Resol Trinity → Fushimi Inari (torii) → Nishiki Market → Pontocho → hotel. El tramo de ida y el de vuelta se hacen en Keihan aunque Maps lo dibuje andando; del centro al hotel sí son ~12 min a pie. <strong>BLOQUE REAL CON VISITA + COMIDA + CENA: ~8 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan&destination=Hotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan&travelmode=walking&waypoints=Fushimi+Inari+Taisha%2C+Kyoto%2C+Japan%7CNishiki+Market%2C+Kyoto%2C+Japan%7CPontocho+Alley%2C+Kyoto%2C+Japan"]
+   ["Nara · ruta circular desde la estación","JR Nara Station → Kofuku-ji → Nara Park → Todai-ji → Nigatsudo → Kasuga Taisha → Naramachi → JR Nara Station. Las mochilas se quedan en la consigna de la estación, así que empieza y acaba en el mismo sitio. <strong>ANDANDO SIN VISITAS: ~75–90 MIN · BLOQUE REAL CON VISITAS + COMIDA: ~5 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Nara+Station%2C+Nara%2C+Japan&destination=Nara+Station%2C+Nara%2C+Japan&travelmode=walking&waypoints=Kofuku-ji%2C+Nara%2C+Japan%7CNara+Park%2C+Nara%2C+Japan%7CTodai-ji%2C+Nara%2C+Japan%7CNigatsudo%2C+Nara%2C+Japan%7CKasuga+Taisha%2C+Nara%2C+Japan%7CNaramachi%2C+Nara%2C+Japan"]
   ],
   reservations:[["🏨","Hotel Resol Trinity Kyoto","23–26 dic · 162 € · confirmada"],
-   ["🧳","PREGUNTAR AL LLEGAR · Envío de maletas a Takayama","PENDIENTE · al hacer el check-in, preguntar en recepción <b>cuántos días tarda</b> una maleta de Kioto a Takayama Ouan. Takayama está metido en la montaña y desde Kioto puede tardar DOS días, no uno: si se mandan el 25 por la tarde y llegamos la noche del 26, puede que no estén allí. Si tardan dos días hay que mandarlas el 24 o llevarlas con nosotros."],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
+   ["🎫","RECOGER LOS BILLETES DEL 26 · Kyoto Station","⚠️ <b>Importante y se nos puede olvidar.</b> Los billetes de Kioto → Takayama están comprados pero son <b>billetes de papel que hay que sacar de una máquina antes de subir al tren</b>. Si subimos sin ellos hay que volver a pagar todo. Se sacan en cualquier máquina verde de JR West (las hay en Kyoto Station) con <b>la misma tarjeta VISA acabada en 7416</b> y el <b>PIN de 4 cifras</b> que pusiste al comprar. Tarda dos minutos. Hacerlo hoy al llegar y no dejarlo para el día 26."],
+   ["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
  },
  {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama + Gion",subtitle:"Kiyomizu-dera · Sannenzaka · Ninenzaka · Nochebuena",
   timeline:[
@@ -854,38 +870,52 @@ const daysData = [
    ["Kawaramachi / Pontocho","Plan flexible sin reserva: izakaya, yakitori, ramen o sushi por el centro.","€€","maps","Kawaramachi Kyoto restaurants","Cena"]
   ],
   transport:[["Centro Kioto","Arashiyama","JR Sagano desde Kyoto Station hasta Saga-Arashiyama, ~15 min · ¥240. Alternativa: Hankyu hasta Arashiyama."],["Arashiyama","Nijo Castle","De vuelta hacia el centro. JR Sagano hasta Nijo Station, ~12 min · ¥200."]],
-  reservations:[["🍣","COMIDA · Odai Sushi · 11:00","Sin reserva previa: se va a la hora de apertura. Ocho plazas. Menú único ¥4.500 por persona, solo efectivo. 9-22 Sagakariwakecho, Ukyo. Tel +81 75-872-6612.","https://www.google.com/maps/search/?api=1&query=Odai+Sushi+Sagakariwakecho+Ukyo+Kyoto","Ver en el mapa"],["🏨","Hotel Resol Trinity Kyoto","Última noche"],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"],["🧳","Envío de 2 maletas · Kioto → Takayama","Hotel Resol Trinity Kyoto → Takayama Ouan. Pedir en recepción y pagar en origen. Estimación actual: 2 maletas size 140 = ¥4.380 (≈ 24,33 €) · 2 maletas size 160 = ¥5.020 (≈ 27,89 €). Confirmar entrega para el 26; si no, enviarlas el 24.","https://www.kuronekoyamato.co.jp/ytc/en/send/services/takkyubin/","Yamato TA-Q-BIN"]]
+  reservations:[["🍣","COMIDA · Odai Sushi · 11:00","Sin reserva previa: se va a la hora de apertura. Ocho plazas. Menú único ¥4.500 por persona, solo efectivo. 9-22 Sagakariwakecho, Ukyo. Tel +81 75-872-6612.","https://www.google.com/maps/search/?api=1&query=Odai+Sushi+Sagakariwakecho+Ukyo+Kyoto","Ver en el mapa"],["🏨","Hotel Resol Trinity Kyoto","Última noche"],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
  },
- {id:"2026-12-26",label:"Sáb 26",city:"Nara → Takayama",title:"Nara y traslado a Takayama",subtitle:"Cambio importante: vamos directos desde Nara, sin volver a Kioto",
+ {id:"2026-12-26",label:"Sáb 26",city:"Kioto → Takayama",title:"Fushimi Inari y tren a Takayama",subtitle:"Los torii por la mañana · Nozomi 24 + Hida 13 · ✅ TRENES COMPRADOS",
   timeline:[
-   ["07:00","Check-out Kioto","Salir temprano, idealmente con las maletas grandes ya enviadas a Takayama."],
-   ["08:15","Kintetsu-Nara Station","Empezar ruta circular: Kofuku-ji → Nara Park."],
-   ["08:45","Nara Park","Ciervos + paseo hacia Todai-ji."],
-   ["09:15","Todai-ji","Gran Buda. En invierno abre desde las 08:00."],
-   ["10:05","Nigatsudo","Parada corta por las vistas y seguir hacia Kasuga Taisha."],
-   ["10:40","Kasuga Taisha","Visita breve. Si vamos retrasados, verla por fuera o saltarla antes que sacrificar la comida/tren."],
-   ["11:25","Regreso hacia Kintetsu-Nara","Volver por el parque sin entretenernos demasiado."],
-   ["11:50–12:30","Comida cerca de Kintetsu-Nara","Sí: la comida está incluida. Mejor comer cerca de la estación para tener el tren controlado."],
-   ["12:40","Kintetsu-Nara Station","Baño / comprar agua-snack / estar listos para salir."],
-   ["~13:00","Nara → Nagoya","Kintetsu Hinotori vía Yamato-Yagi, ~2 h 20 min. Dos transbordos: Yamato-Saidaiji y Yamato-Yagi."],
-   ["~16:00","Nagoya → Takayama","Limited Express Hida reservado."],
-   ["~18:30","Takayama","Check-in, cena y onsen."]
-  ],
-  routes:[
-   ["Nara · ruta circular antes de Takayama","Kintetsu-Nara Station → Kofuku-ji → Nara Park → Todai-ji → Nigatsudo → Kasuga Taisha → regreso hacia Kintetsu-Nara. La comida queda al final cerca de la estación para no arriesgar el tren. <strong>ANDANDO SIN VISITAS: ~70–85 MIN · BLOQUE REAL CON VISITAS + COMIDA: ~4 H 15 MIN</strong>.","https://www.google.com/maps/dir/?api=1&origin=Kintetsu-Nara+Station%2C+Nara%2C+Japan&destination=Kintetsu-Nara+Station%2C+Nara%2C+Japan&travelmode=walking&waypoints=Kofuku-ji%2C+Nara%2C+Japan%7CNara+Park%2C+Nara%2C+Japan%7CTodai-ji%2C+Nara%2C+Japan%7CNigatsudo%2C+Nara%2C+Japan%7CKasuga+Taisha%2C+Nara%2C+Japan"]
+   ["07:15","Desayuno y recoger","Las mochilas van con nosotros en el tren. No se envía nada por mensajería."],
+   ["08:00","Check-out y dejar las mochilas","Se dejan en recepción del Resol Trinity y se recogen a mediodía."],
+   ["08:15","Hotel → Fushimi Inari","Andando ~6 min hasta Sanjo (Keihan) y Keihan dirección Yodoyabashi. Tren <b>LOCAL o SEMI-EXPRESS</b>: los expresos no paran en Fushimi-Inari."],
+   ["08:45–10:45","Fushimi Inari","Los miles de torii naranjas. Hasta el mirador de Yotsutsuji son ~40 min de subida y ahí ya se ha visto lo mejor; la vuelta entera al monte son ~2 h. A esta hora hay bastante menos gente que por la tarde."],
+   ["11:00","Vuelta al centro","Keihan hasta Gion-Shijo y andando a Nishiki (~10 min)."],
+   ["11:20–12:45","Nishiki Market · comida","La calle cubierta de puestos de comida, 400 m. Comer picando de puesto en puesto, que va bien antes de tres horas de tren."],
+   ["13:00","Recoger las mochilas","Hotel Resol Trinity. Pasar por un konbini a por bebida para el tren."],
+   ["13:20","Hotel → Kyoto Station","🚇 Kyoto Shiyakusho-mae → Karasuma Oike → Kyoto. ~11 min · ¥260/persona."],
+   ["13:45","Andén del shinkansen","Con los billetes ya en la mano desde el día 23. Si queremos ekiben, los puestos están en el vestíbulo del shinkansen, antes de pasar."],
+   ["14:01","🚅 Nozomi 24 · Kioto → Nagoya","<b>Coche 6 · asientos 5-A y 5-B.</b> 33 minutos. Si está despejado, el Fuji se ve por el otro lado, pero en este tramo todavía no."],
+   ["14:34","Nagoya · TRANSBORDO 14 MIN","⚠️ No salir por la salida principal. Seguir los carteles <b>乗換口 / Transfer</b>, meter los dos billetes juntos en la máquina y subir al andén del Hida, normalmente el <b>11</b> (confirmar en los paneles). Son 5 min andando. Si el Nozomi llega tarde, el Hida espera: es conexión oficial de JR."],
+   ["14:48","🚆 Hida 13 · Nagoya → Takayama","<b>Coche 2 · asientos 12-C y 12-D.</b> 2 h 25 min. El tren sube por el desfiladero del río Hida; hay luz hasta las 16:45, así que casi todo el tramo bonito se ve."],
+   ["17:13","Llegada a Takayama","El hotel está a ~7 min andando de la estación."],
+   ["17:30","Check-in Takayama Ouan","Soltar las mochilas. El onsen está en la 13ª planta."],
+   ["19:00","Cena · Hida beef","La carne de la zona, que es a lo que venimos. Es la cena del día."],
+   ["21:00","Onsen","Baño termal en la azotea, abierto hasta la 01:00."]
   ],
   activities:[
-   ["Nara Park","Ciervos y paseo.","Principal"],
-   ["Todai-ji","Gran Buda y complejo del templo.","Principal"],
-   ["Kasuga Taisha","Solo si el ritmo del día lo permite.","Opcional"]
+   ["Fushimi Inari","Los torii naranjas. Lo principal de la mañana.","Principal"],
+   ["Nishiki Market","Puestos de comida de Kioto. Aquí comemos.","Comida"],
+   ["Tren a Takayama","Nozomi + Hida. Ya comprado.","Traslado"],
+   ["Onsen Takayama Ouan","Baño termal en la 13ª planta al llegar.","Noche"]
   ],
   restaurants:[
-   ["Nakatanidou","Mochi recién hecho cerca de Kintetsu-Nara. Parada rápida antes o después de comer.","€","maps","Nakatanidou Nara","Comida"],
-   ["Kamameshi Shizuka","Kamameshi japonés. Solo si el horario/cuando lleguemos permite comer sin prisas; si no, priorizar un local cercano a Kintetsu-Nara.","€€","maps","Kamameshi Shizuka Nara Park","Comida"],
-   ["Takayama · Hida beef","La cena importante del día la movería a Takayama, al llegar.","€€€","maps","Hida beef Takayama","Cena"]
+   ["Nishiki Market","La comida del día, picando por puestos: tamagoyaki, brochetas, tempura, ostras, mochi. Sin reserva ni sentarse.","€–€€","maps","Nishiki Market Kyoto","Comida"],
+   ["Kyoya","Para la cena en Takayama. Casa antigua de madera en el casco viejo, llevada por la misma familia. <i>Hoba miso</i> (miso a la plancha sobre hoja de magnolia) y Hida beef. Precios normales, no es sitio de lujo.","€€","maps","Kyoya Takayama","Cena"],
+   ["Maruaki","Carnicería de Hida beef con restaurante propio detrás: te asas la carne tú en la mesa. Es la opción de picar carne buena sin pagar precio de restaurante.","€€","maps","Maruaki Hida Beef Takayama","Cena"],
+   ["Ekiben en Nagoya","Si nos quedamos con hambre, en Nagoya venden <i>tenmusu</i> (bolas de arroz con langostino en tempura), que es lo típico de allí. Pero con 14 min de transbordo, mejor comprar en Kioto.","€","maps","Nagoya Station ekiben","Tren"]
   ],
-  transport:[["Kioto","Nara","Salida temprana. Objetivo: estar en Kintetsu-Nara sobre 08:15. Al llegar, ruta circular a pie y comida al final junto a la estación."],["Nara","Nagoya","🚆 Kintetsu Hinotori vía Yamato-Yagi · ~2 h 20 min · ¥4.550/persona. Dos transbordos: Yamato-Saidaiji y Yamato-Yagi. Es ¥1.900 más barato por cabeza que el shinkansen vía Kioto (¥6.450) a cambio de 50 min. Venta desde el 26 de noviembre a las 10:30 de Japón.","https://www.kintetsu.co.jp/foreign/english/hinotori/","Hinotori"],["Nagoya","Takayama","Limited Express Hida; conviene reservar asiento."]],
-  reservations:[["🏨","Takayama Ouan","26–29 dic · 613 €"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"],["🚆","Nagoya → Takayama","PENDIENTE · reservar cuando se publiquen/cerremos horarios"]]
+  transport:[
+   ["Hotel / Sanjo (Keihan)","Fushimi-Inari","🚉 Andando ~6 min a Sanjo Station. Keihan Main Line dirección Yodoyabashi, tren LOCAL o SEMI-EXPRESS (los expresos NO paran). 5 paradas · ~9 min · ¥220/persona · ICOCA.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan&destination=Fushimi+Inari+Taisha%2C+Kyoto%2C+Japan&travelmode=transit","Ruta a Fushimi Inari"],
+   ["Hotel Resol Trinity","Kyoto Station","🚇 Tozai Line hasta Karasuma Oike → Karasuma Line hasta Kyoto. ~11 min · ¥260/persona · ICOCA. Salir con margen: a las 13:45 hay que estar en la estación.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto&destination=Kyoto+Station&travelmode=transit","Ruta a la estación"],
+   ["Kioto","Takayama","✅ <b>COMPRADO · reserva 49820 · ¥24.240 los dos (≈ 134,67 €)</b>. 🚅 Nozomi 24 · 14:01 → 14:34 Nagoya · coche 6, asientos 5-A y 5-B. Transbordo de 14 min. 🚆 Hida 13 · 14:48 → 17:13 Takayama · coche 2, asientos 12-C y 12-D. Los dos en Ordinary Car reservado, no fumadores. 3 h 12 min en total.","https://www.westjr.co.jp/global/en/ticket/reservation/","JR-WEST e5489"],
+   ["Takayama Station","Takayama Ouan","🚶 ~7 min andando. Hay cuesta suave al final."]
+  ],
+  routes:[
+   ["Kioto · última mañana","Hotel Resol Trinity → Fushimi Inari → Nishiki Market → hotel → Kyoto Station. Los dos tramos largos se hacen en Keihan y metro aunque Maps los dibuje andando. <strong>BLOQUE REAL CON VISITA + COMIDA: ~5 H, y a las 13:45 hay que estar en la estación</strong>.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan&destination=Kyoto+Station%2C+Kyoto%2C+Japan&travelmode=walking&waypoints=Fushimi+Inari+Taisha%2C+Kyoto%2C+Japan%7CNishiki+Market%2C+Kyoto%2C+Japan%7CHotel+Resol+Trinity+Kyoto%2C+Kyoto%2C+Japan"]
+  ],
+  reservations:[
+   ["✅","TRENES COMPRADOS · Kioto → Takayama","<b>Reserva 49820</b> · Receipt ID AEZ2625L · 2 adultos · ¥24.240 (≈ 134,67 €) pagados con la VISA acabada en 7416.<br><br>🚅 <b>Nozomi 24</b> · 14:01 Kioto → 14:34 Nagoya · <b>coche 6, asientos 5-A y 5-B</b><br>↕ transbordo 14 min en Nagoya<br>🚆 <b>Hida 13</b> · 14:48 Nagoya → 17:13 Takayama · <b>coche 2, asientos 12-C y 12-D</b><br><br>Los dos en Ordinary Car reservado, no fumadores. Incluye el billete base (válido del 26 al 28 de diciembre).<br><br>⚠️ <b>HAY QUE SACAR LOS BILLETES EN PAPEL ANTES DE SUBIR.</b> En cualquier máquina verde de JR West, con la misma tarjeta VISA y el PIN de 4 cifras. Lo dejamos puesto para el día 23 al llegar a Kyoto Station.","https://www.westjr.co.jp/global/en/howto/train-reservation/receive/","Cómo recoger los billetes"],
+   ["🏨","Takayama Ouan","26–29 dic · 613 €"],
+   ["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
  {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",
   timeline:[
@@ -1131,7 +1161,7 @@ const dayConditions = {
  "2026-12-23":{place:"Kioto",lat:35.0116,lon:135.7681,sunrise:"07:02",sunset:"16:50"},
  "2026-12-24":{place:"Kioto",lat:35.0116,lon:135.7681,sunrise:"07:02",sunset:"16:50"},
  "2026-12-25":{place:"Kioto",lat:35.0116,lon:135.7681,sunrise:"07:03",sunset:"16:51"},
- "2026-12-26":{place:"Nara",lat:34.6851,lon:135.8048,sunrise:"07:02",sunset:"16:52"},
+ "2026-12-26":{place:"Kioto",lat:35.0116,lon:135.7681,sunrise:"07:03",sunset:"16:52"},
  "2026-12-27":{place:"Takayama",lat:36.1461,lon:137.2522,sunrise:"07:00",sunset:"16:43"},
  "2026-12-28":{place:"Shirakawa-go",lat:36.2571,lon:136.9065,sunrise:"07:02",sunset:"16:45"},
  "2026-12-29":{place:"Takayama",lat:36.1461,lon:137.2522,sunrise:"07:01",sunset:"16:44"},
@@ -1177,8 +1207,6 @@ const BUY_DATES = [
  {key:"buy-teamlab", open:"2026-11-01", day:"2027-01-04", what:"Vigilar las entradas de teamLab Borderless",
   why:"No tienen fecha fija de venta: las sacan por tandas con dos o tres meses de margen. El 4 de enero sigue siendo festivo allí y vuela. Hay que mirarlo cada pocos días y comprar el día que aparezca.",
   link:"https://www.teamlab.art/e/borderless-azabudai/", linkText:"Web de teamLab"},
- {key:"buy-hida26", open:"2026-11-26", hour:"02:00", day:"2026-12-26", what:"Reservar el Hida · Nagoya → Takayama",
-  why:"<b>El que más riesgo tiene de llenarse.</b> Sale a la venta exactamente un mes antes, a las 10:00 de Japón = las 02:00 de la madrugada aquí. Es sábado, principio de temporada de esquí y el Hida es un tren corto, de pocos vagones."},
  {key:"buy-tren29", open:"2026-11-29", hour:"02:00", day:"2026-12-29", what:"Reservar Hida 11 + Kagayaki 512",
   why:"También a las 10:00 de Japón = 02:00 aquí. Vamos en dirección contraria a la salida masiva de Tokio, así que hay más margen que el día 26, pero del 28 de diciembre al 6 de enero los expresos suelen ser <b>todo asiento reservado</b>: sin reserva no se puede subir ni de pie."},
  {key:"buy-icoca", open:"2026-12-06", day:"2026-12-20", what:"Crear la ICOCA en el movil (Alvaro y Vio)",
@@ -2215,41 +2243,89 @@ const MALETA = [
 ];
 
 const malKey = t => "mal-" + String(t).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 44);
+const malHidden = k => !!(S.cols.checks[k] && S.cols.checks[k].hidden);
 const malExtra = () => Object.entries(S.cols.checks || {})
-  .filter(([k, v]) => k.startsWith("malx-") && v && v.text)
+  .filter(([k, v]) => k.startsWith("malx-") && v && v.text && !v.hidden)
   .map(([id, v]) => ({ id, ...v }))
   .sort((a, b) => (a.at || 0) - (b.at || 0));
+
+// cosas quitadas de la lista, para poder recuperarlas
+function malRemoved() {
+  const out = [];
+  MALETA.forEach(([, , items]) => items.forEach(([t]) => {
+    const k = malKey(t);
+    if (malHidden(k)) out.push({ key: k, text: t });
+  }));
+  Object.entries(S.cols.checks || {}).forEach(([k, v]) => {
+    if (k.startsWith("malx-") && v && v.text && v.hidden) out.push({ key: k, text: v.text });
+  });
+  return out;
+}
+
+let malEdit = false;   // modo "quitar cosas"
+let malAsk = null;     // la fila que está pidiendo confirmación
 
 function maletaCard() {
   const isDone = k => !!(S.cols.checks[k] && S.cols.checks[k].done);
   const extra = malExtra();
+  const quitadas = malRemoved();
   let total = extra.length, done = extra.filter(x => x.done).length;
-  MALETA.forEach(([, , items]) => items.forEach(([t]) => { total++; if (isDone(malKey(t))) done++; }));
+  MALETA.forEach(([, , items]) => items.forEach(([t]) => {
+    const k = malKey(t);
+    if (malHidden(k)) return;
+    total++; if (isDone(k)) done++;
+  }));
 
-  const row = (key, text, note, delId) => `<div class="malrow${isDone(key) ? " done-row" : ""}">
-      <button class="check${isDone(key) ? " on" : ""}" data-action="toggle-check" data-key="${key}" aria-pressed="${isDone(key)}" aria-label="Marcar">${isDone(key) ? "✓" : ""}</button>
-      <div><b>${esc(text)}</b>${note ? `<small>${note}</small>` : ""}</div>
-      ${delId ? `<button class="btn small" data-action="delete-mal" data-id="${esc(delId)}">Quitar</button>` : ""}
+  const row = (key, text, note) => {
+    const asking = malAsk === key;
+    let btns = "";
+    if (asking) {
+      btns = `<div class="malbtns">
+        <button class="btn red small" data-action="mal-del" data-key="${esc(key)}">Sí, quitar</button>
+        <button class="btn soft small" data-action="mal-no">No</button>
+      </div>`;
+    } else if (malEdit) {
+      btns = `<div class="malbtns"><button class="btn soft small" data-action="mal-ask" data-key="${esc(key)}" aria-label="Quitar ${esc(text)}">✕</button></div>`;
+    }
+    return `<div class="malrow${isDone(key) && !asking ? " done-row" : ""}${asking ? " asking" : ""}">
+      <button class="check${isDone(key) ? " on" : ""}" data-action="toggle-check" data-key="${esc(key)}" aria-pressed="${isDone(key)}" aria-label="Marcar">${isDone(key) ? "✓" : ""}</button>
+      <div><b>${esc(text)}</b>${asking ? `<small>Se quita de la lista en los dos móviles. Se puede recuperar abajo.</small>` : (note ? `<small>${note}</small>` : "")}</div>
+      ${btns}
     </div>`;
+  };
 
   const groups = MALETA.map(([em, name, items]) => {
-    const d = items.filter(([t]) => isDone(malKey(t))).length;
-    return `<details class="dets"${d < items.length ? " open" : ""}>
-      <summary>${em} ${esc(name)} · ${d}/${items.length}</summary>
-      ${items.map(([t, n]) => row(malKey(t), t, n)).join("")}
+    const vis = items.filter(([t]) => !malHidden(malKey(t)));
+    if (!vis.length) return "";
+    const d = vis.filter(([t]) => isDone(malKey(t))).length;
+    return `<details class="dets"${d < vis.length ? " open" : ""}>
+      <summary>${em} ${esc(name)} · ${d}/${vis.length}</summary>
+      ${vis.map(([t, n]) => row(malKey(t), t, n)).join("")}
     </details>`;
   }).join("");
+
+  const papelera = quitadas.length ? `<details class="dets">
+      <summary>🗑 Quitadas de la lista · ${quitadas.length}</summary>
+      ${quitadas.map(q => `<div class="malrow"><div><b>${esc(q.text)}</b></div>
+        <div class="malbtns"><button class="btn soft small" data-action="mal-restore" data-key="${esc(q.key)}">Recuperar</button></div></div>`).join("")}
+    </details>` : "";
 
   return `<section class="card">
     <h3>🧳 La maleta</h3>
     <p class="section-note">Marcad lo que ya esté metido. Se sincroniza, así que lo que marque uno lo ve el otro.</p>
     <div><b>${done} de ${total}</b> <span class="muted">metidos</span></div>
     <div class="progress"><b style="width:${total ? (done / total * 100).toFixed(1) : 0}%"></b></div>
+    <div class="malbar">
+      <span class="muted" style="font-size:.82rem">${malEdit ? "Modo quitar activado" : ""}</span>
+      <button class="btn ${malEdit ? "red" : "soft"} small" data-action="mal-edit">${malEdit ? "✓ Terminar" : "✏️ Quitar cosas"}</button>
+    </div>
+    ${malEdit ? `<p class="malhint">Dale a la ✕ de lo que no quieras llevar y te pedirá confirmación. Nada se borra de un solo toque, y todo lo quitado se puede recuperar al final de la lista.</p>` : ""}
     ${groups}
     <details class="dets"${extra.length ? " open" : ""}>
       <summary>➕ Lo que añadáis vosotros · ${extra.filter(x => x.done).length}/${extra.length}</summary>
-      ${extra.map(x => row(x.id, x.text, "", x.id)).join("") || `<div class="empty">De momento nada.</div>`}
+      ${extra.map(x => row(x.id, x.text, "")).join("") || `<div class="empty">De momento nada.</div>`}
     </details>
+    ${papelera}
     <form id="maletaForm" class="inline-form" autocomplete="off" style="margin-top:12px">
       <input name="mtext" placeholder="Añadir algo a la maleta" required maxlength="80">
       <button class="btn red">Añadir</button>
@@ -2531,7 +2607,20 @@ document.addEventListener("click", ev => {
     case "toggle-check": { const k = el.dataset.key; const prev = S.cols.checks[k] || {}; store.put("checks", k, { ...prev, done: !prev.done, at: Date.now() }); break; }
     case "toggle-task": { const t = S.cols.tasks[id]; if (t) store.put("tasks", id, { ...t, done: !t.done, doneAt: Date.now() }); break; }
     case "delete-task": if (confirm("¿Quitar esta tarea?")) store.del("tasks", id); break;
-    case "delete-mal": store.del("checks", id); break;
+    case "mal-edit": malEdit = !malEdit; malAsk = null; renderTodo(); break;
+    case "mal-ask": malAsk = el.dataset.key; renderTodo(); break;
+    case "mal-no": malAsk = null; renderTodo(); break;
+    case "mal-del": {
+      const k = el.dataset.key, prev = S.cols.checks[k] || {};
+      store.put("checks", k, { ...prev, hidden: true, at: Date.now() });
+      malAsk = null; toast("Quitado de la maleta"); break;
+    }
+    case "mal-restore": {
+      const k = el.dataset.key, prev = S.cols.checks[k] || {};
+      const { hidden, ...resto } = prev;
+      store.put("checks", k, { ...resto, at: Date.now() });
+      toast("Recuperado"); break;
+    }
     case "delete-idea": if (confirm("¿Quitar este elemento?")) store.del("ideas", id); break;
     case "delete-doc": deleteDoc(id); break;
     case "open-settings": openSettings(); break;

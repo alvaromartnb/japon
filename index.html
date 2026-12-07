@@ -540,7 +540,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v50 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v51 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1050,40 +1050,38 @@ const daysData = [
   transport:[["Airbnb","Ginza / Marunouchi","Metro/JR."],["Cena","Zojoji","Dejaremos ruta caminable o metro evitando depender de conexiones tardías."]],
   reservations:[["🍽️","Cena Nochevieja","MUY IMPORTANTE · pendiente"],["🏠","Airbnb Tokio","Noche 3 de 7"]]
  },
- {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo en Tokio",subtitle:"Mañana de resaca · bufé de osechi reservado · hatsumode nocturno en Senso-ji",
+ {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo en Tokio",subtitle:"Día lento · hitsumabushi reservado a las 16:30 · hatsumode nocturno en Senso-ji",
   timeline:[
-   ["10:30","Mañana lenta","Venimos de trasnochar. Hoy no hay nada que madrugar: casi todo Tokio está cerrado hasta media mañana de todas formas."],
-   ["12:00","Konbini y vuelta a casa","Los konbini abren 24 h los 365 días. Desayuno-comida ligera para aguantar hasta las 16:30, que hoy se come tarde."],
-   ["13:00","Siesta","Mejor dormirla <b>antes</b> de comer que después: Ochanomizu y Asakusa están en el mismo lado de la ciudad y el Airbnb no, así que volver a casa entre las dos cosas cuesta una hora de metro."],
-   ["15:45","Airbnb → Ochanomizu","~25 min. Festivo: el metro va con menos frecuencia, margen extra."],
-   ["16:30","🍱 COMIDA · Bufé de osechi · RESERVADO","<b>Restaurant 1899 Ochanomizu.</b> 90 minutos. Te traen una caja de laca con el osechi y después puedes pedir más de lo que quieras. ¥6.800 por persona (≈ 38 €)."],
-   ["18:15","Ochanomizu → Asakusa","~25 min. Ochanomizu → Akihabara en JR y de ahí a Asakusa."],
-   ["18:45","Senso-ji · hatsumode","La primera visita del año al templo. De noche está iluminado, hay menos agobio que a mediodía y los puestos siguen a tope. Montan calles enteras de <i>yatai</i>: takoyaki, yakisoba, dango, amazake caliente."],
-   ["20:30","Nakamise y alrededores","La calle de puestos que lleva al templo. En Año Nuevo abre hasta tarde."],
-   ["21:30","Vuelta al Airbnb","~35 min desde Asakusa."]
+   ["11:00","Mañana lenta","Venimos de trasnochar y hoy no hay nada que madrugar: el 1 de enero Tokio entero está cerrado hasta media mañana."],
+   ["13:00","Algo ligero","Konbini. Abren 24 h los 365 días y hoy son la red de seguridad de todo Japón. Comemos tarde, a las 16:30, así que conviene picar algo."],
+   ["15:50","Airbnb → Yurakucho","~25 min. Festivo: el metro va con menos frecuencia, salir con margen."],
+   ["16:30","🍱 COMIDA · Unafuji · RESERVADO","<b>Sumiyaki Unafuji, Yurakucho.</b> Anguila a la brasa al estilo de Nagoya. El plato es el <i>hitsumabushi</i>: viene en una tinaja de madera y se come en cuatro pasos distintos (ver abajo en restaurantes). ¥5.750–8.250 por persona según el tamaño."],
+   ["18:15","Vuelta al Airbnb","~25 min. Parada en casa antes de volver a salir. De aquí a Asakusa hay otros 35 min, así que hay que salir sobre las 20:30."],
+   ["20:30","Airbnb → Asakusa","~35 min."],
+   ["21:15","Senso-ji · hatsumode","La primera visita del año al templo. De noche está iluminado, hay bastante menos agobio que a mediodía y los puestos siguen a tope. Montan calles enteras de <i>yatai</i>: takoyaki, yakisoba, dango, castañas asadas, amazake caliente."],
+   ["22:30","Nakamise y callejuelas","La calle de puestos que lleva al templo. Estos días abre hasta tarde."],
+   ["23:30","Vuelta al Airbnb","~35 min. El metro aguanta hasta cerca de medianoche; mirar el último tren antes de confiarse."]
   ],
   activities:[
-   ["Bufé de osechi","La comida tradicional de Año Nuevo, que solo existe estos tres días al año. Reservado.","Reservado"],
-   ["Hatsumode en Senso-ji","Primera visita del año al templo más antiguo de Tokio. Van unos tres millones de personas en los tres primeros días.","Principal"],
-   ["Yatai de Año Nuevo","Los puestos de comida callejera del templo. Funcionan día y noche estas fechas.","Comida"],
-   ["Siesta","En serio: hoy es el día del viaje para no hacer nada por la mañana.","Descanso"]
+   ["Hitsumabushi en Unafuji","La comida del día, reservada. Anguila de Nagoya, una de las mejores de Tokio.","Reservado"],
+   ["Hatsumode en Senso-ji","Primera visita del año al templo más antiguo de Tokio. Pasan unos tres millones de personas en los tres primeros días.","Principal"],
+   ["Yatai de Año Nuevo","Los puestos de comida callejera del templo. Funcionan día y noche estas fechas.","Comida"]
   ],
   restaurants:[
-   ["✅ Restaurant 1899 Ochanomizu","<b>RESERVADO · 16:30 · bufé de osechi.</b> En los bajos del Hotel Ryumeikan Ochanomizu, que abrió como posada en 1899 y de ahí el nombre. El restaurante gira alrededor del té japonés. Te sirven una caja de laca con el osechi y luego pides lo que quieras durante 90 minutos. <b>¥6.800/persona (≈ 38 €).</b> Dirección: 3-4 Kanda-Surugadai, Chiyoda, planta 1. Tel <b>+81 3-3251-1150</b>. A 3 min de la estación de Ochanomizu y 1 min de Shin-Ochanomizu.","€€","maps","Restaurant 1899 Ochanomizu Kanda Surugadai","Comida","https://1899.jp/ochanomizu/osechi/"],
-   ["Yatai del Senso-ji","Los puestos del templo por la noche: takoyaki, yakisoba, dango, castañas, amazake. Es la cena, y además la mejor parte del día. Efectivo.","€","maps","Senso-ji Nakamise Asakusa","Cena"],
-   ["Kura Sushi · Harajuku","Si algo falla: sushi de cinta, abre el 1 de 11:00 a 22:00, pantalla en inglés y barato.","€","maps","Kura Sushi Harajuku","Alternativa"],
-   ["Konbini","7-Eleven, Lawson y FamilyMart abren 24 h los 365 días. El 1 de enero son la red de seguridad de todo Japón.","€","maps","7-Eleven Takadanobaba","Alternativa"]
+   ["✅ Sumiyaki Unafuji · Yurakucho","<b>RESERVADO · 16:30.</b> Segunda sucursal en Tokio de la casa de anguila <i>Unafuji</i> de Nagoya, habitual en la Michelin y en el top 100 de Tabelog. Asan la anguila directamente al carbón, sin cocerla antes, así que queda crujiente por fuera.<br><br><b>Cómo se come el hitsumabushi</b> (son cuatro pasos y se hace así de verdad, no es una tontería para turistas): llega una tinaja de madera con la anguila picada sobre arroz. 1) Se divide en cuatro con la paleta. 2) El primer cuarto, tal cual. 3) El segundo, con cebolleta, wasabi y alga. 4) El tercero, con todo eso y echándole por encima el caldo que te traen aparte, tipo sopa. El cuarto, como más te haya gustado.<br><br><i>Jo-hitsumabushi</i> ¥5.750 (≈ 32 €) · <i>Tokujo</i> ¥8.250 (≈ 46 €), que lleva anguila y media. Está en Hibiya OKUROJI, los arcos del ferrocarril. A 2 min de la estación de Yurakucho. Tel <b>+81 3-6457-9688</b>.","€€€","maps","Sumiyaki Unafuji Yurakucho Hibiya OKUROJI Tokyo","Comida"],
+   ["Yatai del Senso-ji","Los puestos del templo por la noche: takoyaki, yakisoba, dango, castañas, amazake caliente. Esto hace de cena. Solo efectivo.","€","maps","Senso-ji Nakamise Asakusa","Cena"],
+   ["Konbini","7-Eleven, Lawson y FamilyMart abren 24 h los 365 días. Hoy, el plan B de todo.","€","maps","7-Eleven Takadanobaba","Plan B"]
   ],
   transport:[
-   ["Airbnb · Takada","Ochanomizu","🚇 ~25 min. Festivo: horario especial y menos frecuencia, salir con margen.","https://www.google.com/maps/dir/?api=1&origin=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&destination=Restaurant+1899+Ochanomizu%2C+Kanda+Surugadai%2C+Chiyoda%2C+Tokyo&travelmode=transit","Ruta al restaurante"],
-   ["Ochanomizu","Asakusa","🚇 ~25 min. JR hasta Akihabara y de ahí a Asakusa.","https://www.google.com/maps/dir/?api=1&origin=Ochanomizu+Station%2C+Tokyo&destination=Senso-ji%2C+Asakusa%2C+Tokyo&travelmode=transit","Ruta a Senso-ji"],
-   ["Asakusa","Airbnb · Takada","🚇 ~35 min de vuelta.","https://www.google.com/maps/dir/?api=1&origin=Senso-ji%2C+Asakusa%2C+Tokyo&destination=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&travelmode=transit","Ruta de vuelta"]
+   ["Airbnb · Takada","Yurakucho","🚇 ~25 min. Festivo: horario especial y menos frecuencia.","https://www.google.com/maps/dir/?api=1&origin=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&destination=Hibiya+OKUROJI%2C+Yurakucho%2C+Tokyo&travelmode=transit","Ruta al restaurante"],
+   ["Yurakucho","Airbnb","🚇 ~25 min de vuelta.","https://www.google.com/maps/dir/?api=1&origin=Yurakucho+Station%2C+Tokyo&destination=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&travelmode=transit","Ruta de vuelta"],
+   ["Airbnb · Takada","Asakusa","🚇 ~35 min. Si al salir de comer preferimos ir directos, de Yurakucho a Asakusa son solo ~25 min y nos ahorramos una hora de metro.","https://www.google.com/maps/dir/?api=1&origin=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&destination=Senso-ji%2C+Asakusa%2C+Tokyo&travelmode=transit","Ruta a Senso-ji"]
   ],
   routes:[
-   ["Asakusa de noche en Año Nuevo","Asakusa Station → Kaminarimon → Nakamise-dori → Senso-ji → Asakusa Shrine → vuelta por las calles de puestos. Es corto, ~1,5 km, pero con la gente de Año Nuevo se tarda el triple. <strong>ANDANDO SIN PARAR: ~25 MIN · CON PUESTOS Y HATSUMODE: ~2 H 30</strong>.","https://www.google.com/maps/dir/?api=1&origin=Asakusa+Station%2C+Tokyo&destination=Asakusa+Station%2C+Tokyo&travelmode=walking&waypoints=Kaminarimon%2C+Asakusa%2C+Tokyo%7CNakamise-dori%2C+Asakusa%2C+Tokyo%7CSenso-ji%2C+Asakusa%2C+Tokyo%7CAsakusa+Shrine%2C+Tokyo"]
+   ["Asakusa de noche en Año Nuevo","Asakusa Station → Kaminarimon → Nakamise-dori → Senso-ji → Asakusa Shrine → vuelta por las calles de puestos. Son solo ~1,5 km, pero con la gente de Año Nuevo se tarda el triple. <strong>ANDANDO SIN PARAR: ~25 MIN · CON PUESTOS Y HATSUMODE: ~2 H 15</strong>.","https://www.google.com/maps/dir/?api=1&origin=Asakusa+Station%2C+Tokyo&destination=Asakusa+Station%2C+Tokyo&travelmode=walking&waypoints=Kaminarimon%2C+Asakusa%2C+Tokyo%7CNakamise-dori%2C+Asakusa%2C+Tokyo%7CSenso-ji%2C+Asakusa%2C+Tokyo%7CAsakusa+Shrine%2C+Tokyo"]
   ],
   reservations:[
-   ["✅","COMIDA RESERVADA · Bufé de osechi · 16:30","<b>Restaurant 1899 Ochanomizu</b> · 1 de enero a las 16:30 · 2 personas · ¥6.800 por persona (≈ 38 €), 90 minutos.<br><br>Es el osechi, la comida tradicional de Año Nuevo: una caja de laca con veintitantos platitos, cada uno con un significado de buena suerte. Después se puede repetir de lo que quieras.<br><br>Dirección: <b>3-4 Kanda-Surugadai, Chiyoda</b>, planta baja del Hotel Ryumeikan Ochanomizu. Tel <b>+81 3-3251-1150</b>. A 3 min andando de la estación de Ochanomizu, 1 min de Shin-Ochanomizu (línea Chiyoda).<br><br>⚠️ Cancelar el día antes cuesta el 50%, y el mismo día el 100%.","https://www.google.com/maps/search/?api=1&query=Restaurant+1899+Ochanomizu+Kanda+Surugadai+Chiyoda","Ver en el mapa"],
+   ["✅","COMIDA RESERVADA · Unafuji · 16:30","<b>Sumiyaki Unafuji, sucursal de Yurakucho</b> · 1 de enero a las 16:30 · 2 personas.<br><br>Anguila a la brasa al estilo de Nagoya. El plato es el <i>hitsumabushi</i>: <i>jo</i> ¥5.750 (≈ 32 €) o <i>tokujo</i> ¥8.250 (≈ 46 €, anguila y media).<br><br>Está en <b>Hibiya OKUROJI</b>, la galería de tiendas metida bajo los arcos del ferrocarril, entre Yurakucho y Shimbashi. A 2 min de la estación de Yurakucho y 3 de Shimbashi. Tel <b>+81 3-6457-9688</b>.<br><br>⚠️ Confirmar que el 1 de enero abren de verdad: muchos restaurantes cambian el horario esos días sin avisar en las plataformas.","https://www.google.com/maps/search/?api=1&query=Sumiyaki+Unafuji+Yurakucho+Hibiya+OKUROJI+Tokyo","Ver en el mapa"],
    ["🏠","Airbnb Tokio","Noche 4 de 7"]]
  },
  {id:"2027-01-02",label:"Sáb 2",city:"Tokio",title:"Meiji Jingu → Harajuku → Shibuya",subtitle:"Santuario, moda, Omotesando y luces de Shibuya",

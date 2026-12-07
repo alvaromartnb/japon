@@ -145,16 +145,18 @@
      ------------------------------------------------------------------ */
   const totalTok = p => ALLT.reduce((a, c) => a + (p.tok[c] || 0), 0);
 
+  // Las fichas tienen que estar pegadas y en línea recta, en cualquiera de las
+  // 8 direcciones. Se ordenan por casilla antes de comprobar: a lo largo de una
+  // línea el índice siempre crece o decrece de forma constante, así que ordenar
+  // deja los puntos en orden geométrico sea cual sea el orden en que los toques.
   function inLine(sel, extra) {
-    const all = [...sel, extra];
-    if (all.length === 1) return true;
+    const all = [...sel, extra].sort((a, b) => a - b);
+    if (all.length < 2) return true;
     const rc = all.map(i => [Math.floor(i / 5), i % 5]);
-    const [r0, c0] = rc[0], [r1, c1] = rc[1];
-    const dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0);
-    if (Math.abs(r1 - r0) > 1 || Math.abs(c1 - c0) > 1) return false;
-    for (let k = 1; k < all.length; k++) {
-      const [pr, pc] = rc[k - 1], [cr, cc] = rc[k];
-      if (cr - pr !== dr || cc - pc !== dc) return false;
+    const dr = rc[1][0] - rc[0][0], dc = rc[1][1] - rc[0][1];
+    if (Math.abs(dr) > 1 || Math.abs(dc) > 1 || (dr === 0 && dc === 0)) return false;
+    for (let k = 1; k < rc.length; k++) {
+      if (rc[k][0] - rc[k - 1][0] !== dr || rc[k][1] - rc[k - 1][1] !== dc) return false;
     }
     return true;
   }
@@ -395,14 +397,25 @@
     }));
   }
 
+  // Los diálogos se cuelgan del overlay, nunca de api.host: paint() reescribe
+  // host entero y se llevaría el diálogo por delante dejando la partida colgada.
+  let modalOpen = 0;
+  const modalRoot = host => document.querySelector(".gmover") || host;
+
   function ask(host, title, opts) {
+    if (!opts.length) return Promise.resolve(null);
     return new Promise(res => {
+      modalOpen++;
       const d = document.createElement("div");
       d.className = "gmend"; d.style.zIndex = 45;
       d.innerHTML = `<div class="box"><h3 style="font-size:1.1rem">${esc(title)}</h3>
         <div class="row">${opts.map((o, i) => `<button class="btn big" data-i="${i}" style="${o.style || ""}">${o.label}</button>`).join("")}</div></div>`;
-      host.appendChild(d);
-      d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { d.remove(); res(opts[+b.dataset.i].value); }));
+      modalRoot(host).appendChild(d);
+      d.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        if (!d.isConnected) return;
+        d.remove(); modalOpen = Math.max(0, modalOpen - 1);
+        res(opts[+b.dataset.i].value);
+      }));
     });
   }
 
@@ -477,8 +490,9 @@
         <button class="btn big" data-x="no">Cerrar</button>
       </div>
     </div>`;
-    api.host.appendChild(d);
-    const close = () => d.remove();
+    modalOpen++;
+    modalRoot(api.host).appendChild(d);
+    const close = () => { if (d.isConnected) { d.remove(); modalOpen = Math.max(0, modalOpen - 1); } };
     d.querySelector('[data-x="no"]').addEventListener("click", close);
     const bb = d.querySelector('[data-x="buy"]');
     if (bb) bb.addEventListener("click", async () => {
@@ -551,6 +565,7 @@
       api.paint();
     },
     onData(api) {
+      if (modalOpen) return;                       // hay un diálogo abierto: no tocar nada
       const ex = api.readState();
       if (!ex || !ex.st) return;
       if (JSON.stringify(ex.st) === JSON.stringify(api.st)) return;

@@ -540,7 +540,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v48 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v49 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -632,7 +632,8 @@ const PREPAID = [
   { concept: "Airbnb Tokio", detail: "29 dic–5 ene · 7 noches", nights: 7, category: "alojamiento", amount: 510, day: "2026-12-29" },
   { concept: "Seguro de viaje Heymondo", detail: "Póliza 2608953 · 2 personas · con anulación · incluye el servicio AirHelp", category: "otros", amount: 192, day: "2026-12-20" },
   { concept: "Bus Takayama ↔ Shirakawa-go", detail: "28 dic · ida 07:20 y vuelta 15:45 · 2 personas · ¥11.600", category: "transporte", amount: 64.44, day: "2026-12-28" },
-  { concept: "Trenes Kioto → Takayama", detail: "26 dic · Nozomi 24 + Hida 13 · 2 personas · ¥24.240 · reserva 49820", category: "transporte", amount: 134.67, day: "2026-12-26" }
+  { concept: "Trenes Kioto → Takayama", detail: "26 dic · Nozomi 24 + Hida 13 · 2 personas · ¥24.240 · reserva 49820", category: "transporte", amount: 134.67, day: "2026-12-26" },
+  { concept: "Trenes Takayama → Tokio", detail: "29 dic · Hida 11 + Kagayaki 512 · 2 personas · ¥34.280 · reserva 45470", category: "transporte", amount: 190.44, day: "2026-12-29" }
 ];
 const BASE_COST = PREPAID.reduce((a, x) => a + x.amount, 0);
 const PEOPLE = 2;                // para el cálculo "por persona"
@@ -803,7 +804,7 @@ const daysData = [
    ["Nara · ruta circular desde la estación","JR Nara Station → Kofuku-ji → Nara Park → Todai-ji → Nigatsudo → Kasuga Taisha → Naramachi → JR Nara Station. Las mochilas se quedan en la consigna de la estación, así que empieza y acaba en el mismo sitio. <strong>ANDANDO SIN VISITAS: ~75–90 MIN · BLOQUE REAL CON VISITAS + COMIDA: ~5 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Nara+Station%2C+Nara%2C+Japan&destination=Nara+Station%2C+Nara%2C+Japan&travelmode=walking&waypoints=Kofuku-ji%2C+Nara%2C+Japan%7CNara+Park%2C+Nara%2C+Japan%7CTodai-ji%2C+Nara%2C+Japan%7CNigatsudo%2C+Nara%2C+Japan%7CKasuga+Taisha%2C+Nara%2C+Japan%7CNaramachi%2C+Nara%2C+Japan"]
   ],
   reservations:[["🏨","Hotel Resol Trinity Kyoto","23–26 dic · 162 € · confirmada"],
-   ["🎫","RECOGER LOS BILLETES DEL 26 · Kyoto Station","⚠️ <b>Importante y se nos puede olvidar.</b> Los billetes de Kioto → Takayama están comprados pero son <b>billetes de papel que hay que sacar de una máquina antes de subir al tren</b>. Si subimos sin ellos hay que volver a pagar todo. Se sacan en cualquier máquina verde de JR West (las hay en Kyoto Station) con <b>la misma tarjeta VISA acabada en 7416</b> y el <b>PIN de 4 cifras</b>, que está guardado en <b>Documentos → «PIN y tarjeta para recoger los billetes»</b> (eso es privado, no está en la web). Tarda dos minutos. Hacerlo hoy al llegar y no dejarlo para el día 26."],
+   ["🎫","RECOGER LOS BILLETES DEL 26 · Kyoto Station","⚠️ <b>Importante y se nos puede olvidar.</b> Los billetes de Kioto → Takayama están comprados pero son <b>billetes de papel que hay que sacar de una máquina antes de subir al tren</b>. Si subimos sin ellos hay que volver a pagar todo. Son <b>dos reservas: la 49820 (día 26) y la 45470 (día 29)</b>, y las dos se sacan aquí mismo. En cualquier máquina verde de JR West, <b>siempre fuera de los tornos</b> (las de dentro no valen), con <b>la misma tarjeta VISA acabada en 7416</b> y el <b>PIN de 4 cifras</b>, que está guardado en <b>Documentos → «PIN y tarjeta para recoger los billetes»</b> (eso es privado, no está en la web). Tarda dos minutos. Hacerlo hoy al llegar y no dejarlo para el día 26."],
    ["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
  },
  {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama + Gion",subtitle:"Kiyomizu-dera · Sannenzaka · Ninenzaka · Nochebuena",
@@ -972,30 +973,39 @@ const daysData = [
    ["✅","BUS COMPRADO · ida y vuelta","Ida 12072001011 · 07:20 → 08:10 · asientos 4A/4B. Vuelta 12072001321 · 15:45 → 16:35 · asientos 10C/11B. ¥11.600 los dos (≈ 64 €). Los dos e-tickets están en Documentos. Cancelar cuesta ¥100 por persona y trayecto hasta la hora de salida.","https://japanbusonline.com/en/BookInquiry/","Gestionar reserva"],
    ["🏨","Takayama Ouan","Última noche"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-29",label:"Mar 29",city:"Tokio",title:"Takayama → Tokio",subtitle:"Mañana en Takayama · salida 15:17 · llegada al Airbnb ~20:00",
+ {id:"2026-12-29",label:"Mar 29",city:"Takayama → Tokio",title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",
   timeline:[
-   ["08:30","Check-out Takayama","Dejar maletas en recepción y aprovechar la mañana / primeras horas de la tarde con luz."],
-   ["13:00","Comida en Takayama","Comer sin prisas antes de recoger las maletas."],
-   ["14:55","Recoger maletas","Hotel → JR Takayama Station (~3 min andando)."],
-   ["15:17","Takayama → Toyama · Hida 11","Limited Express Hida 11 · llegada Toyama 16:44. Reservar asiento."],
-   ["17:09","Toyama → Tokio · Kagayaki 512","Hokuriku Shinkansen · llegada Tokyo Station ~19:14. Asiento reservado obligatorio."],
-   ["19:15–20:00","Tokyo → Airbnb","Traslado a Takada/Toshima. Objetivo realista: estar instalados alrededor de las 20:00."],
-   ["20:00","Cena cerca del Airbnb","Llegamos con margen para cenar y descansar pronto antes del día 30."]
+   ["07:30","Onsen y desayuno","Último baño en la 13ª planta antes de dejar la habitación."],
+   ["09:00","Check-out","Dejar las mochilas en recepción del Ouan y salir ligeros."],
+   ["09:30","Mercados y casco antiguo","Última vuelta por Miyagawa y Sanmachi Suji. Es el momento de comprar lo que nos falte: sake, cosas de madera de Hida, los sarubobo."],
+   ["12:30","Comida en Takayama","Sin prisas. Si no hemos repetido Hida beef, este es el momento."],
+   ["14:40","Recoger las mochilas","Hotel → JR Takayama Station, ~7 min andando."],
+   ["15:17","🚆 Hida 11 · Takayama → Toyama","<b>Coche 7 · asientos 6-C y 6-D.</b> 1 h 27 min bajando por el valle hacia el mar. Hay luz hasta las 16:44, justo lo que dura el trayecto."],
+   ["16:44","Toyama · TRANSBORDO 25 MIN","Tiempo de sobra. El Hida llega a los andenes de abajo y el shinkansen está arriba, con escaleras mecánicas y ascensor. Los dos billetes juntos en la máquina de transbordo. En Toyama venden <i>masuzushi</i> (trucha prensada en hoja de bambú), que es lo típico de allí, por si queremos cenar en el tren."],
+   ["17:09","🚅 Kagayaki 512 · Toyama → Tokio","<b>Coche 4 · asientos 1-A y 1-B.</b> 2 h 11 min. Pasa por los Alpes y por Nagano; de noche no se ve gran cosa, así que a descansar."],
+   ["19:20","Tokyo Station","El billete base vale hasta <b>cualquier estación de los 23 barrios de Tokio</b>, así que no hay que pagar aparte el tramo hasta Takada: se sigue con el mismo billete."],
+   ["20:00","Airbnb · Takada, Toshima","Instalarse y respirar. Ya no hay más maletas hasta el día 5."],
+   ["20:45","Cena cerca de casa","Algo sencillo en Takadanobaba, que está lleno de sitios baratos y abiertos tarde."]
   ],
   activities:[
-   ["Takada / Mejiro","Reconocer la zona del alojamiento.","Suave"],
-   ["Shinjuku","Cena y paseo si hay energía.","Noche"]
+   ["Mercados de Takayama","Miyagawa, por la mañana. Última oportunidad.","Mañana"],
+   ["Compras en Sanmachi Suji","Sake, madera de Hida, sarubobo.","Compras"],
+   ["Tren a Tokio","Hida 11 + Kagayaki 512. Ya comprado.","Traslado"],
+   ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
   ],
   restaurants:[
-   ["Takada / Takadanobaba","Hay muchísimas opciones económicas; escogeremos algunas cerca del Airbnb.","€–€€","maps","Takadanobaba restaurants Tokyo"],
-   ["Shinjuku","Izakaya/ramen para la primera noche.","€€","maps","Shinjuku restaurants"]
+   ["Comida en Takayama","Última comida antes del tren. Si no hemos repetido Hida beef, aquí.","€€","maps","Hida beef Takayama","Comida"],
+   ["Masuzushi · Toyama Station","Trucha prensada en hoja de bambú, la especialidad de Toyama. Se vende en la estación y se come en el shinkansen. ~¥1.500.","€","maps","Toyama Station masuzushi","Tren"],
+   ["Takadanobaba","Barrio de estudiantes al lado del Airbnb: ramen, gyudon, izakayas baratas y abiertas hasta tarde. Perfecto para la primera noche sin complicarse.","€","maps","Takadanobaba restaurants Tokyo","Cena"]
   ],
   transport:[
-   ["Takayama","Toyama","🚆 Limited Express Hida 11 · objetivo actual 15:17 → 16:44. ~1 h 27 min. Asiento reservado aprox. ¥3.220/persona (≈ 17,89 €).","https://www.google.com/maps/dir/?api=1&origin=Takayama+Station&destination=Toyama+Station&travelmode=transit","Abrir ruta"],
-   ["Toyama","Tokyo Station","🚄 Hokuriku Shinkansen KAGAYAKI 512 · objetivo actual 17:09 → 19:14. ~2 h 05 min. Asiento reservado obligatorio. Aprox. ¥12.980/persona (≈ 72,11 €).","https://www.google.com/maps/dir/?api=1&origin=Toyama+Station&destination=Tokyo+Station&travelmode=transit","Abrir ruta"],
-   ["Tokyo Station","Airbnb · Takada, Toshima","Traslado final al Airbnb. Objetivo realista: llegada ~20:00, con margen para cenar cerca y descansar.","https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo+171-0033%2C+Japan&travelmode=transit","Ruta al Airbnb"]
+   ["Takayama Ouan","JR Takayama Station","🚶 ~7 min andando, con las mochilas."],
+   ["Takayama","Tokio","✅ <b>COMPRADO · reserva 45470 · ¥34.280 los dos (≈ 190,44 €)</b>. 🚆 Hida 11 · 15:17 → 16:44 Toyama · coche 7, asientos 6-C y 6-D. Transbordo de 25 min. 🚅 Kagayaki 512 · 17:09 → 19:20 Tokio · coche 4, asientos 1-A y 1-B. Los dos en Ordinary Car reservado, no fumadores. 4 h 03 min en total.","https://www.westjr.co.jp/global/en/howto/train-reservation/receive/","Recogida de billetes"],
+   ["Tokyo Station","Airbnb · Takada, Toshima","🚇 El billete base llega hasta cualquier estación de los 23 barrios, así que el metro/JR hasta Takadanobaba va incluido. ~30 min.","https://www.google.com/maps/dir/?api=1&origin=Tokyo+Station&destination=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo+171-0033%2C+Japan&travelmode=transit","Ruta al Airbnb"]
   ],
-  reservations:[["🚆","Takayama → Tokio","Reservar Hida 11 + Kagayaki 512. Total orientativo actual: ¥16.200/persona (≈ 90,00 €) · ≈180 € los dos."],["🏠","Airbnb Tokio","29 dic–5 ene · 510 € · sin cambio de alojamiento"]]
+  reservations:[
+   ["✅","TRENES COMPRADOS · Takayama → Tokio","<b>Reserva 45470</b> · Receipt ID AEZ2660L · 2 adultos · ¥34.280 (≈ 190,44 €) pagados con la VISA acabada en 7416.<br><br>🚆 <b>Hida 11</b> · 15:17 Takayama → 16:44 Toyama · <b>coche 7, asientos 6-C y 6-D</b><br>↕ transbordo 25 min en Toyama<br>🚅 <b>Kagayaki 512</b> · 17:09 Toyama → 19:20 Tokio · <b>coche 4, asientos 1-A y 1-B</b><br><br>Ordinary Car reservado, no fumadores. El billete base vale hasta cualquier estación de los 23 barrios de Tokio, del 29 de diciembre al 1 de enero.<br><br>⚠️ <b>Billetes de papel otra vez.</b> Se recogen junto con los del día 26, en Kyoto Station el día 23. En Takayama no se pueden sacar, es zona de JR Central.","https://www.westjr.co.jp/global/en/howto/train-reservation/receive/","Cómo recoger los billetes"],
+   ["🏠","Airbnb Tokio","29 dic–5 ene · 510 € · sin cambio de alojamiento"]]
  },
  {id:"2026-12-30",label:"Mié 30",city:"Tokio",title:"Asakusa + Ueno/Akihabara",subtitle:"Tokio tradicional por la mañana, ciudad por la tarde",
   timeline:[
@@ -1207,8 +1217,6 @@ const BUY_DATES = [
  {key:"buy-teamlab", open:"2026-11-01", day:"2027-01-04", what:"Vigilar las entradas de teamLab Borderless",
   why:"No tienen fecha fija de venta: las sacan por tandas con dos o tres meses de margen. El 4 de enero sigue siendo festivo allí y vuela. Hay que mirarlo cada pocos días y comprar el día que aparezca.",
   link:"https://www.teamlab.art/e/borderless-azabudai/", linkText:"Web de teamLab"},
- {key:"buy-tren29", open:"2026-11-29", hour:"02:00", day:"2026-12-29", what:"Reservar Hida 11 + Kagayaki 512",
-  why:"También a las 10:00 de Japón = 02:00 aquí. Vamos en dirección contraria a la salida masiva de Tokio, así que hay más margen que el día 26, pero del 28 de diciembre al 6 de enero los expresos suelen ser <b>todo asiento reservado</b>: sin reserva no se puede subir ni de pie."},
  {key:"buy-icoca", open:"2026-12-06", day:"2026-12-20", what:"Crear la ICOCA en el movil (Alvaro y Vio)",
   why:"Se hace en 5 minutos desde Cartera del iPhone y no caduca, asi que mejor hecho en casa que en el aeropuerto con prisa. Cada uno la suya. Se puede recargar alli con la tarjeta y lo que sobre se puede pedir de vuelta en una ventanilla de JR West (¥220 de gestion)."},
  {key:"buy-esim", open:"2026-12-05", day:"2026-12-21", what:"Comprar las dos eSIM de Ubigi · 25 GB",

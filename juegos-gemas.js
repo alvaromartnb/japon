@@ -287,7 +287,13 @@
 
   function paint(api) {
     const st = api.st;
-    if (st.over) { api.finish(st.w, st.detail || ""); return; }
+    if (st.over) {
+      if (api.ended) return;                 // el final se canta una sola vez
+      api.ended = true;
+      if (api.mode === "online") api.clearState();   // que no resucite por sincronización
+      api.finish(st.w, st.detail || "");
+      return;
+    }
     const me = api.mode === "online" ? api.me : st.t;
     const foe = swap(me);
     const canAct = api.mode === "online" ? st.t === api.me : true;
@@ -555,19 +561,26 @@
     desc: "Fichas, cartas, coronas y realeza. El más largo y el más estratégico de todos: 20–30 minutos.",
     onlineNote: "Se ve todo, así que vale igual con un móvil mirando los dos o con dos móviles. Con dos, la partida se guarda si la dejáis a medias.",
     start(api) {
-      const fresh = () => newGame();
+      api.ended = false;
       if (api.mode === "online") {
         const ex = api.readState();
-        api.st = (ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 24 * 3600e3) ? ex.st : fresh();
-        if (!api.readState()) api.pushState(api.st);
-      } else api.st = fresh();
+        const usable = ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 24 * 3600e3;
+        if (usable) api.st = ex.st;
+        else {
+          // partida nueva: hay que PISAR lo que hubiera guardado, aunque exista.
+          // Si no, la partida terminada vuelve por sincronización y se repite el final.
+          api.st = newGame();
+          api.pushState(api.st);
+        }
+      } else api.st = newGame();
       api.paint = () => paint(api);
       api.paint();
     },
     onData(api) {
-      if (modalOpen) return;                       // hay un diálogo abierto: no tocar nada
+      if (modalOpen || api.ended) return;          // diálogo abierto o partida ya cerrada
       const ex = api.readState();
       if (!ex || !ex.st) return;
+      if (ex.st.over && !api.st.over) return;      // resto de una partida vieja: ignorar
       if (JSON.stringify(ex.st) === JSON.stringify(api.st)) return;
       api.st = ex.st; paint(api);
     }

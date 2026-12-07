@@ -73,7 +73,9 @@
       });
       if (api.mode === "online") {
         const ex = api.readState();
-        api.st = (ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 12 * 3600e3) ? ex.st : fresh();
+        const usable = ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 12 * 3600e3;
+        api.st = usable ? ex.st : fresh();
+        if (!usable) api.pushState(api.st);   // pisar la partida vieja guardada
       } else api.st = fresh();
       api.tmp = {};
       api.paint = () => paintFlota(api);
@@ -200,7 +202,9 @@
       };
       if (api.mode === "online") {
         const ex = api.readState();
-        api.st = (ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 12 * 3600e3) ? ex.st : fresh();
+        const usable = ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 12 * 3600e3;
+        api.st = usable ? ex.st : fresh();
+        if (!usable) api.pushState(api.st);   // pisar la partida vieja guardada
         api.paint = () => paintDudo(api);
         api.paint();
       } else {
@@ -360,7 +364,9 @@
       const fresh = () => ({ qs: order, i: 0, subj: "A", ans: {}, sc: { A: 0, V: 0 }, t: "A", phase: "subject" });
       if (api.mode === "online") {
         const ex = api.readState();
-        api.st = (ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 6 * 3600e3) ? ex.st : fresh();
+        const usable = ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 6 * 3600e3;
+        api.st = usable ? ex.st : fresh();
+        if (!usable) api.pushState(api.st);   // pisar la partida vieja guardada
       } else api.st = fresh();
       api.tmp = {};
       api.paint = () => paintConocer(api);
@@ -481,7 +487,9 @@
       const fresh = () => ({ qs: order, i: 0, t: Math.random() < .5 ? "A" : "V", sc: { A: 0, V: 0 }, ans: {}, shown: null });
       if (api.mode === "online") {
         const ex = api.readState();
-        api.st = (ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 6 * 3600e3) ? ex.st : fresh();
+        const usable = ex && ex.st && !ex.st.over && Date.now() - (ex.at || 0) < 6 * 3600e3;
+        api.st = usable ? ex.st : fresh();
+        if (!usable) api.pushState(api.st);   // pisar la partida vieja guardada
       } else api.st = fresh();
       api.paint = () => paintTrivial(api);
       api.paint();

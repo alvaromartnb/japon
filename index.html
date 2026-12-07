@@ -540,7 +540,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v49 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v50 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1050,23 +1050,41 @@ const daysData = [
   transport:[["Airbnb","Ginza / Marunouchi","Metro/JR."],["Cena","Zojoji","Dejaremos ruta caminable o metro evitando depender de conexiones tardías."]],
   reservations:[["🍽️","Cena Nochevieja","MUY IMPORTANTE · pendiente"],["🏠","Airbnb Tokio","Noche 3 de 7"]]
  },
- {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo en Tokio",subtitle:"Hatsumode y día deliberadamente ligero",
+ {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo en Tokio",subtitle:"Mañana de resaca · bufé de osechi reservado · hatsumode nocturno en Senso-ji",
   timeline:[
-   ["10:30","Mañana lenta","Desayuno y comprobar aperturas."],
-   ["12:00","Hatsumode","Templo/santuario que elijamos."],
-   ["15:00","Paseo","Zona abierta y sin prisas."],
-   ["18:30","Cena","Reservada o cerca del Airbnb."]
+   ["10:30","Mañana lenta","Venimos de trasnochar. Hoy no hay nada que madrugar: casi todo Tokio está cerrado hasta media mañana de todas formas."],
+   ["12:00","Konbini y vuelta a casa","Los konbini abren 24 h los 365 días. Desayuno-comida ligera para aguantar hasta las 16:30, que hoy se come tarde."],
+   ["13:00","Siesta","Mejor dormirla <b>antes</b> de comer que después: Ochanomizu y Asakusa están en el mismo lado de la ciudad y el Airbnb no, así que volver a casa entre las dos cosas cuesta una hora de metro."],
+   ["15:45","Airbnb → Ochanomizu","~25 min. Festivo: el metro va con menos frecuencia, margen extra."],
+   ["16:30","🍱 COMIDA · Bufé de osechi · RESERVADO","<b>Restaurant 1899 Ochanomizu.</b> 90 minutos. Te traen una caja de laca con el osechi y después puedes pedir más de lo que quieras. ¥6.800 por persona (≈ 38 €)."],
+   ["18:15","Ochanomizu → Asakusa","~25 min. Ochanomizu → Akihabara en JR y de ahí a Asakusa."],
+   ["18:45","Senso-ji · hatsumode","La primera visita del año al templo. De noche está iluminado, hay menos agobio que a mediodía y los puestos siguen a tope. Montan calles enteras de <i>yatai</i>: takoyaki, yakisoba, dango, amazake caliente."],
+   ["20:30","Nakamise y alrededores","La calle de puestos que lleva al templo. En Año Nuevo abre hasta tarde."],
+   ["21:30","Vuelta al Airbnb","~35 min desde Asakusa."]
   ],
   activities:[
-   ["Hatsumode","Primera visita del año a templo o santuario.","Especial"],
-   ["Paseo suave","No cargar el día: muchas cosas tendrán horarios especiales.","Flexible"]
+   ["Bufé de osechi","La comida tradicional de Año Nuevo, que solo existe estos tres días al año. Reservado.","Reservado"],
+   ["Hatsumode en Senso-ji","Primera visita del año al templo más antiguo de Tokio. Van unos tres millones de personas en los tres primeros días.","Principal"],
+   ["Yatai de Año Nuevo","Los puestos de comida callejera del templo. Funcionan día y noche estas fechas.","Comida"],
+   ["Siesta","En serio: hoy es el día del viaje para no hacer nada por la mañana.","Descanso"]
   ],
   restaurants:[
-   ["Hotel / grandes complejos","El 1 de enero casi todo cierra. Los hoteles y los grandes complejos son lo que seguro abre.","€€€","maps","Tokyo restaurants open New Year's Day"],
-   ["Takadanobaba","Plan B cerca del Airbnb; cadenas y zonas universitarias pueden dar más opciones.","€–€€","maps","Takadanobaba restaurants"]
+   ["✅ Restaurant 1899 Ochanomizu","<b>RESERVADO · 16:30 · bufé de osechi.</b> En los bajos del Hotel Ryumeikan Ochanomizu, que abrió como posada en 1899 y de ahí el nombre. El restaurante gira alrededor del té japonés. Te sirven una caja de laca con el osechi y luego pides lo que quieras durante 90 minutos. <b>¥6.800/persona (≈ 38 €).</b> Dirección: 3-4 Kanda-Surugadai, Chiyoda, planta 1. Tel <b>+81 3-3251-1150</b>. A 3 min de la estación de Ochanomizu y 1 min de Shin-Ochanomizu.","€€","maps","Restaurant 1899 Ochanomizu Kanda Surugadai","Comida","https://1899.jp/ochanomizu/osechi/"],
+   ["Yatai del Senso-ji","Los puestos del templo por la noche: takoyaki, yakisoba, dango, castañas, amazake. Es la cena, y además la mejor parte del día. Efectivo.","€","maps","Senso-ji Nakamise Asakusa","Cena"],
+   ["Kura Sushi · Harajuku","Si algo falla: sushi de cinta, abre el 1 de 11:00 a 22:00, pantalla en inglés y barato.","€","maps","Kura Sushi Harajuku","Alternativa"],
+   ["Konbini","7-Eleven, Lawson y FamilyMart abren 24 h los 365 días. El 1 de enero son la red de seguridad de todo Japón.","€","maps","7-Eleven Takadanobaba","Alternativa"]
   ],
-  transport:[["Tokio","Festivo","Festivo: el metro va con horario especial y menos frecuencia. Margen extra en todo."]],
-  reservations:[["🍽️","Comida/cena 1 de enero","PENDIENTE · verificar apertura real"],["🏠","Airbnb Tokio","Noche 4 de 7"]]
+  transport:[
+   ["Airbnb · Takada","Ochanomizu","🚇 ~25 min. Festivo: horario especial y menos frecuencia, salir con margen.","https://www.google.com/maps/dir/?api=1&origin=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&destination=Restaurant+1899+Ochanomizu%2C+Kanda+Surugadai%2C+Chiyoda%2C+Tokyo&travelmode=transit","Ruta al restaurante"],
+   ["Ochanomizu","Asakusa","🚇 ~25 min. JR hasta Akihabara y de ahí a Asakusa.","https://www.google.com/maps/dir/?api=1&origin=Ochanomizu+Station%2C+Tokyo&destination=Senso-ji%2C+Asakusa%2C+Tokyo&travelmode=transit","Ruta a Senso-ji"],
+   ["Asakusa","Airbnb · Takada","🚇 ~35 min de vuelta.","https://www.google.com/maps/dir/?api=1&origin=Senso-ji%2C+Asakusa%2C+Tokyo&destination=3-chome-21-10+Takada%2C+Toshima+City%2C+Tokyo&travelmode=transit","Ruta de vuelta"]
+  ],
+  routes:[
+   ["Asakusa de noche en Año Nuevo","Asakusa Station → Kaminarimon → Nakamise-dori → Senso-ji → Asakusa Shrine → vuelta por las calles de puestos. Es corto, ~1,5 km, pero con la gente de Año Nuevo se tarda el triple. <strong>ANDANDO SIN PARAR: ~25 MIN · CON PUESTOS Y HATSUMODE: ~2 H 30</strong>.","https://www.google.com/maps/dir/?api=1&origin=Asakusa+Station%2C+Tokyo&destination=Asakusa+Station%2C+Tokyo&travelmode=walking&waypoints=Kaminarimon%2C+Asakusa%2C+Tokyo%7CNakamise-dori%2C+Asakusa%2C+Tokyo%7CSenso-ji%2C+Asakusa%2C+Tokyo%7CAsakusa+Shrine%2C+Tokyo"]
+  ],
+  reservations:[
+   ["✅","COMIDA RESERVADA · Bufé de osechi · 16:30","<b>Restaurant 1899 Ochanomizu</b> · 1 de enero a las 16:30 · 2 personas · ¥6.800 por persona (≈ 38 €), 90 minutos.<br><br>Es el osechi, la comida tradicional de Año Nuevo: una caja de laca con veintitantos platitos, cada uno con un significado de buena suerte. Después se puede repetir de lo que quieras.<br><br>Dirección: <b>3-4 Kanda-Surugadai, Chiyoda</b>, planta baja del Hotel Ryumeikan Ochanomizu. Tel <b>+81 3-3251-1150</b>. A 3 min andando de la estación de Ochanomizu, 1 min de Shin-Ochanomizu (línea Chiyoda).<br><br>⚠️ Cancelar el día antes cuesta el 50%, y el mismo día el 100%.","https://www.google.com/maps/search/?api=1&query=Restaurant+1899+Ochanomizu+Kanda+Surugadai+Chiyoda","Ver en el mapa"],
+   ["🏠","Airbnb Tokio","Noche 4 de 7"]]
  },
  {id:"2027-01-02",label:"Sáb 2",city:"Tokio",title:"Meiji Jingu → Harajuku → Shibuya",subtitle:"Santuario, moda, Omotesando y luces de Shibuya",
   timeline:[
@@ -1212,8 +1230,6 @@ const BUY_DATES = [
   why:"Lo más urgente de la lista. El 24 de diciembre no es una cena familiar en Japón, es <b>la</b> noche de parejas del año: los sitios buenos sacan menú de Navidad en octubre y se llenan semanas antes."},
  {key:"buy-cena31", open:"2026-10-01", day:"2026-12-31", what:"Reservar la cena de Nochevieja en Tokio",
   why:"Aquí el problema es el contrario: muchísimos restaurantes <b>cierran</b> del 30 de diciembre al 3 de enero. Los que abren hacen menú cerrado y se reservan con mucha antelación."},
- {key:"buy-ene1", open:"2026-10-01", day:"2027-01-01", what:"Dejar mirado qué abre el 1 de enero",
-  why:"No hay nada que reservar, pero es el día del año con más cosas cerradas en Japón. Hay que elegir dónde comer antes de salir de casa o acabamos en un konbini."},
  {key:"buy-teamlab", open:"2026-11-01", day:"2027-01-04", what:"Vigilar las entradas de teamLab Borderless",
   why:"No tienen fecha fija de venta: las sacan por tandas con dos o tres meses de margen. El 4 de enero sigue siendo festivo allí y vuela. Hay que mirarlo cada pocos días y comprar el día que aparezca.",
   link:"https://www.teamlab.art/e/borderless-azabudai/", linkText:"Web de teamLab"},

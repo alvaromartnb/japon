@@ -133,6 +133,12 @@
       t: Math.random() < .5 ? "A" : "V",
       sel: [], pend: null, log: [], over: 0, w: null
     };
+    // Regla del reglamento que faltaba: el primer jugador sale a cara o cruz, y
+    // el segundo recibe 1 privilegio de compensación por salir después.
+    const segundo = swap(st.t);
+    st.pl[segundo].priv = 1;
+    st.privPool = 2;
+    st.msg = `🎲 Empieza ${P[st.t].name}. ${P[segundo].name} recibe 1 privilegio de compensación.`;
     fillBoard(st);
     for (let k = 0; k < 5; k++) st.rows[1].push(st.decks[1].pop() || null);
     for (let k = 0; k < 4; k++) st.rows[2].push(st.decks[2].pop() || null);

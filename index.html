@@ -198,6 +198,17 @@ details.mini small{display:block;margin-top:7px}
     .malrow small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.35}
     .malrow.done-row b{text-decoration:line-through;opacity:.5}
     .malrow.done-row small{opacity:.45}
+    .dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .cashpill{flex-shrink:0;text-align:right;background:var(--card2,rgba(0,0,0,.04));border-radius:12px;padding:8px 11px;line-height:1.25}
+    .cashpill b{display:block;font-size:1.02rem;white-space:nowrap}
+    .cashpill small{display:block;font-size:.68rem;opacity:.65;max-width:104px}
+    .tlbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
+    #timeline.slim .event p{display:none}
+    #timeline.slim .event.open p{display:block}
+    #timeline.slim .event h4::after{content:" ›";opacity:.4}
+    #timeline.slim .event.open h4::after{content:" ⌄";opacity:.4}
+    #timeline.slim .event{cursor:pointer}
+    .daydocs{margin-top:12px}
     .malbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px}
     .malrow .malbtns{display:flex;gap:6px;align-items:center;flex-shrink:0}
     .malrow.asking{background:rgba(168,31,43,.07);border-radius:9px;padding-left:7px;padding-right:7px}
@@ -471,6 +482,7 @@ select{max-width:100%}
         <div>
           <section id="sec-plan" class="card">
             <h3>🧭 Plan del día</h3>
+            <div id="tlBar" class="tlbar"></div>
             <div id="timeline" class="timeline"></div>
           </section>
 
@@ -504,6 +516,7 @@ select{max-width:100%}
               <div class="muted" style="margin:5px 0 10px">PDF, imagen o tarjeta de embarque. Se guarda solo en este móvil (no se sincroniza) y funciona sin conexión.</div>
               <input id="docInput" type="file">
             </div>
+            <div id="dayDocs" class="daydocs"></div>
             <div id="docs"></div>
           </section>
 
@@ -540,7 +553,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v56 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v59 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -598,6 +611,7 @@ select{max-width:100%}
       <label class="field"><span>Qué es</span><input name="dtitle" placeholder="QR de Visit Japan Web" required maxlength="60"></label>
       <label class="field"><span>De quién (opcional)</span><input name="dwho" placeholder="Álvaro" maxlength="30"></label>
       <label class="field"><span>Foto o captura de pantalla</span><input name="dfile" type="file" accept="image/*" required></label>
+      <label class="field"><span>¿De qué día es? (opcional)</span><select name="dday" id="docDaySel"><option value="">Sin día · solo en Documentos</option></select></label>
       <p class="muted">Se guarda en el archivo privado del viaje, al que solo llegan este móvil y el de Vio. La imagen se reduce de tamaño sola.</p>
       <div class="sheet-actions"><button class="btn red" type="submit">Guardar</button></div>
     </form>
@@ -643,7 +657,7 @@ const FALLBACK_JPY = 180;        // yenes por euro si aún no hay tipo online
    DATOS DEL ITINERARIO (edita aquí el plan)
    ===================================================================== */
 const daysData = [
- {id:"2026-12-20",label:"Dom 20",city:"Vuelo",title:"Madrid → Osaka",subtitle:"Empieza el viaje · salida de Madrid a las 10:30",
+ {id:"2026-12-20",label:"Dom 20",city:"Vuelo",title:"Madrid → Osaka",subtitle:"Empieza el viaje · salida de Madrid a las 10:30",cash:0,
   timeline:[
    ["07:00","Aeropuerto de Madrid","Llegar con margen para facturación, seguridad y embarque."],
    ["10:30","MAD → PVG · MU710","China Eastern · Turista · 12 h 50 min · 2 asientos seleccionados."]
@@ -656,7 +670,7 @@ const daysData = [
    ["✈️","Vuelo MU710","Localizador PJ1HKT · 2 asientos seleccionados"]
   ]
  },
- {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",
+ {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",cash:10000,
   timeline:[
    ["06:20","Llegada a Shanghái PVG","Escala de 2 h 35 min."],
    ["08:55","PVG → KIX · MU225","China Eastern · 2 h 15 min · 2 asientos seleccionados."],
@@ -708,7 +722,7 @@ const daysData = [
    ["📶","COMPRAR eSIM · Ubigi 25 GB","2 × plan de 25 GB / 30 días, una por móvil. Unos 28 € cada una. Red NTT Docomo + KDDI, que es la que mejor llega a Takayama y Shirakawa-go. Llega un QR al correo: instalarlo en casa y activar al aterrizar. Permite compartir datos sin límite.","https://cellulardata.ubigi.com/esim-japan/","Comprar en Ubigi"]
   ]
  },
- {id:"2026-12-22",label:"Mar 22",city:"Osaka",title:"Castillo y norte de Osaka",subtitle:"Castillo · santuario · la arcada más larga de Japón · Nakazakicho · mirador de noche",
+ {id:"2026-12-22",label:"Mar 22",city:"Osaka",title:"Castillo y norte de Osaka",subtitle:"Castillo · santuario · la arcada más larga de Japón · Nakazakicho · mirador de noche",cash:10000,
   timeline:[
    ["08:40","Hotel → Castillo","🚇 Taisho (N11) → Morinomiya (N20). Línea N DIRECTA, sin transbordo. ~17 min · ¥290/persona. Desde Morinomiya, 10 min andando hasta la torre."],
    ["09:00–11:30","Castillo de Osaka","El monumento principal de la ciudad: torre blanca y dorada sobre murallas enormes, rodeada de foso y parque. Museo dentro y mirador arriba (¥1.200). Abre a las 9:00; cuanto antes, menos cola. Al lado, el jardín Nishinomaru (¥300, cierra a las 16:30)."],
@@ -759,7 +773,7 @@ const daysData = [
    ["♨️","Baño público · Hotel Sobial Osaka Dome","3F hombres / 2F mujeres · 15:00–01:00 y 05:00–09:00.","https://sobial.jp/facilities/index.html","Web oficial"]
   ]
  },
- {id:"2026-12-23",label:"Mié 23",city:"Osaka → Nara → Kioto",title:"Nara de camino a Kioto",subtitle:"Ciervos y el Gran Buda por el camino · llegada a Kioto por la tarde",
+ {id:"2026-12-23",label:"Mié 23",city:"Osaka → Nara → Kioto",title:"Nara de camino a Kioto",subtitle:"Ciervos y el Gran Buda por el camino · llegada a Kioto por la tarde",cash:10000,
   timeline:[
    ["08:10","Check-out Osaka","Salir andando hacia JR Taisho Station (~1 min). Las mochilas van con nosotros y se dejan en consigna en Nara."],
    ["08:25","Taisho → Nara · DIRECTO","JR 大和路快速 / <b>Yamatoji Rapid</b>. Sale de nuestra propia estación y llega a Nara sin ningún cambio. ~48 min · ¥820/persona (≈ 4,56 €). <b>Sin reserva</b>: se entra con la ICOCA. Salen cada 15 min, así que si perdemos uno no pasa nada."],
@@ -788,11 +802,9 @@ const daysData = [
    ["Pontocho + río Kamo","Muy agradable de noche. Cena en Kioto.","Noche"]
   ],
   restaurants:[
-   ["Nakatanidou","Parada obligatoria de camino a Naramachi: hacen el mochi a la vista, dos tíos machacándolo a martillo a toda velocidad. ¥150 la pieza. Es un espectáculo de dos minutos y se come andando.","€","maps","Nakatanidou Nara","Snack"],
-   ["Harishin","Casa de comerciantes del siglo XVIII reconvertida en restaurante, en pleno Naramachi. Menú <i>kamitsumichi</i> de mediodía por ¥2.800 (≈ 15,50 €) con una bandeja de ocho o nueve platitos. Mismo sitio desde hace generaciones.","€€","maps","Harishin Naramachi Nara","Comida"],
-   ["Kamameshi Shizuka","Arroz cocinado en su propia olla de hierro, especialidad de Nara. Local sencillo y antiguo junto al parque. Desde ¥1.500.","€€","maps","Kamameshi Shizuka Nara Park","Comida"],
-   ["Pontocho Alley","Para la cena en Kioto. Sin reserva: se baja el callejón y se mira. Hay desde yakitori barato hasta kaiseki.","€€–€€€","maps","Pontocho Alley Kyoto","Cena"],
-   ["Gion Tanto","Okonomiyaki cerca de Gion, por si llueve o apetece algo rápido y caliente.","€€","maps","Gion Tanto Kyoto","Cena"]
+   ["⭐ Soba-dokoro Kitahara","<b>Aquí comemos.</b> Soba hecha a mano en Suimoncho, a tiro de piedra del Todai-ji, o sea justo donde vamos a estar a mediodía. Casa pequeña: 6 mesas y 12 sitios de tatami. <i>Zaru soba</i> ¥870, <i>tororo</i> de ñame de Yamato ¥970, tempura de verduras y langostino ¥950. Se come por unos ¥1.000 (≈ 5,50 €).<br><br>Abre de 11:00 a 15:00 y cierra al agotarse. <b>Cierra los martes y el segundo miércoles de mes</b>: el 23 es cuarto miércoles, así que abre. Tel +81 742-22-0448. No se reserva.","€","maps","そば処 喜多原 奈良市水門町50","Comida"],
+   ["Nakatanidou","De camino, parada de dos minutos: hacen el mochi a la vista, dos tíos machacándolo a martillo a toda velocidad. ¥150 la pieza y se come andando.","€","maps","Nakatanidou Nara","Snack"],
+   ["Harishin","<b>Plan B</b> si Kitahara está lleno o cerrado. Casa de comerciantes del siglo XVIII en Naramachi, menú de mediodía ¥2.800 con una bandeja de ocho o nueve platitos.","€€","maps","Harishin Naramachi Nara","Plan B"]
   ],
   transport:[
    ["Hotel Sobial / JR Taisho","JR Nara","🚆 <b>JR Yamatoji Rapid (大和路快速), directo y sin cambios.</b> ~48 min · ¥820/persona (≈ 4,56 €). NO necesita reserva: se entra con ICOCA. Frecuencia cada ~15 min. Es el mismo tren que ya pasa por Taisho, no hay que ir a Osaka Station.","https://www.google.com/maps/dir/?api=1&origin=Taisho+Station%2C+Osaka%2C+Japan&destination=Nara+Station%2C+Nara%2C+Japan&travelmode=transit","Abrir ruta en Maps"],
@@ -807,73 +819,97 @@ const daysData = [
    ["🎫","RECOGER LOS BILLETES DEL 26 · Kyoto Station","⚠️ <b>Importante y se nos puede olvidar.</b> Los billetes de Kioto → Takayama están comprados pero son <b>billetes de papel que hay que sacar de una máquina antes de subir al tren</b>. Si subimos sin ellos hay que volver a pagar todo. Son <b>dos reservas: la 49820 (día 26) y la 45470 (día 29)</b>, y las dos se sacan aquí mismo. En cualquier máquina verde de JR West, <b>siempre fuera de los tornos</b> (las de dentro no valen), con <b>la misma tarjeta VISA acabada en 7416</b> y el <b>PIN de 4 cifras</b>, que está guardado en <b>Documentos → «PIN y tarjeta para recoger los billetes»</b> (eso es privado, no está en la web). Tarda dos minutos. Hacerlo hoy al llegar y no dejarlo para el día 26."],
    ["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
  },
- {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama + Gion",subtitle:"Kiyomizu-dera · Sannenzaka · Ninenzaka · Nochebuena",
+ {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama de punta a punta",subtitle:"Kiyomizu al amanecer · el Camino de la Filosofía · Gion de noche · Nochebuena",cash:13000,
   timeline:[
-   ["08:00","Kiyomizu-dera","Empezar pronto."],
-   ["10:30","Sannenzaka + Ninenzaka","Calles históricas."],
-   ["13:00","Higashiyama","Comida por la zona."],
-   ["15:30","Chion-in → Yasaka / Gion","Añadir Chion-in al recorrido y seguir andando hacia Yasaka y Gion."],
-   ["19:30","Cena de Nochebuena · Kohaku","<b>RESERVADO</b> · obanzai en machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555."]
-  ],
-  routes:[
-   ["Higashiyama → Gion → Pontocho","Kiyomizu-dera → Sannenzaka → Ninenzaka → Kodai-ji → Chion-in → Yasaka Shrine → Hanamikoji (Gion) → Pontocho. ~3–3,5 km. <strong>ANDANDO SIN VISITAS: ~50–60 MIN · CON VISITAS/COMIDA: ~5–7 H</strong>. La idea es avanzar siempre hacia el centro sin volver sobre nuestros pasos.","https://www.google.com/maps/dir/?api=1&origin=Kiyomizu-dera%2C+Kyoto%2C+Japan&destination=Pontocho+Alley%2C+Kyoto%2C+Japan&travelmode=walking&waypoints=Sannenzaka%2C+Kyoto%2C+Japan%7CNinenzaka%2C+Kyoto%2C+Japan%7CKodai-ji%2C+Kyoto%2C+Japan%7CChion-in%2C+Kyoto%2C+Japan%7CYasaka+Shrine%2C+Kyoto%2C+Japan%7CHanamikoji+Street%2C+Gion%2C+Kyoto%2C+Japan"]
+   ["07:00","Salir del hotel","Bus o taxi hasta Kiyomizu, ~20 min. Hoy el madrugón es lo que salva el día."],
+   ["07:20","Kiyomizu-dera","<b>Abre a las 6:00, el único templo de Kioto que abre tan pronto.</b> A las 7:20 está casi vacío y el sol sale justo entonces, de frente sobre la ciudad desde la terraza de madera. A las 11:00 esto es una romería. ¥500 · <b>acepta tarjeta</b> (la ventanilla de la derecha del todo)."],
+   ["08:30","Sannenzaka y Ninenzaka","Bajando desde el templo. Dos calles empedradas de casas de madera, de las más bonitas de Japón y de las más llenas a media mañana. A esta hora las tenéis para vosotros. Gratis."],
+   ["09:15","Kodai-ji","Templo que mandó construir la viuda de un shogun en su memoria. Jardín seco y un bosque de bambú pequeño al fondo. ¥600, <b>efectivo</b>."],
+   ["10:00","Santuario Yasaka","El de los farolillos, al final de la calle de Gion. Gratis y abierto siempre."],
+   ["10:30","Chion-in","La puerta de madera más grande de Japón, de 1621: 24 metros. El recinto es gratis. Impresiona de tamaño."],
+   ["11:15","Subir a Nanzen-ji","~20 min andando hacia el norte, o bus."],
+   ["11:35","Nanzen-ji","Lo que hay que ver aquí es el <b>acueducto de ladrillo</b> que cruza el recinto, de 1890, que parece romano metido en un templo japonés. Entrar al recinto es gratis; subir a la puerta Sanmon, ¥600. Cierra a las 16:30 en invierno."],
+   ["12:40","Comida · yudofu","Tofu hervido en caldo de alga con guarniciones. Es <b>el plato de invierno de esta zona</b> y se come sentado en tatami mirando a un jardín. ~¥3.500/persona."],
+   ["14:00","Camino de la Filosofía","Dos kilómetros de sendero junto a un canal con cerezos, de Nanzen-ji a Ginkaku-ji. Se llama así porque un filósofo lo recorría todos los días pensando. ~35 min andando sin parar."],
+   ["14:45","Ginkaku-ji","El Pabellón de Plata, que nunca llegó a cubrirse de plata. Lo bueno es el jardín de musgo y el cono de arena rastrillada. <b>Cierra a las 16:30 en invierno.</b> ¥1.000 (lo subieron del 500 en abril de 2026), <b>efectivo</b>."],
+   ["16:00","Bajar a Gion","Bus 100 o 5, ~25 min. Anochece a las 16:52."],
+   ["16:40","Gion de noche","<b>Aquí es cuando esto funciona de verdad.</b> Con los farolillos encendidos y sin sol, Hanamikoji y sobre todo el canal de Shirakawa son otra cosa. Es la mejor hora del día para este barrio, y además ya no se puede visitar nada más porque todo ha cerrado."],
+   ["18:15","Vuelta al hotel","Está a 10 min andando de Gion. Ducha y cambio antes de cenar."],
+   ["19:30","Cena de Nochebuena · Kohaku","<b>RESERVADO</b> · obanzai en una machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555."]
   ],
   activities:[
-   ["Kiyomizu-dera","Una de las visitas principales de Kioto.","Principal"],
-   ["Sannenzaka y Ninenzaka","Paseo fotogénico entre casas tradicionales.","Paseo"],
-   ["Chion-in","Añadido al recorrido principal de Higashiyama; encaja de camino hacia Yasaka/Gion.","Principal"],
-   ["Kodai-ji / Yasaka","Elegir según tiempo y energía.","Flexible"],
-   ["Gion","Paseo nocturno respetuoso por el barrio.","Noche"],
-   ["Ginkaku-ji + Philosopher’s Path + Nanzen-ji","Opcional solo si sobra bastante tiempo o cambiamos el plan. Es otro bloque de media jornada en el este de Kioto.","Opcional"],
-   ["Sanjusangen-do","Opcional cercano a Higashiyama; interesante sobre todo si llueve o queremos una visita interior.","Opcional"],
-   ["☔ Cooking Sun · Izakaya Class","Plan interior si llueve: 14:00–17:00 en una machiya de Kioto. Cocinamos platos de izakaya (karaage, okonomiyaki y más) y los vamos comiendo. Para 2 personas: ¥10.000/persona (≈ 55,56 €).","Opcional lluvia","https://www.cooking-sun.com/kyoto-cooking-class/","Ver / reservar"]
+   ["Kiyomizu-dera","A las 7:20, con el amanecer y sin gente. ¥500.","Principal"],
+   ["Camino de la Filosofía","El paseo del canal, de Nanzen-ji a Ginkaku-ji.","Principal"],
+   ["Ginkaku-ji","Pabellón de Plata y jardín de musgo. Cierra 16:30.","Principal"],
+   ["Nanzen-ji","El acueducto de ladrillo. Recinto gratis.","Templo"],
+   ["Sannenzaka y Ninenzaka","Las calles empedradas, vacías a las 8:30.","Paseo"],
+   ["Kodai-ji","Jardín seco y bambú pequeño. ¥600.","Templo"],
+   ["Chion-in","La puerta de madera más grande de Japón. Gratis.","Templo"],
+   ["Yasaka y Gion","Al anochecer, con los farolillos. Gratis.","Noche"],
+   ["☔ Cooking Sun","Si llueve: clase de cocina en el centro, bajo techo.","Lluvia"]
   ],
   restaurants:[
-   ["Izuju","Sushi estilo Kioto cerca de Yasaka. Buena opción de comida durante Higashiyama/Gion.","€€","maps","Izuju Kyoto","Comida"],
-   ["Gion Sushi Hira","Sushi omakase en barra. Curso actual ¥13.200/persona (≈ 73,33 €); turnos online 17:00 y 19:00. Muy buena candidata para Nochebuena.","€€€","maps","Gion Sushi Hira Kyoto","Cena","https://www.tablecheck.com/en/shops/sushi-hira/reserve"],
-   ["Gion Sushi Nakamura","Omakase de sushi más premium. Cena actual ¥23.100/persona (≈ 128,33 €): aperitivos, pescado y 12 nigiri.","€€€€","maps","Gion Sushi Nakamura Kyoto","Cena","https://www.tablecheck.com/en/shops/gion-sushi-nakamura/reserve"],
-   ["Kyoto Gion Tempura Endo Yasaka","Tempura de alta cocina en Gion. Para el 24/25 tiene cursos de cena; referencia: desde ¥16.000/persona (≈ 88,89 €) en opciones de cena, más servicio según asiento.","€€€€","maps","Kyoto Gion Tempura Endo Yasaka Main Branch","Cena","https://www.tablecheck.com/en/shops/honten-endo/reserve"],
-   ["Yakiniku Nikudoushi Kyoto Gion","Yakiniku/Wagyu para una Nochebuena menos formal y muy japonesa. Curso con sirloin ¥5.500/persona (≈ 30,56 €).","€€","maps","Yakiniku Nikudoushi Kyoto Gion","Cena","https://www.tablecheck.com/en/nikudoushi-kyotogion/reserve/experiences"],
-   ["Gion Karyo","Kaiseki de Kioto; mantener como alternativa tradicional si finalmente nos apetece un menú degustación japonés.","€€€€","maps","Gion Karyo Kyoto","Cena"]
+   ["⭐ Okutan Nanzenji","<b>Aquí comemos.</b> Llevan sirviendo <i>yudofu</i> desde 1635, dentro del recinto de Nanzen-ji: tofu hervido en caldo de alga que te hacen en la mesa, con tempura y guarniciones, sentados en tatami mirando al jardín. Cae justo donde estaremos a mediodía. ~¥3.500/persona (≈ 19 €). <b>Efectivo.</b>","€€","maps","Okutan Nanzenji Kyoto","Comida"],
+   ["Hinode Udon","<b>Plan B</b> si Okutan está lleno: udon casero de toda la vida a dos pasos de Nanzen-ji, por ¥800. Sitio de barrio, nada de turistas.","€","maps","Hinode Udon Nanzenji Kyoto","Plan B"],
+   ["✅ Kohaku","<b>CENA DE NOCHEBUENA RESERVADA · 19:30.</b> Obanzai, que es la comida casera de Kioto: muchos platitos de verdura de temporada. En una machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555.","€€€","maps","Kohaku Nakagyo Kyoto","Cena"]
   ],
-  transport:[["Hotel","Higashiyama","Bus/metro + paseo. Prepararemos la ruta exacta desde el Resol Trinity."]],
-  reservations:[["🏨","Hotel Resol Trinity Kyoto","Noche 2 de 3"],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"],["✅","CENA RESERVADA · Kohaku · 19:30","Obanzai de Kioto en una machiya tradicional cerca de Pontocho y el río Kamo. 4,6 sobre 1.165 reseñas. Unos 20–25 € por cabeza. Es solo con reserva. Dirección: 282-2 Minamikurumayacho, Nakagyo. Tel <b>+81 75-252-6555</b>.","https://www.google.com/maps/search/?api=1&query=Kohaku+obanzai+Minamikurumayacho+Nakagyo+Kyoto","Ver en el mapa"]]
- },
- {id:"2026-12-25",label:"Vie 25",city:"Kioto",title:"Arashiyama",subtitle:"Bambú · Tenryu-ji · Odai Sushi · Nijo",
-  timeline:[
-   ["08:00","Arashiyama","Llegar temprano."],
-   ["09:00","Bambú + Tenryu-ji","Zona principal."],
-   ["12:30","Comida · Odai Sushi","<b>Sin reserva: hay que plantarse.</b> 8 plazas, un señor mayor en su propia casa. Menú único ¥4.500, 10 nigiri que elige él. <b>Solo efectivo.</b> Saga, a ~20 min andando del bambú. No se ve desde la calle."],
-   ["14:00","Salir de Arashiyama","Volver hacia el centro sin alargar demasiado la sobremesa."],
-   ["14:45–16:00","Nijo Castle","Añadido como visita principal. Castillo/palacio del shogunato; aporta algo distinto a los templos."],
-   ["16:15","Kinkaku-ji","Solo como opcional si el horario, la luz y la energía encajan; no forzarlo."]
+  transport:[
+   ["Hotel Resol Trinity","Kiyomizu-dera","🚌 Bus 急行100 desde Kawaramachi, o taxi por ~¥1.200 que a las 7 de la mañana merece la pena. ~20 min.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto&destination=Kiyomizu-dera%2C+Kyoto&travelmode=transit","Ruta a Kiyomizu"],
+   ["Ginkaku-ji","Gion","🚌 Bus 100 o 5 hacia el sur. ~25 min · ¥230/persona.","https://www.google.com/maps/dir/?api=1&origin=Ginkaku-ji%2C+Kyoto&destination=Gion%2C+Kyoto&travelmode=transit","Ruta a Gion"],
+   ["Gion","Hotel Resol Trinity","🚶 ~10 min andando cruzando el río.","https://www.google.com/maps/dir/?api=1&origin=Gion%2C+Kyoto&destination=Hotel+Resol+Trinity+Kyoto&travelmode=walking","Ruta al hotel"]
   ],
   routes:[
-   ["Arashiyama a pie","Saga-Arashiyama Station → Tenryu-ji → Bamboo Grove → Nonomiya Shrine → Togetsukyo Bridge. ~2,5–3 km. <strong>ANDANDO SIN VISITAS: ~35–45 MIN · CON VISITAS: ~3–4 H</strong>. Kinkaku-ji queda fuera de este paseo y se haría después en transporte.","https://www.google.com/maps/dir/?api=1&origin=Saga-Arashiyama+Station%2C+Kyoto%2C+Japan&destination=Togetsukyo+Bridge%2C+Kyoto%2C+Japan&travelmode=walking&waypoints=Tenryu-ji%2C+Kyoto%2C+Japan%7CArashiyama+Bamboo+Forest%2C+Kyoto%2C+Japan%7CNonomiya+Shrine%2C+Kyoto%2C+Japan"]
+   ["Higashiyama · de sur a norte y vuelta","Kiyomizu-dera → Sannenzaka → Kodai-ji → Yasaka → Chion-in → Nanzen-ji → Camino de la Filosofía → Ginkaku-ji. Todo en línea recta hacia el norte, sin volver sobre nuestros pasos; la vuelta a Gion se hace en bus. <strong>ANDANDO SIN VISITAS: ~2 H · BLOQUE REAL CON TEMPLOS Y COMIDA: ~9 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Kiyomizu-dera%2C+Kyoto&destination=Ginkaku-ji%2C+Kyoto&travelmode=walking&waypoints=Sannenzaka%2C+Kyoto%7CKodai-ji%2C+Kyoto%7CYasaka+Shrine%2C+Kyoto%7CChion-in%2C+Kyoto%7CNanzen-ji%2C+Kyoto%7CPhilosopher%27s+Path%2C+Kyoto"]
+  ],
+  reservations:[["🏨","Hotel Resol Trinity Kyoto","Noche 2 de 3"],
+   ["✅","CENA RESERVADA · Kohaku · 19:30","Nochebuena. Obanzai en machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555."],
+   ["💴","Efectivo de hoy","Kodai-ji, Nanzen-ji, Ginkaku-ji y la comida son solo efectivo. Kiyomizu es el único que acepta tarjeta. Contando los dos: unos <b>¥13.000</b>."]]
+ },
+ {id:"2026-12-25",label:"Vie 25",city:"Kioto",title:"Sagano, valle arriba",subtitle:"Bambú vacío al amanecer · Odai Sushi a las 11 · Kinkaku-ji al atardecer",cash:18000,
+  timeline:[
+   ["07:00","Salir del hotel","Tozai hasta Nijo y JR hasta Saga-Arashiyama. ~45 min."],
+   ["07:45","Bosque de bambú","<b>A esta hora está vacío.</b> Es gratis y no cierra nunca; el problema es de 10:00 a 16:00, cuando no se puede ni andar. Amanece a las 7:03, así que hay luz y no hay nadie. 20 minutos y seguimos."],
+   ["08:30","Tenryu-ji","Abre a las 8:30 y entramos de los primeros. Jardín del siglo XIV que nunca ha sido replantado: el estanque y las montañas del fondo están exactamente igual que hace 700 años. ¥500 el jardín, ¥800 con los edificios. <b>Efectivo.</b>"],
+   ["09:35","Jojakko-ji","Empieza la subida del valle. Templo en ladera con pagoda y la mejor vista de la zona desde arriba. ¥500, <b>efectivo</b>. Hasta las 16:30."],
+   ["10:20","Giou-ji","Diminuto y todo cubierto de musgo, con una cabaña de paja. Cinco minutos de ver y se queda. ¥500, <b>efectivo</b>. Opcional si vamos justos."],
+   ["11:00","Comida · Odai Sushi","<b>Llegamos a la hora de abrir y por eso comemos aquí.</b> Ocho plazas, un señor mayor haciendo sushi en su propia casa. No reservan y no se ve desde la calle. Menú único ¥4.500, 10 nigiri que elige él. <b>Solo efectivo.</b> Está en Kariwakecho, a mitad de camino entre la estación y los templos de arriba, así que no nos desvía."],
+   ["12:30","Subir a Adashino","~20 min andando por Saga-Toriimoto: un barrio protegido de casas de madera y tejado de paja, el antiguo camino de peregrinación al monte Atago. Ni souvenirs ni autobuses, solo dos hileras de casas viejas."],
+   ["12:50","Adashino Nenbutsu-ji","<b>El bueno.</b> 8.000 budas de piedra en filas, recogidos del campo hace un siglo, que recuerdan a los muertos sin nombre: eso es el <i>Sai no Kawara</i>. Y detrás, un camino de bambú de 50 metros donde no hay nadie. ¥500, <b>efectivo</b>. En invierno la última entrada es a las 15:30."],
+   ["13:40","Otagi Nenbutsu-ji","Diez minutos más arriba. 1.200 estatuas de piedra talladas en los años 80 por gente corriente que vino a un taller del templo: cada una tiene su cara y su chiste, una con una raqueta de tenis, otra abrazando dos gatos, otra partiéndose de risa. Todo cubierto de musgo y casi siempre vacío. ¥1.000, <b>efectivo, hay una caja en la entrada</b>. <b>Cierra miércoles y sábados</b>: hoy es viernes."],
+   ["14:30","Bajar a la parada","~20 min cuesta abajo por la misma calle de casas de madera."],
+   ["15:00","Hacia Kinkaku-ji","Bus 直行 o taxi, ~30 min. Pilla de camino al centro, no es desviarse."],
+   ["15:40","Kinkaku-ji","<b>A esta hora y no antes.</b> El sol se pone a las 16:52 y el pabellón de oro da de lleno al oeste: la última hora de luz es cuando se ve bien y además ya se ha ido media excursión. Cierra a las 17:00. ¥500, <b>efectivo y no hay cajeros cerca</b>."],
+   ["16:45","Vuelta al centro","Bus 205, ~40 min."],
+   ["18:30","Cena en el centro","Sin reserva. Después de la caminata de hoy, lo que apetezca cerca del hotel."]
   ],
   activities:[
-   ["Bosque de bambú","Mejor pronto para evitar la mayor afluencia.","Principal"],
-   ["Tenryu-ji","Templo y jardines.","Templo"],
-   ["Puente Togetsukyo","Paseo por el río.","Paseo"],
-   ["Nijo Castle","Añadido al plan principal al volver de Arashiyama.","Principal"],
-   ["Kinkaku-ji","Opcional; solo si encaja sin correr.","Opcional"],
-   ["☔ Cooking Sun · Izakaya Class","Si el 25 llueve mucho podemos cambiar parte de la tarde por este curso 14:00–17:00. ¥10.000/persona (≈ 55,56 €). Se cocina y se come durante la clase.","Opcional lluvia","https://www.cooking-sun.com/kyoto-cooking-class/","Ver / reservar"]
+   ["Bosque de bambú","A las 07:45, vacío. Gratis.","Principal"],
+   ["Adashino Nenbutsu-ji","Los 8.000 budas y el bambú sin gente. Lo mejor del día.","Principal"],
+   ["Otagi Nenbutsu-ji","Las 1.200 estatuas con cara propia. Cerrado miércoles y sábados.","Principal"],
+   ["Kinkaku-ji","El Pabellón de Oro, a última luz. Cierra 17:00.","Principal"],
+   ["Tenryu-ji","Jardín del siglo XIV. ¥500.","Templo"],
+   ["Jojakko-ji","Pagoda y vistas del valle. ¥500.","Templo"],
+   ["Saga-Toriimoto","El barrio de casas de madera por el que se sube.","Paseo"],
+   ["Giou-ji","Jardín de musgo diminuto. Opcional.","Opcional"],
+   ["☔ Cooking Sun","Si llueve: clase de cocina en el centro, bajo techo.","Lluvia"]
   ],
   restaurants:[
-   ["⭐ Odai Sushi","<b>LA COMIDA DEL DÍA.</b> Ocho plazas en la casa de un señor mayor, en Saga. No hay carta: menú único de <b>¥4.500</b> (≈ 25 €) con 10 nigiri que elige él esa mañana. Wasabi rallado de verdad. 4,8 sobre 374 reseñas. <b>Solo efectivo, no hablan inglés y no se ve desde la calle</b>: guarda el punto en el mapa. Abre 11:00–15:00, cierra lunes. No se reserva por internet; o se llama al <b>+81 75-872-6612</b> o se va a las 11:00 en punto.","€€","maps","Odai Sushi Sagakariwakecho Kyoto","Comida"],
-   ["Arashiyama Yoshimura","Alternativa si Odai está cerrado o lleno. Soba junto al río, sin convertir la comida en un evento largo.","€€","maps","Arashiyama Yoshimura Kyoto","Comida"],
-   ["Unagi Hirokawa","Segunda alternativa. Anguila a la brasa en Arashiyama. Una-jyu desde ¥3.900 + impuestos; curso B ¥6.900 + impuestos. Reserva obligatoria con <b>¥3.000 de depósito por tarjeta y sin devolución si cancelas</b>, aunque sí dejan cambiar la fecha. Te echan 30 min después de comer y cancelan si llegas con más de 20 min de retraso.","€€€","maps","Unagi Hirokawa Arashiyama Kyoto","Comida","https://unagi-hirokawa.jp/en/reservation.html"],
-   ["Shoraian","Tofu-kyo ryori / estilo kaiseki en un entorno precioso de Arashiyama. Lo dejamos como alternativa, no como primera elección si el 24 hacemos degustación tradicional.","€€€","maps","Shoraian Kyoto","Comida","https://www.shoraian.com/reservation-contact/"],
-   ["Arashiyama zona estación","Opción rápida si vamos justos de tiempo.","€–€€","maps","Arashiyama Station Kyoto","Comida"],
-   ["Kyoto Tempura Ten no Meshi Gion","Tempura omakase para una cena diferente. Special Course ¥9.350/persona (≈ 51,94 €).","€€€","maps","Kyoto Tempura Ten no Meshi Gion","Cena","https://booking.ebica.jp/webrsv/plan_search/e014009386/32799?language=en"],
-   ["Wagyu Sukiyaki GOKU · Gion","Sukiyaki con A5 Wagyu. Set 250 g ¥7.800/persona (≈ 43,33 €). Muy distinto del sushi y buena opción para Navidad.","€€€","maps","WAGYU SUKIYAKI GOKU Kyoto Gion Shijo","Cena","https://www.tablecheck.com/es/goku-kyotogionshijo"],
-   ["Yakiniku Nikudoushi Kyoto Gion","Yakiniku de wagyu. Curso con sirloin ¥5.500/persona (≈ 30,56 €); opción especial pero bastante contenida de precio.","€€","maps","Yakiniku Nikudoushi Kyoto Gion","Cena","https://www.tablecheck.com/en/nikudoushi-kyotogion/reserve/experiences"],
-   ["Kawaramachi / Pontocho","Plan flexible sin reserva: izakaya, yakitori, ramen o sushi por el centro.","€€","maps","Kawaramachi Kyoto restaurants","Cena"]
+   ["⭐ Odai Sushi","<b>Aquí comemos, a las 11:00 en punto.</b> Ocho plazas y un señor mayor, el señor Sakamoto, haciendo sushi en su propia casa en Saga. Menú único de 10 nigiri que elige él, ¥4.500 (≈ 25 €). <b>No reservan y es solo efectivo.</b> Abre de 11:00 a 15:00: con ocho sitios, llegar a la hora de abrir no es manía, es la única forma de asegurarlo. 9-22 Sagakariwakecho. Tel +81 75-872-6612.","€€€","maps","Odai Sushi 9-22 Sagakariwakecho Ukyo Kyoto","Comida"],
+   ["Yudofu en Saga-Toriimoto","<b>Plan B</b> si Odai Sushi está lleno: tofu hervido en caldo de alga, el plato de invierno de esta zona. Hay casas con tatami en la propia calle de subida. ~¥2.000.","€€","maps","yudofu Saga Toriimoto Arashiyama","Plan B"]
   ],
-  transport:[["Centro Kioto","Arashiyama","JR Sagano desde Kyoto Station hasta Saga-Arashiyama, ~15 min · ¥240. Alternativa: Hankyu hasta Arashiyama."],["Arashiyama","Nijo Castle","De vuelta hacia el centro. JR Sagano hasta Nijo Station, ~12 min · ¥200."]],
-  reservations:[["🍣","COMIDA · Odai Sushi · 11:00","Sin reserva previa: se va a la hora de apertura. Ocho plazas. Menú único ¥4.500 por persona, solo efectivo. 9-22 Sagakariwakecho, Ukyo. Tel +81 75-872-6612.","https://www.google.com/maps/search/?api=1&query=Odai+Sushi+Sagakariwakecho+Ukyo+Kyoto","Ver en el mapa"],["🏨","Hotel Resol Trinity Kyoto","Última noche"],["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
+  transport:[
+   ["Hotel Resol Trinity","Arashiyama","🚇 Tozai hasta Nijo → JR Sagano hasta Saga-Arashiyama. ~45 min · ¥480/persona · ICOCA. Saliendo a las 07:00 estamos en el bambú a las 07:45.","https://www.google.com/maps/dir/?api=1&origin=Hotel+Resol+Trinity+Kyoto&destination=Arashiyama+Bamboo+Grove%2C+Kyoto&travelmode=transit","Ruta a Arashiyama"],
+   ["Saga-Toriimoto","Kinkaku-ji","🚌 Bus desde la parada de Toriimoto o taxi (~¥2.500, que entre dos y con la hora justa compensa). ~30 min.","https://www.google.com/maps/dir/?api=1&origin=Otagi+Nenbutsu-ji%2C+Kyoto&destination=Kinkaku-ji%2C+Kyoto&travelmode=transit","Ruta a Kinkaku-ji"],
+   ["Kinkaku-ji","Hotel Resol Trinity","🚌 Bus 205 hasta el centro. ~40 min · ¥230/persona.","https://www.google.com/maps/dir/?api=1&origin=Kinkaku-ji%2C+Kyoto&destination=Hotel+Resol+Trinity+Kyoto&travelmode=transit","Ruta de vuelta"]
+  ],
+  routes:[
+   ["Sagano · valle arriba en línea recta","Bambú → Tenryu-ji → Jojakko-ji → Giou-ji → Odai Sushi → Saga-Toriimoto → Adashino → Otagi. Todo es la misma calle subiendo, sin volver atrás ni una vez: la comida cae justo en medio. <strong>ANDANDO SIN VISITAS: ~1 H 20 · BLOQUE REAL CON TEMPLOS Y COMIDA: ~7 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Arashiyama+Bamboo+Grove%2C+Kyoto&destination=Otagi+Nenbutsu-ji%2C+Kyoto&travelmode=walking&waypoints=Tenryu-ji%2C+Kyoto%7CJojakko-ji%2C+Kyoto%7CGiou-ji%2C+Kyoto%7COdai+Sushi%2C+Sagakariwakecho%2C+Kyoto%7CSaga-Toriimoto+Preserved+Street%2C+Kyoto%7CAdashino+Nenbutsu-ji%2C+Kyoto"]
+  ],
+  reservations:[["🏨","Hotel Resol Trinity Kyoto","Noche 3 de 3"],
+   ["💴","Día de mucho efectivo","Todos los templos de hoy son solo efectivo y Odai Sushi también. Contando los dos: unos <b>¥18.000</b>. Sacar en un 7-Eleven antes de salir, porque en Sagano no hay cajeros."],
+   ["⚠️","Otagi cierra miércoles y sábados","El 25 es viernes, así que abre. Pero si movemos el día, ojo con eso."]]
  },
- {id:"2026-12-26",label:"Sáb 26",city:"Kioto → Takayama",title:"Fushimi Inari y tren a Takayama",subtitle:"Los torii por la mañana · Nozomi 24 + Hida 13 · ✅ TRENES COMPRADOS",
+ {id:"2026-12-26",label:"Sáb 26",city:"Kioto → Takayama",title:"Fushimi Inari y tren a Takayama",subtitle:"Los torii por la mañana · Nozomi 24 + Hida 13 · ✅ TRENES COMPRADOS",cash:6000,
   timeline:[
    ["07:15","Desayuno y recoger","Las mochilas van con nosotros en el tren. No se envía nada por mensajería."],
    ["08:00","Check-out y dejar las mochilas","Se dejan en recepción del Resol Trinity y se recogen a mediodía."],
@@ -918,7 +954,7 @@ const daysData = [
    ["🏨","Takayama Ouan","26–29 dic · 613 €"],
    ["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",
+ {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",cash:12000,
   timeline:[
    ["08:30","Mercados matinales","Paseo y desayuno."],
    ["10:00","Sanmachi Suji","Casco antiguo."],
@@ -942,7 +978,7 @@ const daysData = [
   transport:[["A pie","Centro de Takayama","Gran parte del día se puede hacer andando desde el hotel."]],
   reservations:[["🏨","Takayama Ouan","Noche 2 de 3"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-28",label:"Lun 28",city:"Shirakawa-go",title:"Excursión a Shirakawa-go",subtitle:"Bus 07:20 ida · 15:45 vuelta · todo comprado",
+ {id:"2026-12-28",label:"Lun 28",city:"Shirakawa-go",title:"Excursión a Shirakawa-go",subtitle:"Bus 07:20 ida · 15:45 vuelta · todo comprado",cash:6000,
   timeline:[
    ["07:05","Takayama Bus Center","Parada 4, delante del centro de autobuses, pegado a la estación. Salir del hotel a las 07:00."],
    ["07:20","Takayama → Shirakawa-go","<b>RESERVADO</b> · asientos 4A/4B · reserva 12072001011. Llegada 08:10."],
@@ -973,7 +1009,7 @@ const daysData = [
    ["✅","BUS COMPRADO · ida y vuelta","Ida 12072001011 · 07:20 → 08:10 · asientos 4A/4B. Vuelta 12072001321 · 15:45 → 16:35 · asientos 10C/11B. ¥11.600 los dos (≈ 64 €). Los dos e-tickets están en Documentos. Cancelar cuesta ¥100 por persona y trayecto hasta la hora de salida.","https://japanbusonline.com/en/BookInquiry/","Gestionar reserva"],
    ["🏨","Takayama Ouan","Última noche"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-29",label:"Mar 29",city:"Takayama → Tokio",title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",
+ {id:"2026-12-29",label:"Mar 29",city:"Takayama → Tokio",title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",cash:6000,
   timeline:[
    ["07:30","Onsen y desayuno","Último baño en la 13ª planta antes de dejar la habitación."],
    ["09:00","Check-out","Dejar las mochilas en recepción del Ouan y salir ligeros."],
@@ -1007,7 +1043,7 @@ const daysData = [
    ["✅","TRENES COMPRADOS · Takayama → Tokio","<b>Reserva 45470</b> · Receipt ID AEZ2660L · 2 adultos · ¥34.280 (≈ 190,44 €) pagados con la VISA acabada en 7416.<br><br>🚆 <b>Hida 11</b> · 15:17 Takayama → 16:44 Toyama · <b>coche 7, asientos 6-C y 6-D</b><br>↕ transbordo 25 min en Toyama<br>🚅 <b>Kagayaki 512</b> · 17:09 Toyama → 19:20 Tokio · <b>coche 4, asientos 1-A y 1-B</b><br><br>Ordinary Car reservado, no fumadores. El billete base vale hasta cualquier estación de los 23 barrios de Tokio, del 29 de diciembre al 1 de enero.<br><br>⚠️ <b>Billetes de papel otra vez.</b> Se recogen junto con los del día 26, en Kyoto Station el día 23. En Takayama no se pueden sacar, es zona de JR Central.","https://www.westjr.co.jp/global/en/howto/train-reservation/receive/","Cómo recoger los billetes"],
    ["🏠","Airbnb Tokio","29 dic–5 ene · 510 € · sin cambio de alojamiento"]]
  },
- {id:"2026-12-30",label:"Mié 30",city:"Tokio",title:"Asakusa + Ueno/Akihabara",subtitle:"Tokio tradicional por la mañana, ciudad por la tarde",
+ {id:"2026-12-30",label:"Mié 30",city:"Tokio",title:"Asakusa + Ueno/Akihabara",subtitle:"Tokio tradicional por la mañana, ciudad por la tarde",cash:8000,
   timeline:[
    ["08:30","Asakusa","Senso-ji y Nakamise."],
    ["12:00","Comida","Asakusa."],
@@ -1031,7 +1067,7 @@ const daysData = [
   transport:[["Airbnb","Asakusa","Ruta desde Takada/Takadanobaba a cerrar con metro/JR."],["Asakusa","Ueno → Akihabara","Desplazamientos cortos en metro/JR."]],
   reservations:[["🏠","Airbnb Tokio","Noche 2 de 7"]]
  },
- {id:"2026-12-31",label:"Jue 31",city:"Tokio",title:"Nochevieja",subtitle:"Mercado de Ameyoko · cena de anguila a las 16:30 · campanadas en Senso-ji",
+ {id:"2026-12-31",label:"Jue 31",city:"Tokio",title:"Nochevieja",subtitle:"Mercado de Ameyoko · cena de anguila a las 16:30 · campanadas en Senso-ji",cash:6000,
   timeline:[
    ["10:30","Ameyoko · Ueno","El mercado callejero bajo las vías. El 30 y el 31 es cuando más ambiente tiene de todo el año: medio Tokio comprando marisco, fruta y cosas para el Año Nuevo, con los vendedores gritando precios. Mejor por la mañana, que muchos cierran pronto hoy."],
    ["13:00","Picar por el mercado","Hay puestos de ostras, brochetas y fruta. Hoy se cena pronto, a las 16:30, así que mejor picar poco."],
@@ -1069,7 +1105,7 @@ const daysData = [
    ["🎆","Sorteo de Odaiba","PENDIENTE · gratis, pero hay que apuntarse antes del 10 de diciembre. Si toca, la medianoche se hace allí en vez de en Senso-ji.","https://tokyo-nighttime-project.jp/entry.html","Apuntarse"],
    ["🏠","Airbnb Tokio","Noche 3 de 7"]]
  },
- {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo",subtitle:"El día con más cosas cerradas del año · nada reservado, y mejor así",
+ {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo",subtitle:"El día con más cosas cerradas del año · nada reservado, y mejor así",cash:6000,
   timeline:[
    ["12:00","Dormir","Venimos de estar en la calle hasta las dos. Hoy no hay nada que madrugar: el 1 de enero Tokio está cerrado de todas formas."],
    ["14:00","Konbini","7-Eleven, Lawson y FamilyMart abren 24 h los 365 días. Hoy son la red de seguridad de todo Japón."],
@@ -1090,7 +1126,7 @@ const daysData = [
   transport:[["Tokio","Festivo","Festivo nacional: el metro va con horario de domingo y menos frecuencia. Los grandes almacenes están cerrados y los museos también."]],
   reservations:[["🏠","Airbnb Tokio","Noche 4 de 7"]]
  },
- {id:"2027-01-02",label:"Sáb 2",city:"Tokio",title:"Meiji Jingu → Harajuku → Shibuya",subtitle:"Santuario, moda, Omotesando y luces de Shibuya",
+ {id:"2027-01-02",label:"Sáb 2",city:"Tokio",title:"Meiji Jingu → Harajuku → Shibuya",subtitle:"Santuario, moda, Omotesando y luces de Shibuya",cash:8000,
   timeline:[
    ["09:00","Meiji Jingu","Visita temprana."],
    ["11:30","Harajuku","Takeshita / calles secundarias."],
@@ -1113,7 +1149,7 @@ const daysData = [
   transport:[["Airbnb","Meiji Jingu","JR/metro."],["Omotesando","Shibuya","Se puede hacer parte andando."]],
   reservations:[["🏠","Airbnb Tokio","Noche 5 de 7"]]
  },
- {id:"2027-01-03",label:"Dom 3",city:"Tokio",title:"Shinjuku",subtitle:"Mirador, calles, luces y cena",
+ {id:"2027-01-03",label:"Dom 3",city:"Tokio",title:"Shinjuku",subtitle:"Mirador, calles, luces y cena",cash:8000,
   timeline:[
    ["10:30","Shinjuku","Explorar lado oeste/este."],
    ["14:00","Tokyo Metropolitan Government Building","Mirador si está abierto."],
@@ -1136,7 +1172,7 @@ const daysData = [
   transport:[["Airbnb","Shinjuku","Muy sencillo desde la zona de Takadanobaba/Takada."]],
   reservations:[["🏠","Airbnb Tokio","Noche 6 de 7"]]
  },
- {id:"2027-01-04",label:"Lun 4",city:"Tokio",title:"teamLab + Azabudai / Roppongi",subtitle:"Día cubierto y última gran noche en Tokio",
+ {id:"2027-01-04",label:"Lun 4",city:"Tokio",title:"teamLab + Azabudai / Roppongi",subtitle:"Día cubierto y última gran noche en Tokio",cash:8000,
   timeline:[
    ["10:00","teamLab Borderless","Entrada con hora reservada."],
    ["13:00","Azabudai Hills","Comida y paseo."],
@@ -1158,7 +1194,7 @@ const daysData = [
   transport:[["Airbnb","Azabudai Hills","Metro; ruta exacta cuando tengamos hora de teamLab."]],
   reservations:[["🎨","teamLab Borderless","PENDIENTE · comprar entrada con hora"],["🍽️","Cena final","PENDIENTE"],["🏠","Airbnb Tokio","Última noche"]]
  },
- {id:"2027-01-05",label:"Mar 5",city:"Tokio → Madrid",title:"Último día + Haneda",subtitle:"Vuelo HND 17:10 · llegar al aeropuerto con margen",
+ {id:"2027-01-05",label:"Mar 5",city:"Tokio → Madrid",title:"Último día + Haneda",subtitle:"Vuelo HND 17:10 · llegar al aeropuerto con margen",cash:8000,
   timeline:[
    ["09:00","Check-out / maletas","Guardar equipaje si hace falta."],
    ["10:00","Últimas compras","Cerca del alojamiento o estación conveniente."],
@@ -1173,7 +1209,7 @@ const daysData = [
   transport:[["Airbnb","Haneda","Ruta exacta con maletas y margen; priorizar comodidad sobre ahorrar un transbordo."],["HND","PVG","Shanghai Airlines FM896 · 17:10"]],
   reservations:[["✈️","Vuelo FM896","HND 17:10 → PVG 19:15 · localizador PJ1HKT · 2 asientos seleccionados"],["🏠","Airbnb Tokio","Check-out"]]
  },
- {id:"2027-01-06",label:"Mié 6",city:"Vuelo",title:"Shanghái → Madrid",subtitle:"Último tramo · llegada a Madrid a las 08:00",
+ {id:"2027-01-06",label:"Mié 6",city:"Vuelo",title:"Shanghái → Madrid",subtitle:"Último tramo · llegada a Madrid a las 08:00",cash:3000,
   timeline:[
    ["00:50","PVG → MAD · MU709","China Eastern · Turista · 14 h 10 min · 2 asientos seleccionados."],
    ["08:00","Madrid","Fin del viaje."]
@@ -1429,6 +1465,15 @@ function yen(html) {
 const WX_TTL = 30 * 60e3;
 const SNOW = new Set([71, 73, 75, 77, 85, 86]), STORM = new Set([95, 96, 99]);
 const RAIN = new Set([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
+const CLIMA = {
+  "Madrid":      [3, 11, "Seco y frío de madrugada."],
+  "Osaka":       [3, 10, "Poca lluvia, viento frío."],
+  "Kioto":       [1, 9,  "Más frío que Osaka. Alguna nevada ligera."],
+  "Takayama":    [-5, 4, "Nieve habitual. Montaña a 570 m."],
+  "Shirakawa-go":[-6, 2, "Nieve casi segura y mucha acumulada."],
+  "Tokio":       [2, 11, "Muy seco y soleado. El invierno de Tokio es luminoso."]
+};
+let tlSlim = localStorage.getItem("jp3_tl") !== "full";
 const wxKey = m => `jp3_wx_${m.lat},${m.lon}`;
 const daysAway = id => dateNum(id) - dateNum(todayId());
 const forecastable = id => daysAway(id) >= -1 && daysAway(id) <= 15;
@@ -1496,7 +1541,14 @@ function renderConditions(d) {
   const w = dayWx(d.id);
   sun.innerHTML = `🌅 ${w?.sunrise || meta.sunrise} <span style="opacity:.45">·</span> 🌇 ${w?.sunset || meta.sunset} <span style="opacity:.62">(${meta.place})</span>`;
   const away = daysAway(d.id);
-  if (away > 15) { weather.innerHTML = `🌦️ Tiempo: aparecerá solo ${away - 15 === 1 ? "mañana" : `en ${away - 15} días`} <span style="opacity:.6">(16 días antes)</span>`; return; }
+  if (away > 15) {
+    const c = CLIMA[meta.place];
+    const cuando = away - 15 === 1 ? "mañana" : `en ${away - 15} días`;
+    weather.innerHTML = c
+      ? `📊 Media histórica en ${esc(meta.place)}: <b>${c[0]}–${c[1]} °C</b>. ${esc(c[2])} <span style="opacity:.55">· la previsión real sale ${cuando}</span>`
+      : `🌦️ Tiempo: aparecerá solo ${cuando} <span style="opacity:.6">(16 días antes)</span>`;
+    return;
+  }
   if (away < -1 && !w) { weather.innerHTML = `🌦️ Tiempo: día pasado`; return; }
   if (!w) { weather.innerHTML = navigator.onLine ? `🌦️ Actualizando ${meta.place}…` : `🌦️ Sin conexión · la previsión aparecerá al conectarse`; return; }
   const [icon, label] = weatherLabels[w.code] || ["🌦️", "Variable"];
@@ -1851,7 +1903,7 @@ function renderDay() {
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
-  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label} · ${d.city}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${d.title}</h2><p>${yen(d.subtitle)}</p></div>
+  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label} · ${d.city}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${d.title}</h2><p>${yen(d.subtitle)}</p></div>${d.cash ? `<div class="cashpill" title="Efectivo estimado para los dos"><b>💴 ¥${d.cash.toLocaleString("es-ES")}</b><small>efectivo mínimo, los dos</small></div>` : ""}
     <div class="dayhead-side"><div class="citytag">📍 ${d.city}</div><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
@@ -1859,7 +1911,11 @@ function renderDay() {
     </div></div>`;
   renderConditions(d); renderWeatherAlert(d); renderFx(); renderNow(d);
 
-  $("#timeline").innerHTML = d.timeline.map(e => `<div class="event"><div class="time">${e[0]}</div><div class="rail"><div class="dot"></div></div><div><h4>${yen(e[1])}</h4><p>${yen(e[2])}</p></div></div>`).join("");
+  const tl = $("#timeline");
+  tl.className = "timeline" + (tlSlim ? " slim" : "");
+  tl.innerHTML = d.timeline.map((e, k) => `<div class="event" data-action="tl-one" data-k="${k}"><div class="time">${e[0]}</div><div class="rail"><div class="dot"></div></div><div><h4>${yen(e[1])}</h4><p>${yen(e[2])}</p></div></div>`).join("");
+  const bar = $("#tlBar");
+  if (bar) bar.innerHTML = `<button class="btn soft small" data-action="tl-mode">${tlSlim ? "Ver detalle" : "Ver resumen"}</button>`;
 
   const routeCard = $("#routeCard");
   if (d.routes && d.routes.length) {
@@ -1892,6 +1948,7 @@ function renderDay() {
   setFold("sec-res", d.reservations.length);
   setFold("sec-ours", 0);
   setFold("sec-notes", 0);
+  renderDayDocs(d);
   renderDocs();
   renderDayDynamic();
 }
@@ -1960,6 +2017,13 @@ async function getDocs(day) {
   catch { return []; }
 }
 async function deleteDoc(id) { if (!confirm("¿Borrar este documento de este móvil?")) return; const db = await dbOpen(); const tx = db.transaction(STORE, "readwrite"); tx.objectStore(STORE).delete(id); tx.oncomplete = renderDocs; }
+function renderDayDocs(d) {
+  const box = $("#dayDocs"); if (!box) return;
+  const mine = docsArr().filter(x => x.day === d.id);
+  box.innerHTML = mine.length ? mine.map(x =>
+    `<div class="reservation"><div class="emoji">📄</div><div><b>${esc(x.title)}</b>${x.who ? `<small>${esc(x.who)}</small>` : ""}<div class="actions"><button class="btn red small" data-action="doc-view" data-id="${esc(x.id)}">Abrir</button></div></div></div>`
+  ).join("") : "";
+}
 async function renderDocs() {
   const day = current, docs = await getDocs(day), box = $("#docs");
   if (day !== current) return;
@@ -2635,6 +2699,8 @@ document.addEventListener("click", ev => {
     case "toggle-check": { const k = el.dataset.key; const prev = S.cols.checks[k] || {}; store.put("checks", k, { ...prev, done: !prev.done, at: Date.now() }); break; }
     case "toggle-task": { const t = S.cols.tasks[id]; if (t) store.put("tasks", id, { ...t, done: !t.done, doneAt: Date.now() }); break; }
     case "delete-task": if (confirm("¿Quitar esta tarea?")) store.del("tasks", id); break;
+    case "tl-mode": tlSlim = !tlSlim; localStorage.setItem("jp3_tl", tlSlim ? "slim" : "full"); renderDay(); break;
+    case "tl-one": if (tlSlim) el.classList.toggle("open"); break;
     case "mal-edit": malEdit = !malEdit; malAsk = null; renderTodo(); break;
     case "mal-ask": malAsk = el.dataset.key; renderTodo(); break;
     case "mal-no": malAsk = null; renderTodo(); break;
@@ -2683,18 +2749,22 @@ document.addEventListener("click", ev => {
     case "clear-filters": dayFilter = "all"; catFilter = "all"; renderExpensesView(); break;
   }
 });
+(() => { const sel = $("#docDaySel"); if (!sel) return;
+  daysData.forEach(d => { const o = document.createElement("option"); o.value = d.id; o.textContent = `${d.label} · ${d.city}`; sel.appendChild(o); });
+})();
 $("#docForm").addEventListener("submit", async ev => {
   ev.preventDefault();
   const f = ev.target;
   const title = f.elements.dtitle.value.trim();
   const who = f.elements.dwho.value.trim();
+  const day = f.elements.dday ? f.elements.dday.value : "";
   const file = f.elements.dfile.files[0];
   if (!title || !file) return;
   const btn = f.querySelector('button[type="submit"]');
   btn.disabled = true; btn.textContent = "Guardando…";
   try {
     const img = await shrinkImage(file);
-    store.put("docs", uid(), { title, who, img, createdAt: Date.now() });
+    store.put("docs", uid(), { title, who, img, day, createdAt: Date.now() });
     $("#docDialog").close();
     toast("Documento guardado");
   } catch (e) {

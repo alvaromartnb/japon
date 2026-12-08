@@ -1,5 +1,5 @@
 /* Service worker · permite abrir la web sin conexión (metro, avión…) */
-const CACHE = "japon-v56";
+const CACHE = "japon-v59";
 const CORE = ["./", "index.html", "juegos.js", "juegos-duelos.js", "juegos-tablero.js", "juegos-ocultos.js", "juegos-gemas.js", "juegos-gemas-tutorial.js", "juegos-maestros.js", "juegos-maestros-tutorial.js", "juegos-bazar.js", "juegos-bazar-tutorial.js", "juegos-retales.js", "juegos-retales-tutorial.js", "juegos-maravillas.js", "juegos-maravillas-tutorial.js", "juegos-mus.js", "juegos-mus-tutorial.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

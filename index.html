@@ -574,7 +574,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v65 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v66 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1494,7 +1494,7 @@ const CLIMA = {
 let tlSlim = localStorage.getItem("jp3_tl") !== "full";
 const wxKey = m => `jp3_wx_${m.lat},${m.lon}`;
 const daysAway = id => dateNum(id) - dateNum(todayId());
-const forecastable = id => daysAway(id) >= -1 && daysAway(id) <= 15;
+const forecastable = id => daysAway(id) >= -1 && daysAway(id) <= 16;
 let wxBusy = false;
 async function refreshWeather(force = false) {
   if (wxBusy || !navigator.onLine) return;
@@ -1514,6 +1514,10 @@ async function refreshWeather(force = false) {
   }));
   wxBusy = false;
   weatherChanged();
+}
+function wxRango(meta) {
+  const c = readJSON(wxKey(meta), null), t = c?.daily?.time;
+  return t && t.length ? { ini: t[0], fin: t[t.length - 1], n: t.length } : null;
 }
 function dayWx(id) {
   const m = dayConditions[id]; if (!m) return null;
@@ -1559,16 +1563,15 @@ function renderConditions(d) {
   const w = dayWx(d.id);
   sun.innerHTML = `🌅 ${w?.sunrise || meta.sunrise} <span style="opacity:.45">·</span> 🌇 ${w?.sunset || meta.sunset} <span style="opacity:.62">(${meta.place})</span>`;
   const away = daysAway(d.id);
-  if (away > 15) {
-    const c = CLIMA[meta.place];
-    const cuando = away - 15 === 1 ? "mañana" : `en ${away - 15} días`;
-    weather.innerHTML = c
-      ? `📊 Media histórica en ${esc(meta.place)}: <b>${c[0]}–${c[1]} °C</b>. ${esc(c[2])} <span style="opacity:.55">· la previsión real sale ${cuando}</span>`
-      : `🌦️ Tiempo: aparecerá solo ${cuando} <span style="opacity:.6">(16 días antes)</span>`;
+  if (!w) {
+    if (away < -1) { weather.innerHTML = `🌦️ Tiempo: día pasado`; return; }
+    const r = wxRango(meta), c = CLIMA[meta.place];
+    const media = c ? `📊 Media histórica en ${esc(meta.place)}: <b>${c[0]}–${c[1]} °C</b>. ${esc(c[2])}` : `🌦️ Todavía sin previsión`;
+    if (!r) { weather.innerHTML = navigator.onLine ? `🌦️ Actualizando ${esc(meta.place)}…` : `${media} <span style="opacity:.55">· sin conexión, la previsión llegará al conectarse</span>`; return; }
+    const d2 = x => { const [, m, dd] = x.split("-"); return `${+dd} ${["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"][+m - 1]}`; };
+    weather.innerHTML = `${media} <span style="opacity:.55">· la previsión de hoy solo llega hasta el ${d2(r.fin)}</span>`;
     return;
   }
-  if (away < -1 && !w) { weather.innerHTML = `🌦️ Tiempo: día pasado`; return; }
-  if (!w) { weather.innerHTML = navigator.onLine ? `🌦️ Actualizando ${meta.place}…` : `🌦️ Sin conexión · la previsión aparecerá al conectarse`; return; }
   const [icon, label] = weatherLabels[w.code] || ["🌦️", "Variable"];
   weather.innerHTML = `${icon} ${label} · ${w.min}–${w.max} °C${Number.isFinite(w.rain) ? ` · lluvia ${w.rain}%` : ""} <span style="opacity:.6">· ${timeAgo(w.at)}</span>`;
 }

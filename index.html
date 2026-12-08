@@ -198,6 +198,24 @@ details.mini small{display:block;margin-top:7px}
     .malrow small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px;line-height:1.35}
     .malrow.done-row b{text-decoration:line-through;opacity:.5}
     .malrow.done-row small{opacity:.45}
+    .cashbar{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;background:rgba(168,31,43,.07);
+      border-left:3px solid var(--red,#a81f2b);border-radius:0 10px 10px 0;padding:9px 12px;margin:0 0 14px}
+    .cashbar b{font-size:1.06rem;white-space:nowrap}
+    .cashbar .eur{opacity:.6;font-size:.9rem}
+    .cashbar small{flex-basis:100%;font-size:.79rem;opacity:.72;line-height:1.4}
+    .blk{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line,rgba(0,0,0,.08));cursor:pointer}
+    .blk:last-child{border-bottom:0}
+    .blk .bt{flex:0 0 52px;font-variant-numeric:tabular-nums;font-weight:700;opacity:.75;font-size:.88rem;padding-top:1px}
+    .blk .bb{flex:1;min-width:0}
+    .blk .bl{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;opacity:.5;margin-bottom:2px}
+    .blk .bn{font-weight:600;line-height:1.35}
+    .blk.meal .bn{color:var(--red,#a81f2b)}
+    .blk .bd{display:none;margin-top:7px}
+    .blk.open .bd{display:block}
+    .blk .bd p{margin:0 0 7px;font-size:.88rem;line-height:1.5;opacity:.85}
+    .blk .bd p b.h{display:block;opacity:1;font-weight:700}
+    .blk .bn::after{content:" ›";opacity:.35}
+    .blk.open .bn::after{content:" ⌄";opacity:.35}
     .dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
     .cashpill{flex-shrink:0;text-align:right;background:var(--card2,rgba(0,0,0,.04));border-radius:12px;padding:8px 11px;line-height:1.25}
     .cashpill b{display:block;font-size:1.02rem;white-space:nowrap}
@@ -482,6 +500,7 @@ select{max-width:100%}
         <div>
           <section id="sec-plan" class="card">
             <h3>🧭 Plan del día</h3>
+            <div id="cashBar"></div>
             <div id="tlBar" class="tlbar"></div>
             <div id="timeline" class="timeline"></div>
           </section>
@@ -553,7 +572,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v60 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v62 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -670,7 +689,7 @@ const daysData = [
    ["✈️","Vuelo MU710","Localizador PJ1HKT · 2 asientos seleccionados"]
   ]
  },
- {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",cash:10000,
+ {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",cash:10000,cashNote:"Carga de la ICOCA y los puestos de Kuromon y Dotonbori.",
   timeline:[
    ["06:20","Llegada a Shanghái PVG","Escala de 2 h 35 min."],
    ["08:55","PVG → KIX · MU225","China Eastern · 2 h 15 min · 2 asientos seleccionados."],
@@ -722,7 +741,7 @@ const daysData = [
    ["📶","COMPRAR eSIM · Ubigi 25 GB","2 × plan de 25 GB / 30 días, una por móvil. Unos 28 € cada una. Red NTT Docomo + KDDI, que es la que mejor llega a Takayama y Shirakawa-go. Llega un QR al correo: instalarlo en casa y activar al aterrizar. Permite compartir datos sin límite.","https://cellulardata.ubigi.com/esim-japan/","Comprar en Ubigi"]
   ]
  },
- {id:"2026-12-22",label:"Mar 22",city:"Osaka",title:"Castillo y norte de Osaka",subtitle:"Castillo · santuario · la arcada más larga de Japón · Nakazakicho · mirador de noche",cash:10000,
+ {id:"2026-12-22",label:"Mar 22",city:"Osaka",title:"Castillo y norte de Osaka",subtitle:"Castillo · santuario · la arcada más larga de Japón · Nakazakicho · mirador de noche",cash:10000,cashNote:"Entradas del castillo y del Umeda Sky, y la comida de Tenjinbashisuji.",
   timeline:[
    ["08:40","Hotel → Castillo","🚇 Taisho (N11) → Morinomiya (N20). Línea N DIRECTA, sin transbordo. ~17 min · ¥290/persona. Desde Morinomiya, 10 min andando hasta la torre."],
    ["09:00–11:30","Castillo de Osaka","El monumento principal de la ciudad: torre blanca y dorada sobre murallas enormes, rodeada de foso y parque. Museo dentro y mirador arriba (¥1.200). Abre a las 9:00; cuanto antes, menos cola. Al lado, el jardín Nishinomaru (¥300, cierra a las 16:30)."],
@@ -773,7 +792,7 @@ const daysData = [
    ["♨️","Baño público · Hotel Sobial Osaka Dome","3F hombres / 2F mujeres · 15:00–01:00 y 05:00–09:00.","https://sobial.jp/facilities/index.html","Web oficial"]
   ]
  },
- {id:"2026-12-23",label:"Mié 23",city:"Osaka → Nara → Kioto",title:"Nara de camino a Kioto",subtitle:"Ciervos y el Gran Buda por el camino · llegada a Kioto por la tarde",cash:10000,
+ {id:"2026-12-23",label:"Mié 23",city:"Osaka → Nara → Kioto",title:"Nara de camino a Kioto",subtitle:"Ciervos y el Gran Buda por el camino · llegada a Kioto por la tarde",cash:10000,cashNote:"Consigna, buses de Nara, entradas de los templos y la soba de Kitahara. Todo efectivo.",
   timeline:[
    ["08:10","Check-out Osaka","Salir andando hacia JR Taisho Station (~1 min). Las mochilas van con nosotros y se dejan en consigna en Nara."],
    ["08:25","Taisho → Nara · DIRECTO","JR 大和路快速 / <b>Yamatoji Rapid</b>. Sale de nuestra propia estación y llega a Nara sin ningún cambio. ~48 min · ¥820/persona (≈ 4,56 €). <b>Sin reserva</b>: se entra con la ICOCA. Salen cada 15 min, así que si perdemos uno no pasa nada."],
@@ -819,7 +838,7 @@ const daysData = [
    ["🎫","RECOGER LOS BILLETES DEL 26 · Kyoto Station","⚠️ <b>Importante y se nos puede olvidar.</b> Los billetes de Kioto → Takayama están comprados pero son <b>billetes de papel que hay que sacar de una máquina antes de subir al tren</b>. Si subimos sin ellos hay que volver a pagar todo. Son <b>dos reservas: la 49820 (día 26) y la 45470 (día 29)</b>, y las dos se sacan aquí mismo. En cualquier máquina verde de JR West, <b>siempre fuera de los tornos</b> (las de dentro no valen), con <b>la misma tarjeta VISA acabada en 7416</b> y el <b>PIN de 4 cifras</b>, que está guardado en <b>Documentos → «PIN y tarjeta para recoger los billetes»</b> (eso es privado, no está en la web). Tarda dos minutos. Hacerlo hoy al llegar y no dejarlo para el día 26."],
    ["♨️","Baño público · Hotel Resol Trinity Kyoto","No es onsen termal. Gran baño japonés Oike-no-Yu en 1F, solo para huéspedes. Horario oficial: 15:00–02:00 y 05:00–10:00. Llevar las toallas de la habitación.","https://www.resol-hotel.jp/trinity-kyoto/spa/","Web oficial del baño"]]
  },
- {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama de punta a punta",subtitle:"Kiyomizu al amanecer · el Camino de la Filosofía · Gion de noche · Nochebuena",cash:13000,
+ {id:"2026-12-24",label:"Jue 24",city:"Kioto",title:"Higashiyama de punta a punta",subtitle:"Kiyomizu al amanecer · el Camino de la Filosofía · Gion de noche · Nochebuena",cash:13000,cashNote:"Kodai-ji, Nanzen-ji, Ginkaku-ji y la comida son efectivo. Kiyomizu es el único que acepta tarjeta.",
   timeline:[
    ["07:00","Salir del hotel","Bus o taxi hasta Kiyomizu, ~20 min. Hoy el madrugón es lo que salva el día."],
    ["07:20","Kiyomizu-dera","<b>Abre a las 6:00, el único templo de Kioto que abre tan pronto.</b> A las 7:20 está casi vacío y el sol sale justo entonces, de frente sobre la ciudad desde la terraza de madera. A las 11:00 esto es una romería. ¥500 · <b>acepta tarjeta</b> (la ventanilla de la derecha del todo)."],
@@ -865,7 +884,7 @@ const daysData = [
    ["✅","CENA RESERVADA · Kohaku · 19:30","Nochebuena. Obanzai en machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555."],
    ["💴","Efectivo de hoy","Kodai-ji, Nanzen-ji, Ginkaku-ji y la comida son solo efectivo. Kiyomizu es el único que acepta tarjeta. Contando los dos: unos <b>¥13.000</b>."]]
  },
- {id:"2026-12-25",label:"Vie 25",city:"Kioto",title:"Sagano, valle arriba",subtitle:"Bambú vacío al amanecer · Odai Sushi a las 11 · Kinkaku-ji al atardecer",cash:18000,
+ {id:"2026-12-25",label:"Vie 25",city:"Kioto",title:"Sagano, valle arriba",subtitle:"Bambú vacío al amanecer · Odai Sushi a las 11 · Kinkaku-ji al atardecer",cash:18000,cashNote:"Los cinco templos de hoy y Odai Sushi son solo efectivo, y en Sagano no hay cajeros. Sacar antes de salir.",
   timeline:[
    ["07:00","Salir del hotel","Tozai hasta Nijo y JR hasta Saga-Arashiyama. ~45 min."],
    ["07:45","Bosque de bambú","<b>A esta hora está vacío.</b> Es gratis y no cierra nunca; el problema es de 10:00 a 16:00, cuando no se puede ni andar. Amanece a las 7:03, así que hay luz y no hay nadie. 20 minutos y seguimos."],
@@ -954,7 +973,7 @@ const daysData = [
    ["🏨","Takayama Ouan","26–29 dic · 613 €"],
    ["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",cash:12000,
+ {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Takayama",subtitle:"Casco antiguo · mercados · sake · Hida beef · onsen",cash:12000,cashNote:"Takayama Jinya, las bodegas de sake y los puestos de los mercados.",
   timeline:[
    ["08:00","Mercados matinales + mercado de fin de año","Miyagawa abre a las 8:00 en invierno y el de delante del Jinya a las 6:00; los dos cierran a las 12:00. <b>Y hay suerte: del 27 al 31 montan encima el <i>Toshinose-ichi</i></b>, el mercado de fin de año, de 7:00 a mediodía, con puestos que no están el resto del año. Hoy y el 29 lo pillamos."],
    ["10:00","Sanmachi Suji","Casco antiguo."],
@@ -979,7 +998,7 @@ const daysData = [
   transport:[["A pie","Centro de Takayama","Gran parte del día se puede hacer andando desde el hotel."]],
   reservations:[["🏨","Takayama Ouan","Noche 2 de 3"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-28",label:"Lun 28",city:"Shirakawa-go",title:"Excursión a Shirakawa-go",subtitle:"Bus 07:20 ida · 15:45 vuelta · todo comprado",cash:6000,
+ {id:"2026-12-28",label:"Lun 28",city:"Shirakawa-go",title:"Excursión a Shirakawa-go",subtitle:"Bus 07:20 ida · 15:45 vuelta · todo comprado",cash:6000,cashNote:"Las casas de Shirakawa-go y la comida. El bus ya está pagado.",
   timeline:[
    ["07:05","Takayama Bus Center","Parada 4, delante del centro de autobuses, pegado a la estación. Salir del hotel a las 07:00."],
    ["07:20","Takayama → Shirakawa-go","<b>RESERVADO</b> · asientos 4A/4B · reserva 12072001011. Llegada 08:10."],
@@ -1068,7 +1087,7 @@ const daysData = [
   transport:[["Airbnb","Asakusa","Ruta desde Takada/Takadanobaba a cerrar con metro/JR."],["Asakusa","Ueno → Akihabara","Desplazamientos cortos en metro/JR."]],
   reservations:[["🏠","Airbnb Tokio","Noche 2 de 7"]]
  },
- {id:"2026-12-31",label:"Jue 31",city:"Tokio",title:"Nochevieja",subtitle:"Mercado de Ameyoko · cena de anguila a las 16:30 · campanadas en Senso-ji",cash:6000,
+ {id:"2026-12-31",label:"Jue 31",city:"Tokio",title:"Nochevieja",subtitle:"Mercado de Ameyoko · cena de anguila a las 16:30 · campanadas en Senso-ji",cash:6000,cashNote:"Los puestos del Senso-ji de madrugada son solo efectivo.",
   timeline:[
    ["10:30","Ameyoko · Ueno","El mercado callejero bajo las vías. El 30 y el 31 es cuando más ambiente tiene de todo el año: medio Tokio comprando marisco, fruta y cosas para el Año Nuevo, con los vendedores gritando precios. Mejor por la mañana, que muchos cierran pronto hoy."],
    ["13:00","Picar por el mercado","Hay puestos de ostras, brochetas y fruta. Hoy se cena pronto, a las 16:30, así que mejor picar poco."],
@@ -1086,7 +1105,6 @@ const daysData = [
    ["Ameyoko","Mercado de fin de año. El mejor día para verlo.","Mañana"],
    ["Cena en Unafuji","Reservada a las 16:30.","Reservado"],
    ["Campanadas en Senso-ji","Las 108 campanadas y el hatsumode justo después.","Noche"],
-   ["🎆 Odaiba · TOKYO NEW YEAR'S EVE","<b>Alternativa a Senso-ji si nos toca el sorteo.</b> Fuegos, 1.000 drones y la fuente sincronizados a medianoche, en la playa de Odaiba. Gratis pero con entrada previa por sorteo: el plazo acaba el 10 de diciembre. Puertas 22:15, programa 23:30, fin 00:10.","Alternativa","https://tokyo-nighttime-project.jp/entry.html","Apuntarse al sorteo"]
   ],
   restaurants:[
    ["✅ Sumiyaki Unafuji · Yurakucho","<b>RESERVADO · 16:30.</b> Segunda sucursal en Tokio de la casa de anguila <i>Unafuji</i> de Nagoya, habitual en la Michelin y en el top 100 de Tabelog. Asan la anguila directamente al carbón, sin cocerla antes, así que queda crujiente por fuera y jugosa dentro.<br><br><b>Cómo se come el hitsumabushi</b> (son cuatro pasos y se hace así de verdad): llega una tinaja de madera con la anguila picada sobre arroz. 1) Se divide en cuatro con la paleta. 2) El primer cuarto, tal cual. 3) El segundo, con cebolleta, wasabi y alga. 4) El tercero, con todo eso y echándole por encima el caldo que traen aparte, como una sopa. El cuarto, como más te haya gustado.<br><br><i>Jo-hitsumabushi</i> ¥5.750 (≈ 32 €) · <i>Tokujo</i> ¥8.250 (≈ 46 €, anguila y media). Está en <b>Hibiya OKUROJI</b>, la galería metida bajo los arcos del tren. A 2 min de la estación de Yurakucho. Tel <b>+81 3-6457-9688</b>.","€€€","maps","Sumiyaki Unafuji Yurakucho Hibiya OKUROJI Tokyo","Cena"],
@@ -1103,10 +1121,9 @@ const daysData = [
   ],
   reservations:[
    ["✅","CENA RESERVADA · Unafuji · 16:30","<b>Sumiyaki Unafuji, sucursal de Yurakucho</b> · 31 de diciembre a las 16:30 · 2 personas.<br><br>Anguila a la brasa al estilo de Nagoya. El plato es el <i>hitsumabushi</i>: <i>jo</i> ¥5.750 (≈ 32 €) o <i>tokujo</i> ¥8.250 (≈ 46 €, anguila y media).<br><br>Está en <b>Hibiya OKUROJI</b>, la galería de tiendas metida bajo los arcos del ferrocarril, entre Yurakucho y Shimbashi. A 2 min de la estación de Yurakucho y 3 de Shimbashi. Tel <b>+81 3-6457-9688</b>.","https://www.google.com/maps/search/?api=1&query=Sumiyaki+Unafuji+Yurakucho+Hibiya+OKUROJI+Tokyo","Ver en el mapa"],
-   ["🎆","Sorteo de Odaiba","PENDIENTE · gratis, pero hay que apuntarse antes del 10 de diciembre. Si toca, la medianoche se hace allí en vez de en Senso-ji.","https://tokyo-nighttime-project.jp/entry.html","Apuntarse"],
-   ["🏠","Airbnb Tokio","Noche 3 de 7"]]
+      ["🏠","Airbnb Tokio","Noche 3 de 7"]]
  },
- {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo",subtitle:"El día con más cosas cerradas del año · nada reservado, y mejor así",cash:6000,
+ {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo",subtitle:"El día con más cosas cerradas del año · nada reservado, y mejor así",cash:6000,cashNote:"Los yatai del templo, efectivo. Y hoy los bancos están cerrados.",
   timeline:[
    ["12:00","Dormir","Venimos de estar en la calle hasta las dos. Hoy no hay nada que madrugar: el 1 de enero Tokio está cerrado de todas formas."],
    ["14:00","Konbini","7-Eleven, Lawson y FamilyMart abren 24 h los 365 días. Hoy son la red de seguridad de todo Japón."],
@@ -1176,7 +1193,7 @@ const daysData = [
  },
  {id:"2027-01-04",label:"Lun 4",city:"Tokio",title:"teamLab + Azabudai / Roppongi",subtitle:"Día cubierto y última gran noche en Tokio",cash:8000,
   timeline:[
-   ["10:00","teamLab Borderless","Entrada con hora reservada."],
+   ["10:00","Mañana libre","<b>teamLab queda descartado</b>: solo se entra con entrada de hora comprada por adelantado y no la vamos a sacar. La mañana queda libre para lo que decidas."],
    ["13:00","Azabudai Hills","Comida y paseo."],
    ["16:00","Roppongi / Tokyo Tower","Última tarde."],
    ["19:30","Cena final","Reservar algo que nos apetezca especialmente."]
@@ -1185,7 +1202,7 @@ const daysData = [
    ["Azabudai → Tokyo Tower → Roppongi","teamLab Borderless / Azabudai Hills → Tokyo Tower → Roppongi Hills. Paseo corto entre zonas, ideal si hace buen tiempo. ~2,5–3 km. <strong>ANDANDO SIN VISITAS: ~35–45 MIN · CON PARADAS: ~3–4 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=teamLab+Borderless%2C+Tokyo%2C+Japan&destination=Roppongi+Hills%2C+Tokyo%2C+Japan&travelmode=walking&waypoints=Tokyo+Tower%2C+Tokyo%2C+Japan"]
   ],
   activities:[
-   ["teamLab Borderless","Comprar entrada con antelación.","Reserva"],
+   
    ["Azabudai Hills","Arquitectura, tiendas y comida.","Zona"],
    ["Roppongi / Tokyo Tower","Elegir según ganas y tiempo.","Tarde"]
   ],
@@ -1194,7 +1211,7 @@ const daysData = [
    ["Roppongi","Cena final: sushi, yakiniku o izakaya según presupuesto.","€€–€€€","maps","Roppongi restaurants Tokyo","Cena"]
   ],
   transport:[["Airbnb","Azabudai Hills","Metro; ruta exacta cuando tengamos hora de teamLab."]],
-  reservations:[["🎨","teamLab Borderless","PENDIENTE · comprar entrada con hora"],["🍽️","Cena final","PENDIENTE"],["🏠","Airbnb Tokio","Última noche"]]
+  reservations:[["🍽️","Cena final","PENDIENTE"],["🏠","Airbnb Tokio","Última noche"]]
  },
  {id:"2027-01-05",label:"Mar 5",city:"Tokio → Madrid",title:"Último día + Haneda",subtitle:"Vuelo HND 17:10 · llegar al aeropuerto con margen",cash:8000,
   timeline:[
@@ -1272,13 +1289,6 @@ const BUY_DATES = [
   why:"Lo más urgente de la lista. El 24 de diciembre no es una cena familiar en Japón, es <b>la</b> noche de parejas del año: los sitios buenos sacan menú de Navidad en octubre y se llenan semanas antes."},
  {key:"buy-cena31", open:"2026-10-01", day:"2026-12-31", what:"Reservar la cena de Nochevieja en Tokio",
   why:"Aquí el problema es el contrario: muchísimos restaurantes <b>cierran</b> del 30 de diciembre al 3 de enero. Los que abren hacen menú cerrado y se reservan con mucha antelación."},
- {key:"buy-teamlab", open:"2026-11-01", day:"2027-01-04", what:"Vigilar las entradas de teamLab Borderless",
-  why:"No tienen fecha fija de venta: las sacan por tandas con dos o tres meses de margen. El 4 de enero sigue siendo festivo allí y vuela. Hay que mirarlo cada pocos días y comprar el día que aparezca.",
-  link:"https://www.teamlab.art/e/borderless-azabudai/", linkText:"Web de teamLab"},
- {key:"buy-teamlab", open:"2026-12-08", day:"2027-01-04", what:"Comprar la entrada de teamLab Borderless",
-  why:"<b>Es con hora obligatoria y se agota.</b> No vale presentarse: en taquilla solo queda si sobra stock, y encima cuesta ¥200 más. Hay que elegir día y franja ahora, para el 4 de enero a las 10:00."},
- {key:"buy-tocho-amanecer", open:"2026-12-08", day:"2027-01-01", what:"Sorteo del amanecer en el Tocho · plazo 11 dic",
-  why:"El 1 de enero el mirador abre a las 7:30 sin reserva, pero hay un tramo extra de <b>6:00 a 7:30 para ver el primer amanecer del año</b>, solo torre sur, 600 plazas por sorteo. <b>Las solicitudes se cierran el 11 de diciembre a las 23:59</b> y los resultados llegan por correo a partir del 18. Si no toca, se sube igual a partir de las 7:30."},
  {key:"buy-icoca", open:"2026-12-06", day:"2026-12-20", what:"Crear la ICOCA en el movil (Alvaro y Vio)",
   why:"Se hace en 5 minutos desde Cartera del iPhone y no caduca, asi que mejor hecho en casa que en el aeropuerto con prisa. Cada uno la suya. Se puede recargar alli con la tarjeta y lo que sobre se puede pedir de vuelta en una ventanilla de JR West (¥220 de gestion)."},
  {key:"buy-esim", open:"2026-12-05", day:"2026-12-21", what:"Comprar las dos eSIM de Ubigi · 25 GB",
@@ -1909,7 +1919,7 @@ function renderDay() {
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
-  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label} · ${d.city}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${d.title}</h2><p>${yen(d.subtitle)}</p></div>${d.cash ? `<div class="cashpill" title="Efectivo estimado para los dos"><b>💴 ¥${d.cash.toLocaleString("es-ES")}</b><small>efectivo mínimo, los dos</small></div>` : ""}
+  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p></div>
     <div class="dayhead-side"><div class="citytag">📍 ${d.city}</div><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
@@ -1918,10 +1928,40 @@ function renderDay() {
   renderConditions(d); renderWeatherAlert(d); renderFx(); renderNow(d);
 
   const tl = $("#timeline");
-  tl.className = "timeline" + (tlSlim ? " slim" : "");
-  tl.innerHTML = d.timeline.map((e, k) => `<div class="event" data-action="tl-one" data-k="${k}"><div class="time">${e[0]}</div><div class="rail"><div class="dot"></div></div><div><h4>${yen(e[1])}</h4><p>${yen(e[2])}</p></div></div>`).join("");
+  const cb = $("#cashBar");
+  if (cb) cb.innerHTML = d.cash
+    ? `<div class="cashbar"><b>💴 ¥${String(d.cash).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</b><span class="eur">≈ ${Math.round(d.cash / 180)} € · para los dos</span>${d.cashNote ? `<small>${yen(d.cashNote)}</small>` : ""}</div>`
+    : "";
   const bar = $("#tlBar");
-  if (bar) bar.innerHTML = `<button class="btn soft small" data-action="tl-mode">${tlSlim ? "Ver detalle" : "Ver resumen"}</button>`;
+  if (bar) bar.innerHTML = `<button class="btn soft small" data-action="tl-mode">${tlSlim ? "Ver hora a hora" : "Ver resumen"}</button>`;
+  if (!tlSlim) {
+    tl.className = "timeline";
+    tl.innerHTML = d.timeline.map(e => `<div class="event"><div class="time">${e[0]}</div><div class="rail"><div class="dot"></div></div><div><h4>${yen(e[1])}</h4><p>${yen(e[2])}</p></div></div>`).join("");
+    return;
+  }
+  tl.className = "blocks";
+  const hh = t => { const m = String(t).match(/(\d{1,2}):/); return m ? +m[1] : 0; };
+  const esComida = e => /^(comida|cena|desayuno|almuerzo)\b/i.test(e[1]) || /·\s*(comida|cena)\b/i.test(e[1]);
+  let comido = false;
+  const franja = h => h >= 19 ? "Noche" : (comido || h >= 13) ? "Tarde" : "Mañana";
+  const grupos = [];
+  d.timeline.forEach(e => {
+    const esC = esComida(e);
+    const et = esC ? "·comida·" : franja(hh(e[0]));
+    if (esC && !/desayuno/i.test(e[1]) && !/cena/i.test(e[1])) comido = true;
+    const last = grupos[grupos.length - 1];
+    if (last && last.tipo === et && et !== "·comida·") last.ev.push(e);
+    else grupos.push({ tipo: et, ev: [e] });
+  });
+  tl.innerHTML = grupos.map((g, k) => {
+    const comida = g.tipo === "·comida·";
+    const titulos = g.ev.map(e => yen(String(e[1]).replace(/^(Comida|Cena|Desayuno)\s*·\s*/i, ""))).join(" · ");
+    const det = g.ev.map(e => `<p><b class="h">${e[0]} · ${yen(e[1])}</b>${yen(e[2])}</p>`).join("");
+    return `<div class="blk${comida ? " meal" : ""}" data-action="tl-one" data-k="${k}">
+      <div class="bt">${g.ev[0][0]}</div>
+      <div class="bb"><div class="bl">${comida ? (/cena/i.test(g.ev[0][1]) ? "Cena" : /desayuno/i.test(g.ev[0][1]) ? "Desayuno" : "Comida") : g.tipo}</div>
+      <div class="bn">${titulos}</div><div class="bd">${det}</div></div></div>`;
+  }).join("");
 
   const routeCard = $("#routeCard");
   if (d.routes && d.routes.length) {
@@ -2706,7 +2746,7 @@ document.addEventListener("click", ev => {
     case "toggle-task": { const t = S.cols.tasks[id]; if (t) store.put("tasks", id, { ...t, done: !t.done, doneAt: Date.now() }); break; }
     case "delete-task": if (confirm("¿Quitar esta tarea?")) store.del("tasks", id); break;
     case "tl-mode": tlSlim = !tlSlim; localStorage.setItem("jp3_tl", tlSlim ? "slim" : "full"); renderDay(); break;
-    case "tl-one": if (tlSlim) el.classList.toggle("open"); break;
+    case "tl-one": el.classList.toggle("open"); break;
     case "mal-edit": malEdit = !malEdit; malAsk = null; renderTodo(); break;
     case "mal-ask": malAsk = el.dataset.key; renderTodo(); break;
     case "mal-no": malAsk = null; renderTodo(); break;

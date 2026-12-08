@@ -255,7 +255,10 @@
     // lección ni saltarse el «Hecho» de la jugada que se acaba de hacer.
     function constrain() {
       const s = step();
-      const vivo = phase === "ask" && s.allow;
+      // Mientras piensa Violeta no se puede tocar nada: si no, el botón que
+      // hay en pantalla hablaría por ella (en un solo móvil habla quien tiene
+      // el turno, sea quien sea el que pulsa).
+      const vivo = phase === "ask" && s.allow && !leToca(api.st);
       api.host.querySelectorAll("[data-ms]").forEach(b => {
         const k = b.dataset.ms;
         if (k === "help") return;
@@ -288,6 +291,7 @@
       const st = api.st;
       if (!st || !bubble || api.ended) return;
       if (leToca(st)) {                       // le toca a Violeta: juega ella
+        constrain();
         if (vlock) return;
         vlock = 1;
         setTimeout(() => { vlock = 0; violeta(api); }, 620);

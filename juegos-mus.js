@@ -165,6 +165,7 @@
 
   const LANCES = ["grande", "chica", "pares", "juego"];
   const LNAME = { grande: "Grande", chica: "Chica", pares: "Pares", juego: "Juego", punto: "Punto" };
+  const LAL = { grande: "a la grande", chica: "a la chica", pares: "a pares", juego: "al juego", punto: "al punto" };
 
   function descr(e, lance) {
     if (lance === "grande") return e.faces;
@@ -395,17 +396,22 @@
       return;
     }
     if (kind === "envido") {
-      const n = Math.max(2, amt || 2);
-      b.acc = b.ofer || 0;
-      b.ofer = (b.ofer || 0) + n;
+      // No se puede envidar más de lo que te falta para los 40: a partir de
+      // ahí lo único que queda es el órdago.
+      const tope = Math.max(2, META - st.pie[who]);
+      const prev = b.ofer || 0;
+      const total = Math.min(prev + Math.max(2, amt || 2), tope);
+      if (total <= prev) return;
+      b.acc = prev;
+      b.ofer = total;
       b.by = who; st.t = swap(who);
-      st.msg = b.acc ? `${P[who].name} sube: ${n} más (van ${b.ofer})` : `${P[who].name} envida ${b.ofer}`;
+      st.msg = b.acc ? `${P[who].name} sube: ${b.ofer - b.acc} más (van ${b.ofer})` : `${P[who].name} envida ${b.ofer}`;
       return;
     }
     if (kind === "ordago") {
       b.acc = b.ofer || 0;
       b.ofer = "O"; b.by = who; st.t = swap(who);
-      st.msg = `¡Órdago a la ${LNAME[L].toLowerCase()}!`;
+      st.msg = `¡Órdago ${LAL[L]}!`;
       return;
     }
     if (kind === "quiero") {
@@ -678,14 +684,14 @@
     }).join("")}</div>`;
   }
 
-  function mineHTML(api, who) {
-    const e = evalOf(api, who);
+  function jugadaHTML(e, lead) {
     if (!e) return "";
     const bits = [`grande <b>${esc(e.faces)}</b>`];
     bits.push(e.pares ? `<b>${esc(e.pares.txt)}</b>` : "sin pares");
     bits.push(e.juego ? `juego de <b>${e.sum}${e.sum === 31 ? ", la una" : ""}</b>` : `sin juego · punto <b>${e.sum}</b>`);
-    return `<p class="msmine">Tienes: ${bits.join(" · ")}</p>`;
+    return `<p class="msmine">${lead || "Tienes"}: ${bits.join(" · ")}</p>`;
   }
+  const mineHTML = (api, who, lead) => jugadaHTML(evalOf(api, who), lead);
 
   /* ---- paneles por fase ---- */
   function musPanel(api, canAct) {
@@ -721,11 +727,12 @@
 
     let bot = "";
     if (canAct) {
+      const tope = Math.max(2, META - st.pie[st.t]);          // más que eso es órdago
+      const prev = b.ofer === "O" ? tope : (b.ofer || 0);
+      const sube = (n, txt) => (prev + n <= tope ? `<button class="btn ${b.ofer ? "" : "red"}" data-ms="env" data-n="${n}">${txt}</button>` : "");
       if (!b.ofer) {
         bot = `<button class="btn big" data-ms="paso">Paso</button>
-          <button class="btn red" data-ms="env" data-n="2">Envido 2</button>
-          <button class="btn red" data-ms="env" data-n="5">Envido 5</button>
-          <button class="btn red" data-ms="env" data-n="10">Envido 10</button>
+          ${sube(2, "Envido 2")}${sube(5, "Envido 5")}${sube(10, "Envido 10")}
           <button class="btn red" data-ms="ordago">Órdago</button>`;
       } else if (b.ofer === "O") {
         bot = `<button class="btn red big" data-ms="quiero">Quiero el órdago</button>
@@ -733,8 +740,7 @@
       } else {
         bot = `<button class="btn red big" data-ms="quiero">Quiero (${b.ofer})</button>
           <button class="btn big" data-ms="no">No quiero</button>
-          <button class="btn" data-ms="env" data-n="2">2 más</button>
-          <button class="btn" data-ms="env" data-n="5">5 más</button>
+          ${sube(2, "2 más")}${sube(5, "5 más")}
           <button class="btn red" data-ms="ordago">Órdago</button>`;
       }
     } else bot = `<p class="mswait">Habla ${esc(P[st.t].name)}…</p>`;
@@ -804,7 +810,9 @@
       return;
     }
 
-    const me = online ? api.me : (st.t || st.mano);
+    // En un solo móvil manda quien tiene el turno, salvo en el recuento: ahí
+    // las cartas están sobre la mesa y se enseñan siempre igual, la mano abajo.
+    const me = online ? api.me : (st.ph === "recuento" ? st.mano : (st.t || st.mano));
     const foe = swap(me);
     const canAct = online ? st.t === api.me : true;
     const hidden = !online && api.tmp && api.tmp.hide;
@@ -845,16 +853,17 @@
       <div class="mscds">${verRival
         ? st.shown[foe].map(c => cardHTML(c, "sm")).join("")
         : backs(st.hn[foe] || 0, true)}</div>
+      ${verRival ? jugadaHTML(evalHand(st.shown[foe]), "Lleva") : ""}
 
       <div class="msmsg" style="color:${P[st.t] ? P[st.t].color : "var(--ink)"}">${esc(st.msg || "")}</div>
       ${stripHTML(st)}
       ${panel}
 
-      <div class="mslab">Tu mano <span class="i">· ${esc(P[me].name)}${hidden ? " · tapada" : ""}${st.mano === me ? " · mano" : " · postre"}</span></div>
+      <div class="mslab">${st.ph === "recuento" && !online ? `Mano de ${esc(P[me].short)}` : "Tu mano"} <span class="i">· ${esc(P[me].name)}${hidden ? " · tapada" : ""}${st.mano === me ? " · mano" : " · postre"}</span></div>
       <div class="mscds">${hidden
         ? backs(myHand.length || 4)
         : myHand.map((c, i) => cardHTML(c, sel.includes(i) ? "on" : "", tappable ? `data-ms="card" data-i="${i}"` : "")).join("")}</div>
-      ${hidden ? "" : mineHTML(api, me)}
+      ${hidden ? "" : mineHTML(api, me, st.ph === "recuento" && !online ? "Lleva" : "Tienes")}
       ${barHTML(api, me, true)}
       <div class="mscta"><button class="btn small" data-ms="help">¿Cómo se juega?</button></div>
       ${st.log.length ? `<div class="mslog">${st.log.slice(0, 3).map(esc).join("<br>")}</div>` : ""}

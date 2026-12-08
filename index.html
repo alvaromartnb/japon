@@ -98,7 +98,13 @@
     @media(max-width:560px){
       .app{padding-inline:12px}.daysbar{margin-inline:-12px;padding-inline:12px}
       .stats{grid-template-columns:1fr 1fr}.stat{padding:14px}.stat strong{font-size:1.12rem}
-      .dayhead{grid-template-columns:1fr;padding:18px}.citytag{justify-self:start}
+      .dayhead{grid-template-columns:1fr;padding:16px 16px 14px;border-radius:20px;margin-bottom:10px}
+      .dayhead h2{font-size:1.72rem;line-height:1.1;margin:.1rem 0 .35rem;text-wrap:balance}
+      .dayhead p{font-size:.92rem;line-height:1.4}
+      .dayhead-side{flex-direction:row;justify-content:flex-end;align-items:center;width:100%;margin-top:4px}
+      .condition-pill{font-size:.82rem;padding:7px 11px}
+      .cashbar{padding:8px 11px;margin-bottom:11px}
+      .cashbar b{font-size:1rem}
       .expense-form{grid-template-columns:1fr 1fr}.expense-form input:first-child{grid-column:1/-1}
       .expense-form button{grid-column:1/-1}
       .event{grid-template-columns:55px 18px 1fr;gap:8px}
@@ -216,10 +222,6 @@ details.mini small{display:block;margin-top:7px}
     .blk .bd p b.h{display:block;opacity:1;font-weight:700}
     .blk .bn::after{content:" ›";opacity:.35}
     .blk.open .bn::after{content:" ⌄";opacity:.35}
-    .dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-    .cashpill{flex-shrink:0;text-align:right;background:var(--card2,rgba(0,0,0,.04));border-radius:12px;padding:8px 11px;line-height:1.25}
-    .cashpill b{display:block;font-size:1.02rem;white-space:nowrap}
-    .cashpill small{display:block;font-size:.68rem;opacity:.65;max-width:104px}
     .tlbar{display:flex;justify-content:flex-end;margin:-4px 0 8px}
     #timeline.slim .event p{display:none}
     #timeline.slim .event.open p{display:block}
@@ -339,7 +341,7 @@ dialog.sheet::backdrop{background:rgba(32,36,42,.45)}
   .stats .stat:first-child{grid-column:1/-1}
   header h1{font-size:1.9rem}
   .pill.sync{padding:7px 10px;font-size:.78rem}
-  .dayhead-side{flex-direction:row;justify-content:space-between;align-items:center;width:100%}
+  .dayhead-side{flex-direction:row;justify-content:flex-end;align-items:center;width:100%;margin-top:2px}
 
   dialog.sheet{margin:auto 0 0;width:100%;max-width:none;border-radius:24px 24px 0 0}
   .inline-form.three{grid-template-columns:1fr 1fr}
@@ -572,7 +574,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v63 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v65 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1920,7 +1922,7 @@ function renderDay() {
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
   $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p></div>
-    <div class="dayhead-side"><div class="citytag">📍 ${d.city}</div><div class="daynav">
+    <div class="dayhead-side"><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
       <button class="iconbtn" data-action="go-day" data-day="${next?.id || ""}" ${next ? "" : "disabled"} aria-label="Día siguiente">›</button>
@@ -1955,7 +1957,9 @@ function renderDay() {
   });
   tl.innerHTML = grupos.map((g, k) => {
     const comida = g.tipo === "·comida·";
-    const titulos = g.ev.map(e => yen(String(e[1]).replace(/^(Comida|Cena|Desayuno)\s*·\s*/i, ""))).join(" · ");
+    const logis = /^(salir|bajar|subir|hacia|volver|vuelta|ir a|llegar|llegada|recoger|check|coger|tomar|andando|traslado|parada|camino a|en tren|en bus)\b/i;
+    const vis = g.ev.filter(e => !logis.test(String(e[1])));
+    const titulos = (vis.length ? vis : g.ev).map(e => yen(String(e[1]).replace(/^(Comida|Cena|Desayuno)\s*·\s*/i, ""))).join(" · ");
     const det = g.ev.map(e => `<p><b class="h">${e[0]} · ${yen(e[1])}</b>${yen(e[2])}</p>`).join("");
     return `<div class="blk${comida ? " meal" : ""}" data-action="tl-one" data-k="${k}">
       <div class="bt">${g.ev[0][0]}</div>

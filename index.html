@@ -574,7 +574,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v66 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v69 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -691,7 +691,7 @@ const daysData = [
    ["✈️","Vuelo MU710","Localizador PJ1HKT · 2 asientos seleccionados"]
   ]
  },
- {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",cash:10000,cashNote:"Carga de la ICOCA y los puestos de Kuromon y Dotonbori.",
+ {id:"2026-12-21",label:"Lun 21",city:"Osaka",title:"Llegada a Osaka",subtitle:"KIX 12:10 · JR directo a Taisho · Kuromon antes de que cierre · Dotonbori de noche",cash:12000,cashNote:"Carga de la ICOCA, los puestos de Kuromon y Dotonbori, y la cena de kushikatsu, que puede no admitir tarjeta.",
   timeline:[
    ["06:20","Llegada a Shanghái PVG","Escala de 2 h 35 min."],
    ["08:55","PVG → KIX · MU225","China Eastern · 2 h 15 min · 2 asientos seleccionados."],
@@ -705,9 +705,10 @@ const daysData = [
    ["17:00","Kuromon → Dotonbori","🚶 10 min andando hacia el oeste. Se entra por Sennichimae."],
    ["17:15","Dotonbori + Hozenji Yokocho","El canal, el cartel del corredor de Glico y los neones. Al lado, Hozenji Yokocho: callejón de piedra con farolillos, mucho más tranquilo."],
    ["18:30","Wanaka · takoyaki","Bolas de masa con pulpo hechas en plancha. De entrante, de pie o en la sala de atrás. Cierra a las 21:00."],
-   ["19:15","Dearbros · omurice","La cena. Tortilla rellena de arroz frito. Ojo: aquí se pide ANTES de coger sitio."],
-   ["20:15","10 Yen Bread","Postre, a 20 m de Dearbros. Pan alargado con queso fundido. Cuesta ¥500, no 10 yenes."],
-   ["21:00","Vuelta al hotel","🚇 Namba (M20) → Shinsaibashi → Taisho, o Nipponbashi → Taisho. Último metro actual: 00:23. ♨️ El baño del hotel cierra a la 01:00."]
+   ["18:50","Namba → Shinsekai","🚇 Midosuji hasta Dobutsuen-mae, 2 paradas, ~5 min · ¥190/persona · ICOCA."],
+   ["19:10","Shinsekai","<b>El barrio donde se inventó el kushikatsu.</b> Se construyó en 1912 copiando París por un lado y Coney Island por el otro, y se quedó parado en los años 50: neón viejo, carteles pintados a mano, bares de dos metros de ancho y la torre Tsutenkaku en medio. Es el Osaka que era Dotonbori antes de llenarse de turistas. De noche encendido es cuando funciona.<br><br>No subimos a la torre: son ¥1.500 por cabeza y mañana ya subimos al Umeda Sky, que tiene mejores vistas. Esta se ve desde abajo."],
+   ["19:40","Cena · kushikatsu","Brochetas de carne, verdura o marisco rebozadas y fritas, que se mojan en una salsa comunitaria. <b>La regla: se moja UNA sola vez.</b> No se puede volver a meter la brocheta después de darle un bocado, porque el bote es de todos. Hay carteles recordándolo por todas partes. ~¥2.000–3.000 por persona."],
+   ["21:15","Shin-Imamiya → Taisho","🚇 Línea circular, 2 paradas, ~6 min. El hotel está a 1 min de la estación."]
   ],
   routes:[
    ["🗺️ Recorrido del día","Hotel → Kuromon → Dotonbori → Hozenji → Wanaka → Dearbros → 10 Yen Bread. De Kuromon en adelante todo seguido a pie, unos 2 km. El primer tramo se hace en metro aunque Maps lo dibuje andando.","https://www.google.com/maps/dir/?api=1&origin=34.6654729,135.4795329&destination=34.6654729,135.4795329&travelmode=walking&waypoints=34.6653511,135.5062417%7C34.6689339,135.5010679%7C34.6681187,135.5026104%7C34.6688351,135.502638%7C34.6652167,135.5033629%7C34.6679464,135.5032254%7C34.6678109,135.503107"]
@@ -721,13 +722,14 @@ const daysData = [
    ["Shinsaibashi","Galería comercial que sube hacia el norte desde Dotonbori. Solo si sobra energía.","Opcional"]
   ],
   restaurants:[
+   ["⭐ Kushikatsu Daruma · Shinsekai","<b>LA CENA.</b> Aquí se inventó el kushikatsu, en 1929, un señor llamado Tomekichi Endo. Es la casa madre, la del muñeco daruma rojo con cara de enfadado encima de la puerta. Abre de 11:00 a 22:30, así que aunque lleguemos cansados da igual. ¥110–300 la brocheta; de 10 a 15 brochetas con una cerveza salen por ¥1.500–3.000 (≈ 8–17 €).<br><br>2-3-9 Ebisuhigashi, Naniwa-ku. No reservan. Ojo: no está claro que acepten tarjeta, llevar efectivo.","€€","maps","Kushikatsu Daruma Shinsekai Honten Osaka","Cena"],
+   ["Yaekatsu · el de los de allí","Si llegamos antes de las 20:00, este mejor. De 1949, metido en el callejón de <b>Jan Jan Yokocho</b>, que tiene mucho más ambiente que la calle de Daruma. Es el que eligen los de Osaka: rebozado más esponjoso y una brocheta de cebolla dulce que es la que todo el mundo repite. Abre 10:30–20:30 y <b>cierra los jueves</b>; el 21 es lunes, así que abre. 3-4-13 Ebisuhigashi.","€€","maps","八重勝 ジャンジャン横丁 新世界 大阪","Cena"],
    ["Kuromon Ichiba","El mercado en sí es la comida: se va picando de puesto en puesto. Vieiras y ostras a la plancha, brochetas de wagyu, sashimi de atún, tempura y fruta. Cada cosa entre ¥300 y ¥1.500. CIERRA A LAS 17:00 y los mejores puestos se quedan sin género antes.","€–€€","maps","Kuromon Ichiba Market Osaka","Comida"],
    ["Jumbo Sohonten · JR Taisho","Takoyaki justo junto a la estación del hotel. Si llegamos con hambre antes de bajar al centro, es la opción más rápida y barata.","€","maps","Jumbo Sohonten JR Taisho Station Osaka","Comida"],
    ["Shin Taisho An","Udon local a 2–3 min de la estación de Taisho. Sencillo y barato, para sentarse al llegar.","€","maps","Shin Taisho An Osaka","Comida"],
    ["Takoyaki Wanaka · Sennichimae","Takoyaki: bolas de masa con trocitos de pulpo, hechas en plancha y servidas muy calientes. De las casas más conocidas de Osaka. Se puede comer de pie o en la sala del callejón de atrás. Abre 10:30–21:00.","€","maps","Takoyaki Wanaka Sennichimae Osaka","Cena"],
    ["Dearbros · omurice","Omurice: tortilla francesa jugosa rellena de arroz frito, con salsa por encima. Plato casero japonés muy popular. IMPORTANTE: se pide y se paga antes de coger mesa. Abre 11:00–23:00 todos los días.","€€","maps","Dearbros Omurice Osaka Sennichimae","Cena"],
    ["10 Yen Bread","Postre callejero: un pan alargado con queso fundido dentro, con la forma de la moneda antigua de 10 yenes. Está a 20 m de Dearbros. Cuesta ¥500 pese al nombre. NO ABRE HASTA LAS 12:10.","€","maps","10 Yen Bread Namba Osaka","Cena"],
-   ["Kushikatsu Daruma · Dotonbori","Kushikatsu: brochetas de carne, marisco o verdura rebozadas y fritas al momento, de ¥150 a ¥300 cada una. REGLA: la salsa del bote es común, se moja UNA sola vez antes del primer bocado. Para repetir salsa se usa un trozo de col, que es gratis. Abre 11:00–22:30.","€€","maps","Kushikatsu Daruma Dotonbori Osaka","Cena"],
    ["Mizuno · okonomiyaki","Okonomiyaki: una tortilla gruesa de col y masa con carne o marisco, hecha en plancha. Alternativa clásica de cena en Dotonbori si preferimos sentarnos.","€€","maps","Mizuno Osaka Dotonbori","Cena"]
   ],
   transport:[
@@ -871,7 +873,8 @@ const daysData = [
   ],
   restaurants:[
    ["⭐ Okutan Nanzenji","<b>Aquí comemos.</b> Llevan sirviendo <i>yudofu</i> desde 1635, dentro del recinto de Nanzen-ji: tofu hervido en caldo de alga que te hacen en la mesa, con tempura y guarniciones, sentados en tatami mirando al jardín. Cae justo donde estaremos a mediodía. ~¥3.500/persona (≈ 19 €). <b>Efectivo.</b>","€€","maps","Okutan Nanzenji Kyoto","Comida"],
-   ["Hinode Udon","<b>Plan B</b> si Okutan está lleno: udon casero de toda la vida a dos pasos de Nanzen-ji, por ¥800. Sitio de barrio, nada de turistas.","€","maps","Hinode Udon Nanzenji Kyoto","Plan B"],
+   ["Ryotei Yachiyo · menús cerrados","<b>La opción de menú cerrado</b>, a 5 min de Nanzen-ji igual que Okutan. Es un <i>ryotei</i>, una casa de comidas tradicional, con jardín diseñado por Ogawa Jihei, el jardinero que hizo media Kioto moderna. Se come mirándolo.<br><br>Tres menús y eliges por precio, no por carta: <b>Ume ¥3.000</b> (bandeja de temporada, tofu de sésamo, tempura de verdura, el yudofu de Nanzen-ji, sopa, arroz y encurtidos) · <b>Take ¥3.500</b> (lo mismo más yuba, que es la nata del tofu) · <b>Matsu ¥4.000</b> (lo anterior más sashimi). Son ≈ 17, 19 y 22 € por cabeza.","€€","maps","湯豆腐 料庭 八千代 南禅寺 京都","Menú cerrado"],
+   ["Hinode Udon","<b>Plan B</b> si los dos están llenos: udon casero de toda la vida a dos pasos de Nanzen-ji, por ¥800. Sitio de barrio, nada de turistas.","€","maps","Hinode Udon Nanzenji Kyoto","Plan B"],
    ["✅ Kohaku","<b>CENA DE NOCHEBUENA RESERVADA · 19:30.</b> Obanzai, que es la comida casera de Kioto: muchos platitos de verdura de temporada. En una machiya cerca de Pontocho. Nakagyo, Minamikurumayacho 282-2. Tel +81 75-252-6555.","€€€","maps","Kohaku Nakagyo Kyoto","Cena"]
   ],
   transport:[
@@ -1945,6 +1948,12 @@ function renderDay() {
     return;
   }
   tl.className = "blocks";
+  const esLogis = t0 => {
+    const t = String(t0);
+    if (/^[🚆🚅🚌🚢✈🛫🛬]/.test(t)) return false;              // los trenes y vuelos sí son el plan
+    if (/→/.test(t)) return true;                             // "Namba → Shinsekai" es un traslado
+    return /^(salir|bajar|bajarse|subir|hacia|volver|vuelta|ir a|llegar|llegada|recoger|check|coger|tomar|andando|traslado|parada|camino a|en tren|en bus|trenes|hotel )\b/i.test(t);
+  };
   const hh = t => { const m = String(t).match(/(\d{1,2}):/); return m ? +m[1] : 0; };
   const esComida = e => /^(comida|cena|desayuno|almuerzo)\b/i.test(e[1]) || /·\s*(comida|cena)\b/i.test(e[1]);
   let comido = false;
@@ -1958,10 +1967,10 @@ function renderDay() {
     if (last && last.tipo === et && et !== "·comida·") last.ev.push(e);
     else grupos.push({ tipo: et, ev: [e] });
   });
-  tl.innerHTML = grupos.map((g, k) => {
+  const utiles = grupos.filter(g => g.tipo === "·comida·" || g.ev.some(e => !esLogis(e[1])));
+  tl.innerHTML = (utiles.length ? utiles : grupos).map((g, k) => {
     const comida = g.tipo === "·comida·";
-    const logis = /^(salir|bajar|subir|hacia|volver|vuelta|ir a|llegar|llegada|recoger|check|coger|tomar|andando|traslado|parada|camino a|en tren|en bus)\b/i;
-    const vis = g.ev.filter(e => !logis.test(String(e[1])));
+    const vis = g.ev.filter(e => !esLogis(e[1]));
     const titulos = (vis.length ? vis : g.ev).map(e => yen(String(e[1]).replace(/^(Comida|Cena|Desayuno)\s*·\s*/i, ""))).join(" · ");
     const det = g.ev.map(e => `<p><b class="h">${e[0]} · ${yen(e[1])}</b>${yen(e[2])}</p>`).join("");
     return `<div class="blk${comida ? " meal" : ""}" data-action="tl-one" data-k="${k}">

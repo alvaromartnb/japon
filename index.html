@@ -295,6 +295,20 @@ dialog.sheet::backdrop{background:rgba(32,36,42,.45)}
 .field > span,.field legend{display:block;font-size:.78rem;font-weight:850;color:var(--muted);margin-bottom:6px;padding:0}
 .row2{display:grid;grid-template-columns:1fr 130px;gap:8px}
 .conv{font-size:.84rem;color:var(--muted);margin:-4px 0 12px;min-height:1.2em}
+.tf-box{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 12px;background:#fbfaf7}
+.tf-box.on{border-color:#2f7a55;background:#eef6f1}
+.tf-toggle{display:flex;align-items:center;gap:10px;font-weight:800;cursor:pointer}
+.tf-toggle input{width:20px;height:20px;accent-color:#2f7a55}
+.tf-more{margin-top:10px}
+.tf-hint{font-size:.82rem;color:var(--muted);margin-top:6px}
+.tf-hint.warn{color:#9a5b00}
+.tf-est{font-size:.9rem;margin-top:8px}
+.tf-badge{display:inline-block;margin-top:3px;font-size:.74rem;font-weight:800;color:#2f7a55;background:#e3f1e9;border-radius:999px;padding:2px 8px}
+.tf-badge.warn{color:#9a5b00;background:#fdf0dc}
+.tf-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 12px;border-radius:12px;background:#eef6f1;margin-bottom:10px}
+.tf-total strong{font-size:1.25rem;color:#2f7a55}
+.tf-steps{margin:10px 0 0;padding-left:18px;font-size:.84rem;color:var(--muted)}
+.tf-steps li{margin:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;width:1px;height:1px}
@@ -329,7 +343,7 @@ dialog.sheet::backdrop{background:rgba(32,36,42,.45)}
   /* en móvil: lo más útil primero */
   .grid{display:flex;flex-direction:column;gap:0}
   .grid > div,.grid > aside{display:contents}
-  #xp-list{order:1}#xp-cat{order:2}#xp-day{order:3}#xp-plan{order:4}#xp-pre{order:5}
+  #xp-list{order:1}#xp-tf{order:2}#xp-cat{order:3}#xp-day{order:4}#xp-plan{order:5}#xp-pre{order:6}
   #sec-plan{order:1}#routeCard{order:2}#sec-move{order:3}#sec-do{order:4}#sec-food{order:5}#sec-res{order:6}#sec-money{order:7}#sec-ours{order:8}#sec-notes{order:9}
 }
 @media(max-width:560px){
@@ -574,7 +588,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v78 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v79 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -592,6 +606,17 @@ select{max-width:100%}
       <div id="expConv" class="conv"></div>
       <fieldset class="field"><legend>Categoría</legend><div class="chips" id="catChips"></div></fieldset>
       <label class="field"><span>Día</span><select name="day" id="expDay"></select></label>
+      <div id="tfBox" class="tf-box">
+        <label class="tf-toggle"><input type="checkbox" name="taxfree" id="tfCheck"><span>🧾 Tax free · me devuelven el impuesto</span></label>
+        <div id="tfSuggest" class="tf-hint"></div>
+        <div id="tfMore" class="tf-more" hidden>
+          <fieldset class="field"><legend>Impuesto del ticket</legend>
+            <div class="seg"><label><input type="radio" name="tfrate" value="10"><span>10% · general</span></label><label><input type="radio" name="tfrate" value="8"><span>8% · comida y bebida</span></label></div>
+          </fieldset>
+          <label class="field"><span>📍 Dónde está el ticket</span><input name="ticket" maxlength="80" placeholder="Sobre de tickets, mochila de Vio…"></label>
+          <div id="tfEst" class="tf-est"></div>
+        </div>
+      </div>
       <div class="sheet-actions">
         <button type="button" id="expDelete" class="btn danger" data-action="delete-expense" hidden>Borrar</button>
         <button type="submit" class="btn red big">Guardar gasto</button>
@@ -1475,6 +1500,14 @@ const rateInfo = () => readJSON(RATE_KEY, null);
 const jpyPerEur = () => rateInfo()?.rate || FALLBACK_JPY;
 const yenToEur = n => (Number(n) || 0) / jpyPerEur();
 const LEGACY = { CNY: 8.3, USD: 1.17 };
+/* ---- tax free (sistema nuevo desde el 1 nov 2026) ---- */
+const TAXFREE_MIN = 5000;      // ¥ sin impuesto, misma tienda y mismo día
+const TAXFREE_FEE = 0.10;      // comisión típica de la empresa de devolución (p. ej. Cash Japan, 10%)
+const tfRate = e => Number(e.tfRate) === 8 ? 8 : 10;
+const tfTax = e => e.currency === "JPY" ? Math.floor(Number(e.amount) * tfRate(e) / (100 + tfRate(e))) : 0;
+const tfNet = e => Math.round(tfTax(e) * (1 - TAXFREE_FEE));
+const tfBase = e => Number(e.amount) - tfTax(e);
+const tfEur = (e, yenAmt) => yenAmt / ((e.currency === "JPY" && Number(e.rate)) || jpyPerEur());
 function eurOf(e) {
   if (e.currency === "EUR") return Number(e.amount) || 0;
   if (e.currency === "JPY") return (Number(e.amount) || 0) / (Number(e.rate) || jpyPerEur());
@@ -2071,7 +2104,7 @@ function expenseRow(e) {
   const sub = e.currency === "JPY" ? fmtYen(e.amount) : e.currency === "EUR" ? "Pagado en euros" : `${fmtNum(e.amount, 2)} ${esc(e.currency)}`;
   return `<button class="expense" data-action="edit-expense" data-id="${esc(e.id)}">
     <span class="ecat" aria-hidden="true">${cat[1]}</span>
-    <span class="etext"><b>${esc(e.concept)}</b><small>${cat[2]}</small></span>
+    <span class="etext"><b>${esc(e.concept)}</b><small>${cat[2]}</small>${e.taxfree && e.currency === "JPY" ? `<span class="tf-badge${e.ticket ? "" : " warn"}">🧾 Tax free · ≈ ${fmtYen(tfNet(e))}${e.ticket ? "" : " · ¿ticket?"}</span>` : ""}</span>
     <span class="money"><b>${fmtEUR(eurOf(e))}</b><small>${sub}</small></span></button>`;
 }
 
@@ -2182,6 +2215,23 @@ function renderExpensesView() {
   const listHtml = groups.length ? groups.map(g => `<div class="group-title">${g.d.label} · ${g.d.title} · ${fmtEUR(totals(g.list).eur)}</div><div class="expense-list" style="margin-top:0">${g.list.map(expenseRow).join("")}</div>`).join("") : `<div class="empty">${emptyMsg}</div>`;
   const today = todayId();
   const dayOptions = `<option value="all">Todos los días</option>` + dayTotals.map(r => `<option value="${r.d.id}"${dayFilter === r.d.id ? " selected" : ""}>${r.d.id === today ? "Hoy · " : ""}${r.d.label} · ${r.d.city}${r.list.length ? ` · ${fmtEUR(totals(r.list).eur)}` : ""}</option>`).join("");
+  const tfList = all.filter(e => e.taxfree && e.currency === "JPY");
+  const tfHtml = (() => {
+    const steps = `<ol class="tf-steps"><li>Guardad <b>todos los tickets</b> y lo comprado en el equipaje de mano.</li><li>En Haneda, <b>antes de facturar</b>: quiosco de aduanas, escanear el pasaporte con las compras a mano.</li><li>Verde = listo. Rojo = enseñar las compras al agente.</li><li>La devolución la hace la empresa que pone en el ticket: a la tarjeta o en efectivo en su máquina.</li></ol>`;
+    if (!tfList.length) return `<section id="xp-tf" class="card"><h3>🧾 Tax free · a recuperar en Haneda</h3><div class="empty">Cuando apuntéis una compra, marcad <b>Tax free</b> en el gasto y aquí se irá sumando lo que os devolverán.</div>${steps}</section>`;
+    const net = tfList.reduce((a, e) => a + tfNet(e), 0), gross = tfList.reduce((a, e) => a + tfTax(e), 0);
+    const netEur = tfList.reduce((a, e) => a + tfEur(e, tfNet(e)), 0);
+    const byKey = {};
+    tfList.forEach(e => { const k = e.day + "|" + e.concept.trim().toLowerCase(); byKey[k] = (byKey[k] || 0) + tfBase(e); });
+    const rows = [...tfList].sort((a, b) => (a.day > b.day ? 1 : a.day < b.day ? -1 : (a.createdAt || 0) - (b.createdAt || 0))).map(e => {
+      const below = byKey[e.day + "|" + e.concept.trim().toLowerCase()] < TAXFREE_MIN;
+      return `<button class="expense" data-action="edit-expense" data-id="${esc(e.id)}"><span class="ecat">🧾</span><span class="etext"><b>${esc(e.concept)}</b><small>${dayById(e.day)?.label || ""} · ${fmtYen(e.amount)} · ${tfRate(e)}%</small><small>${e.ticket ? `📍 ${esc(e.ticket)}` : `<span class="tf-badge warn">📍 Falta apuntar dónde está el ticket</span>`}</small>${below ? `<span class="tf-badge warn">⚠️ No llega a ¥5.000 sin impuesto en esa tienda ese día</span>` : ""}</span><span class="money"><b>${fmtYen(tfNet(e))}</b><small>${fmtEUR(tfEur(e, tfNet(e)))}</small></span></button>`;
+    }).join("");
+    return `<section id="xp-tf" class="card"><h3>🧾 Tax free · a recuperar en Haneda</h3>
+      <div class="tf-total"><span>${tfList.length} ${tfList.length === 1 ? "compra" : "compras"} · os devolverán ≈</span><strong>${fmtYen(net)} · ${fmtEUR(netEur)}</strong></div>
+      <p class="section-note">Impuesto pagado: ${fmtYen(gross)}. La cifra quita una comisión de ~10% que cobran algunas empresas de devolución; si la vuestra no cobra, será algo más.</p>
+      <div class="expense-list" style="margin-top:0">${rows}</div>${steps}</section>`;
+  })();
   const plannedHtml = Object.entries(plannedExpensesByDay).flatMap(([id, arr]) => arr.map(x => `<div class="expense planned forecast"><span class="ecat">🗓</span><span class="etext"><b>${x.concept}</b><small>${dayById(id)?.label || ""} · ${x.note}</small></span><span class="money"><b>${yen(x.display)}</b></span></div>`)).join("");
   $("#expensesView").innerHTML = `
     <section class="stats">
@@ -2203,11 +2253,12 @@ function renderExpensesView() {
         </section>
       </div>
       <aside>
+        ${tfHtml}
         <section id="xp-pre" class="card"><h3>✅ Ya pagado antes del viaje</h3><div class="expense-list" style="margin-top:0">${prepaidHtml}</div><div class="daytotal"><span>Total pagado</span><span>${fmtEUR(BASE_COST)}</span></div></section>
         <section id="xp-cat" class="card"><h3>📊 Por categoría</h3>${bars ? `<div class="bars">${bars}</div>` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         <section id="xp-day" class="card"><h3>📅 Por día</h3>${dayRows ? `<p class="section-note">Toca un día para ver solo sus gastos.</p>${dayRows}` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         ${plannedHtml ? `<section id="xp-plan" class="card"><h3>🗓 Previstos (aún sin pagar)</h3><div class="expense-list" style="margin-top:0">${plannedHtml}</div></section>` : ""}
-        <p id="xp-note" class="muted" style="order:6">Los gastos en yenes se pasan a euros con el tipo del momento en que se apuntaron. Tipo actual: 1 € = ${fmtYen1(jpyPerEur())} (${rateLine()}).</p>
+        <p id="xp-note" class="muted" style="order:7">Los gastos en yenes se pasan a euros con el tipo del momento en que se apuntaron. Tipo actual: 1 € = ${fmtYen1(jpyPerEur())} (${rateLine()}).</p>
       </aside>
     </div>`;
 }
@@ -2750,6 +2801,30 @@ function updateConv() {
   const prev = editingId ? S.cols.expenses[editingId] : null;
   const r = (prev?.currency === "JPY" && Number(prev.rate)) || jpyPerEur();
   $("#expConv").innerHTML = cur === "JPY" ? (n > 0 ? `<b>≈ ${fmtEUR(n / r)}</b> · 1 € = ${fmtYen1(r)}` : `1 € = ${fmtYen1(r)}`) : "";
+  updateTaxFree();
+}
+function updateTaxFree() {
+  const f = $("#expForm"), cur = f.elements.currency.value, n = parseAmount(f.amount.value);
+  const box = $("#tfBox"), on = f.taxfree.checked;
+  box.hidden = cur !== "JPY";
+  box.classList.toggle("on", on && cur === "JPY");
+  $("#tfMore").hidden = !on;
+  const e = { amount: n > 0 ? n : 0, currency: "JPY", tfRate: f.elements.tfrate.value, rate: (editingId && S.cols.expenses[editingId]?.rate) || jpyPerEur() };
+  const min = Math.ceil(TAXFREE_MIN * (100 + tfRate(e)) / 100);
+  const cat = f.elements.category.value;
+  $("#tfSuggest").className = "tf-hint";
+  $("#tfSuggest").innerHTML = !on
+    ? (n >= TAXFREE_MIN * 1.08 && (cat === "compras" || cat === "otros")
+        ? "💡 Puede ser tax free: tienda con el cartel <b>Japan Tax-Free Shop</b>, enseñando el pasaporte y ¥5.000 o más sin impuesto en esa tienda ese día."
+        : "Márcalo si en caja enseñasteis el pasaporte para el tax free.")
+    : "";
+  if (on) {
+    const below = e.amount > 0 && e.amount < min;
+    $("#tfEst").innerHTML = e.amount > 0
+      ? `Impuesto pagado: <b>${fmtYen(tfTax(e))}</b> · Os devolverán ≈ <b>${fmtYen(tfNet(e))}</b> (${fmtEUR(tfEur(e, tfNet(e)))})<div class="tf-hint">Estimado quitando una comisión de ~10% de la empresa que hace la devolución (va en el ticket).</div>`
+        + (below ? `<div class="tf-hint warn">⚠️ Por debajo del mínimo (${fmtYen(min)} con impuesto). Solo cuenta si en esa misma tienda ese día sumáis ¥5.000 o más sin impuesto.</div>` : "")
+      : "Escribe el importe para calcular la devolución.";
+  }
 }
 function openExpense(id, preset = {}) {
   flushNote();
@@ -2762,6 +2837,9 @@ function openExpense(id, preset = {}) {
   f.elements.currency.value = e ? (e.currency === "EUR" ? "EUR" : "JPY") : (preset.currency || localStorage.getItem("jp3_lastcur") || "JPY");
   f.elements.category.value = e?.category && CAT[e.category] ? e.category : (e ? "otros" : "comida");
   f.day.value = e?.day || (view === "day" ? current : dayFilter !== "all" ? dayFilter : (inTrip() ? todayId() : current));
+  f.taxfree.checked = !!e?.taxfree;
+  f.elements.tfrate.value = String(e?.tfRate === 8 ? 8 : 10);
+  f.ticket.value = e?.ticket || "";
   $("#expDelete").hidden = !e;
   updateConv();
   $("#expDialog").showModal();
@@ -2778,10 +2856,14 @@ $("#expForm").addEventListener("submit", ev => {
   const currency = f.elements.currency.value || "JPY";
   const rate = currency === "JPY" ? ((prev?.currency === "JPY" && Number(prev.rate)) || jpyPerEur()) : null;
   const data = { day: f.day.value, concept, amount, currency, rate, category: f.elements.category.value || "otros", createdAt: prev?.createdAt || Date.now(), updatedAt: Date.now() };
+  const tf = currency === "JPY" && f.taxfree.checked;
+  data.taxfree = tf;
+  data.tfRate = tf ? (Number(f.elements.tfrate.value) === 8 ? 8 : 10) : null;
+  data.ticket = tf ? f.ticket.value.trim() : "";
   store.put("expenses", editingId || uid(), data);
   localStorage.setItem("jp3_lastcur", currency);
   $("#expDialog").close();
-  toast(`${editingId ? "Gasto actualizado" : "Gasto guardado"} · ${fmtEUR(eurOf(data))}`);
+  toast(`${editingId ? "Gasto actualizado" : "Gasto guardado"} · ${fmtEUR(eurOf(data))}${tf ? ` · 🧾 devolución ≈ ${fmtYen(tfNet(data))}` : ""}`);
 });
 
 /* =====================================================================

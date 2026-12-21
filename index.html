@@ -343,7 +343,7 @@ dialog.sheet::backdrop{background:rgba(32,36,42,.45)}
   /* en móvil: lo más útil primero */
   .grid{display:flex;flex-direction:column;gap:0}
   .grid > div,.grid > aside{display:contents}
-  #xp-list{order:1}#xp-tf{order:2}#xp-cat{order:3}#xp-day{order:4}#xp-plan{order:5}#xp-pre{order:6}
+  #xp-list{order:1}#xp-fund{order:2}#xp-tf{order:3}#xp-cat{order:4}#xp-day{order:5}#xp-plan{order:6}#xp-pre{order:7}
   #sec-plan{order:1}#routeCard{order:2}#sec-move{order:3}#sec-do{order:4}#sec-food{order:5}#sec-res{order:6}#sec-money{order:7}#sec-ours{order:8}#sec-notes{order:9}
 }
 @media(max-width:560px){
@@ -588,7 +588,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v80 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v81 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -604,6 +604,9 @@ select{max-width:100%}
         </fieldset>
       </div>
       <div id="expConv" class="conv"></div>
+      <fieldset class="field"><legend>Pagado con dinero de</legend>
+        <div class="seg"><label><input type="radio" name="fund" value="ambos"><span>👫 Los dos</span></label><label><input type="radio" name="fund" value="vio"><span>👩 Vio</span></label><label><input type="radio" name="fund" value="alvaro"><span>👨 Álvaro</span></label></div>
+      </fieldset>
       <fieldset class="field"><legend>Categoría</legend><div class="chips" id="catChips"></div></fieldset>
       <label class="field"><span>Día</span><select name="day" id="expDay"></select></label>
       <div id="tfBox" class="tf-box">
@@ -1353,15 +1356,7 @@ const weatherLabels = {
  85:["🌨️","Nieve"],86:["❄️","Nieve fuerte"],95:["⛈️","Tormenta"],96:["⛈️","Tormenta"],99:["⛈️","Tormenta"]
 };
 
-const plannedExpensesByDay = {
-  "2026-12-25":[
-    {
-      concept:"Envío de 2 maletas Kioto → Takayama",
-      display:"¥4.380–¥5.020 (≈ 24,33–27,89 €)",
-      note:"Estimado según tamaño 140–160. No se suma al gasto real hasta pagarlo."
-    }
-  ]
-};
+const plannedExpensesByDay = {};
 
 /* =====================================================================
    CALENDARIO DE COMPRAS · cuándo se puede reservar cada cosa
@@ -1501,6 +1496,9 @@ const rateInfo = () => readJSON(RATE_KEY, null);
 const jpyPerEur = () => rateInfo()?.rate || FALLBACK_JPY;
 const yenToEur = n => (Number(n) || 0) / jpyPerEur();
 const LEGACY = { CNY: 8.3, USD: 1.17 };
+/* ---- con qué dinero se paga ---- */
+const FUNDS = { ambos: ["👫", "Los dos"], vio: ["👩", "Vio"], alvaro: ["👨", "Álvaro"] };
+const fundOf = e => FUNDS[e.fund] ? e.fund : "ambos";
 /* ---- tax free (sistema nuevo desde el 1 nov 2026) ---- */
 const TAXFREE_MIN = 5000;      // ¥ sin impuesto, misma tienda y mismo día
 const TAXFREE_FEE = 0.10;      // comisión típica de la empresa de devolución (p. ej. Cash Japan, 10%)
@@ -2105,7 +2103,7 @@ function expenseRow(e) {
   const sub = e.currency === "JPY" ? fmtYen(e.amount) : e.currency === "EUR" ? "Pagado en euros" : `${fmtNum(e.amount, 2)} ${esc(e.currency)}`;
   return `<button class="expense" data-action="edit-expense" data-id="${esc(e.id)}">
     <span class="ecat" aria-hidden="true">${cat[1]}</span>
-    <span class="etext"><b>${esc(e.concept)}</b><small>${cat[2]}</small>${e.taxfree && e.currency === "JPY" ? `<span class="tf-badge${e.ticket ? "" : " warn"}">🧾 Tax free · ≈ ${fmtYen(tfNet(e))}${e.ticket ? "" : " · ¿ticket?"}</span>` : ""}</span>
+    <span class="etext"><b>${esc(e.concept)}</b><small>${cat[2]} · ${FUNDS[fundOf(e)][0]} ${FUNDS[fundOf(e)][1]}</small>${e.taxfree && e.currency === "JPY" ? `<span class="tf-badge${e.ticket ? "" : " warn"}">🧾 Tax free · ≈ ${fmtYen(tfNet(e))}${e.ticket ? "" : " · ¿ticket?"}</span>` : ""}</span>
     <span class="money"><b>${fmtEUR(eurOf(e))}</b><small>${sub}</small></span></button>`;
 }
 
@@ -2216,6 +2214,11 @@ function renderExpensesView() {
   const listHtml = groups.length ? groups.map(g => `<div class="group-title">${g.d.label} · ${g.d.title} · ${fmtEUR(totals(g.list).eur)}</div><div class="expense-list" style="margin-top:0">${g.list.map(expenseRow).join("")}</div>`).join("") : `<div class="empty">${emptyMsg}</div>`;
   const today = todayId();
   const dayOptions = `<option value="all">Todos los días</option>` + dayTotals.map(r => `<option value="${r.d.id}"${dayFilter === r.d.id ? " selected" : ""}>${r.d.id === today ? "Hoy · " : ""}${r.d.label} · ${r.d.city}${r.list.length ? ` · ${fmtEUR(totals(r.list).eur)}` : ""}</option>`).join("");
+  const fundTot = { ambos: 0, vio: 0, alvaro: 0 };
+  all.forEach(e => { fundTot[fundOf(e)] += eurOf(e); });
+  const fundHtml = `<section id="xp-fund" class="card"><h3>👛 Con qué dinero</h3>${all.length
+    ? Object.entries(FUNDS).map(([k, [em, name]]) => `<div class="row" style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${em} ${name}</span><b>${fmtEUR(fundTot[k])}</b></div>`).join("")
+    : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}<p class="section-note" style="margin-top:8px">Solo los gastos apuntados en el viaje; lo ya pagado antes no cuenta aquí.</p></section>`;
   const tfList = all.filter(e => e.taxfree && e.currency === "JPY");
   const tfHtml = (() => {
     const steps = `<ol class="tf-steps"><li>Guardad <b>todos los tickets</b> y lo comprado en el equipaje de mano.</li><li>En Haneda, <b>antes de facturar</b>: quiosco de aduanas, escanear el pasaporte con las compras a mano.</li><li>Verde = listo. Rojo = enseñar las compras al agente.</li><li>La devolución la hace la empresa que pone en el ticket: a la tarjeta o en efectivo en su máquina.</li></ol>`;
@@ -2254,12 +2257,13 @@ function renderExpensesView() {
         </section>
       </div>
       <aside>
+        ${fundHtml}
         ${tfHtml}
         <section id="xp-pre" class="card"><h3>✅ Ya pagado antes del viaje</h3><div class="expense-list" style="margin-top:0">${prepaidHtml}</div><div class="daytotal"><span>Total pagado</span><span>${fmtEUR(BASE_COST)}</span></div></section>
         <section id="xp-cat" class="card"><h3>📊 Por categoría</h3>${bars ? `<div class="bars">${bars}</div>` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         <section id="xp-day" class="card"><h3>📅 Por día</h3>${dayRows ? `<p class="section-note">Toca un día para ver solo sus gastos.</p>${dayRows}` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         ${plannedHtml ? `<section id="xp-plan" class="card"><h3>🗓 Previstos (aún sin pagar)</h3><div class="expense-list" style="margin-top:0">${plannedHtml}</div></section>` : ""}
-        <p id="xp-note" class="muted" style="order:7">Los gastos en yenes se pasan a euros con el tipo del momento en que se apuntaron. Tipo actual: 1 € = ${fmtYen1(jpyPerEur())} (${rateLine()}).</p>
+        <p id="xp-note" class="muted" style="order:8">Los gastos en yenes se pasan a euros con el tipo del momento en que se apuntaron. Tipo actual: 1 € = ${fmtYen1(jpyPerEur())} (${rateLine()}).</p>
       </aside>
     </div>`;
 }
@@ -2837,6 +2841,7 @@ function openExpense(id, preset = {}) {
   f.amount.value = e ? String(e.amount).replace(".", ",") : (preset.amount || "");
   f.elements.currency.value = e ? (e.currency === "EUR" ? "EUR" : "JPY") : (preset.currency || localStorage.getItem("jp3_lastcur") || "JPY");
   f.elements.category.value = e?.category && CAT[e.category] ? e.category : (e ? "otros" : "comida");
+  f.elements.fund.value = e ? fundOf(e) : (localStorage.getItem("jp3_lastfund") || "ambos");
   f.day.value = e?.day || (view === "day" ? current : dayFilter !== "all" ? dayFilter : (inTrip() ? todayId() : current));
   f.taxfree.checked = !!e?.taxfree;
   f.elements.tfrate.value = String(e?.tfRate === 8 ? 8 : 10);
@@ -2859,6 +2864,8 @@ $("#expForm").addEventListener("submit", ev => {
   const data = { day: f.day.value, concept, amount, currency, rate, category: f.elements.category.value || "otros", createdAt: prev?.createdAt || Date.now(), updatedAt: Date.now() };
   const tf = currency === "JPY" && f.taxfree.checked;
   data.taxfree = tf;
+  data.fund = FUNDS[f.elements.fund.value] ? f.elements.fund.value : "ambos";
+  try { localStorage.setItem("jp3_lastfund", data.fund); } catch { }
   data.tfRate = tf ? (Number(f.elements.tfrate.value) === 8 ? 8 : 10) : null;
   data.ticket = tf ? f.ticket.value.trim() : "";
   store.put("expenses", editingId || uid(), data);

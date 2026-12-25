@@ -160,6 +160,9 @@
       if (c === "cam") st.herd[who]++; else h.push(c);      // los camellos van al rebaño
     }
     setHand(api, who, h);
+    // Ronda nueva, fichas de bonificación nuevas (si no, el móvil que no pulsa
+    // «Ronda 2» arrastraría las de la ronda anterior al recuento).
+    if (api.mode === "online" && who === api.me) api.priv.bon = [];
     st.dealt[who] = 1;
     // El reparto va por turnos aposta. Los dos móviles escriben en el mismo
     // documento y gana el último que escribe: si se repartieran a la vez, uno
@@ -357,7 +360,10 @@
     if (win) {
       if (api.ended) return;
       api.ended = true;
-      if (online) api.clearState();   // que no resucite por sincronización
+      // BAZAR_FIX_87: NO se borra el estado. Este móvil puede ser el que acaba de
+      // publicar el recuento final, y si lo borra el otro no se entera nunca del
+      // final y se queda esperando. Que no resucite ya lo evitan start (crea
+      // partida nueva si la guardada está terminada) y onData (api.ended).
       const detail = `Sellos ${st.seals.A}–${st.seals.V} · ${st.round} ronda${st.round === 1 ? "" : "s"}`;
       // Con dos móviles la partida solo se apunta UNA vez en el torneo: lo hace
       // el móvil del que gana. El otro ve el mismo final, sin registrarlo.
@@ -727,12 +733,21 @@
       // ignorar son los restos de OTRA partida, y para eso está el gid.
       if (!ex.st.gid) return;
       if (ex.st.gid !== api.st.gid) {
-        // Los dos pueden haber creado partida a la vez (el otro todavía no había
-        // llegado por sincronización). Se queda siempre la misma de las dos, la
-        // del gid más bajo, y como aún estamos repartiendo no se pierde nada.
-        const virgen = api.st.ph === "deal" && ex.st.ph === "deal";
-        if (!virgen || winnerOf(ex.st) || ex.st.gid >= api.st.gid) return;
+        if (winnerOf(ex.st)) return;
+        const virgen = s => s.ph === "deal" && s.round === 1;
+        if (virgen(ex.st) && virgen(api.st)) {
+          // Los dos han creado partida a la vez. Se queda la del gid más bajo.
+          // Si la que hay publicada es la otra, la mía se vuelve a publicar: si
+          // no, el documento común se quedaría con la que ya nadie quiere y los
+          // dos móviles esperando al otro para siempre.
+          if (ex.st.gid > api.st.gid) { api.pushState(api.st); return; }
+        } else if (virgen(ex.st)) {
+          // El otro ha empezado una partida nueva (no podía seguir esta, por
+          // ejemplo porque se le recargó la app): me paso a la suya.
+          api.note = `${P[swap(api.me)].name} ha empezado una partida nueva.`;
+        } else return;
         api.priv = { hand: [], bon: [] };     // las cartas que me repartí ya no valen
+        api.tmp = {};
       }
       if (JSON.stringify(ex.st) === JSON.stringify(api.st)) return;
       api.st = ex.st;
@@ -764,6 +779,7 @@
       <h4>No puedo recuperar tu mano</h4>
       <p style="font-size:.86rem;line-height:1.5;margin:0 0 10px">Hay una partida a medias, pero tus cartas eran secretas y vivían solo en este
       móvil: al recargarse la app se han perdido. No se guardan en el estado compartido a propósito, para que ${esc(P[swap(api.me)].name)} no pueda verlas.</p>
+      <p style="font-size:.86rem;line-height:1.5;margin:0 0 10px"><b>Si es la primera vez que abres esta partida aquí</b>, seguramente los dos móviles están puestos como <b>${esc(P[api.me].name)}</b>. Sal del juego y, abajo del todo en Juegos, pulsa «Cambiar» en uno de los dos.</p>
       <div class="bzacts"><button class="btn red big" data-bz="fresh">Empezar partida nueva</button></div>
     </div></div>`;
     api.host.querySelector('[data-bz="fresh"]').addEventListener("click", () => {
@@ -775,5 +791,5 @@
     });
   }
 
-  window.BAZAR = { newGame, freshRound, paint, endTurn, GOODS, MERC, CAM, BON, MANO_MAX, shuffle };
+  window.BAZAR = { nextRound, winnerOf, newGame, freshRound, paint, endTurn, GOODS, MERC, CAM, BON, MANO_MAX, shuffle };
 })();

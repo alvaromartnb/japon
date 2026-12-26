@@ -159,6 +159,7 @@ header .top-actions{flex-wrap:nowrap}
 .plantabs{display:flex;gap:6px;margin-top:12px}
 .plantabs button{flex:1;font:inherit;font-weight:800;font-size:.86rem;padding:9px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 .plantabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.plannote{margin-top:10px!important;font-size:.84rem;background:var(--soft);color:var(--ink);padding:8px 12px;border-radius:14px}
 .daynav .iconbtn{width:42px;height:42px;padding:0;font-size:1.3rem;line-height:1}
 .todaytag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;letter-spacing:.06em}
 .jump{display:flex;gap:6px;overflow:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
@@ -591,7 +592,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v89 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v90 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1154,7 +1155,61 @@ const daysData = [
    ["✅","BUS COMPRADO · ida y vuelta","Ida 12072001011 · 07:20 → 08:10 · asientos 4A/4B. Vuelta 12072001321 · 15:45 → 16:35 · asientos 10C/11B. ¥11.600 los dos (≈ 64 €). Los dos e-tickets están en Documentos. Cancelar cuesta ¥100 por persona y trayecto hasta la hora de salida.","https://japanbusonline.com/en/BookInquiry/","Gestionar reserva"],
    ["🏨","Takayama Ouan","Última noche"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-29",label:"Mar 29",city:"Takayama → Tokio",title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",cash:6000,
+ {id:"2026-12-29",label:"Mar 29",city:"Takayama → Tokio",planFrom:"2026-12-27",defaultPlan:"A",variants:{
+  A:{subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",
+   timeline:[
+   ["07:00","Onsen","Último baño en la 13ª planta (abre de 5:00 a 10:00)."],
+   ["07:45","Desayuno",""],
+   ["08:30","Check-out","Dejar las mochilas en recepción del Ouan y salir ligeros."],
+   ["08:45","Mercado de delante del Jinya + mercado de fin de año","El <i>Toshinose-ichi</i> solo se monta del 27 al 31, de 7:00 a 12:00: puestos de comida y de adornos de Año Nuevo que no están el resto del año. El Jinya está cerrado desde hoy, solo se ve por fuera."],
+   ["09:30","Mercado de Miyagawa","Junto al río, de 8:00 a 12:00 en invierno. Encurtidos, miso y dulces de la zona."],
+   ["10:15","Sanmachi Suji","Las calles de casas de madera, ahora con las tiendas abiertas. Es el momento de comprar lo que falte: sake, madera de Hida, los sarubobo."],
+   ["11:15","<b>*</b> Bodegas de sake","Si alguna sigue abierta (cierran por fin de año sin avisar). Si ya fuisteis el 27, saltadlo."],
+   ["12:00","Comida · Mametengu","<b>Ramen de Takayama</b>, que es un estilo propio: el <i>Hida chuka soba</i>, caldo de soja con fideos finos rizados, viene de los puestos callejeros de los años 30. Mametengu Honten abre desde 1948, está en Sanmachi donde ya estamos, se pide en máquina de tickets y es pequeño. 11:00–16:00. Los otros dos buenos de Takayama cierran los martes y hoy es martes."],
+   ["14:40","Recoger las mochilas","Hotel → JR Takayama Station, ~7 min andando."],
+   ["15:17","🚆 Hida 11 · Takayama → Toyama","<b>Coche 7 · asientos 6-C y 6-D.</b> 1 h 27 min bajando por el valle hacia el mar. Hay luz hasta las 16:44, justo lo que dura el trayecto."],
+   ["16:44","Toyama · TRANSBORDO 25 MIN","Tiempo de sobra. El Hida llega a los andenes de abajo y el shinkansen está arriba, con escaleras mecánicas y ascensor. Los dos billetes juntos en la máquina de transbordo. En Toyama venden <i>masuzushi</i> (trucha prensada en hoja de bambú), que es lo típico de allí, por si queremos cenar en el tren."],
+   ["17:09","🚅 Kagayaki 512 · Toyama → Tokio","<b>Coche 4 · asientos 1-A y 1-B.</b> 2 h 11 min. Pasa por los Alpes y por Nagano; de noche no se ve gran cosa, así que a descansar."],
+   ["19:20","Tokyo Station","El billete base vale hasta <b>cualquier estación de los 23 barrios de Tokio</b>, así que no hay que pagar aparte el tramo hasta Takada: se sigue con el mismo billete."],
+   ["20:00","Airbnb · Takada, Toshima","Instalarse y respirar. Ya no hay más maletas hasta el día 5."],
+   ["20:45","Cena cerca de casa","Algo sencillo en Takadanobaba, que está lleno de sitios baratos y abiertos tarde."]
+  ],
+   activities:[
+   ["Mercados de Takayama","Delante del Jinya y Miyagawa, por la mañana, más el mercado de fin de año (27–31 dic, 7:00–12:00).","Mañana"],
+   ["Compras en Sanmachi Suji","Sake, madera de Hida, sarubobo.","Compras"],
+   ["Tren a Tokio","Hida 11 + Kagayaki 512. Ya comprado.","Traslado"],
+   ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
+  ],
+   routes:[
+   ["Takayama · última mañana","Hotel → mercado del Jinya → mercado de Miyagawa → Sanmachi Suji → Mametengu → hotel (mochilas) → estación. ~2,5 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
+  ]},
+  B:{subtitle:"Mañana tranquila (los mercados ya se vieron el 27) · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",
+   timeline:[
+   ["07:30","Onsen","Sin madrugar: el último baño de la 13ª planta (abre hasta las 10:00)."],
+   ["08:30","Desayuno",""],
+   ["09:30","Check-out","Dejar las mochilas en recepción del Ouan y salir ligeros."],
+   ["09:45","Sanmachi Suji · compras","Lo que falte: sake, madera de Hida, sarubobo. Los mercados ya los visteis el 27; si os apetece repetir, siguen hasta las 12:00."],
+   ["11:00","<b>*</b> Hida Kokubunji","Templo con pagoda de tres pisos y un ginkgo de más de 1.200 años, de camino a la estación. Por fuera es gratis."],
+   ["11:45","Comida · Mametengu","<b>Ramen de Takayama</b> (<i>Hida chuka soba</i>): caldo de soja claro y fideos finos rizados. Casa de 1948 en Sanmachi, máquina de tickets, 11:00–16:00. Pronto, para evitar la cola. Los otros dos buenos de Takayama cierran los martes."],
+   ["13:00","<b>*</b> Café o paseo por el río","Margen hasta el tren."],
+   ["14:40","Recoger las mochilas","Hotel → JR Takayama Station, ~7 min andando."],
+   ["15:17","🚆 Hida 11 · Takayama → Toyama","<b>Coche 7 · asientos 6-C y 6-D.</b> 1 h 27 min bajando por el valle hacia el mar."],
+   ["16:44","Toyama · TRANSBORDO 25 MIN","Los dos billetes juntos en la máquina de transbordo. Masuzushi para cenar en el tren."],
+   ["17:09","🚅 Kagayaki 512 · Toyama → Tokio","<b>Coche 4 · asientos 1-A y 1-B.</b> 2 h 11 min."],
+   ["19:20","Tokyo Station","El billete base vale hasta cualquier estación de los 23 barrios: se sigue con el mismo billete hasta Takada."],
+   ["20:00","Airbnb · Takada, Toshima","Instalarse."],
+   ["20:45","Cena cerca de casa","Algo sencillo en Takadanobaba."]
+   ],
+   activities:[
+   ["Compras en Sanmachi Suji","Sake, madera de Hida, sarubobo.","Compras"],
+   ["<b>*</b> Hida Kokubunji","Pagoda y ginkgo milenario, gratis por fuera.","Paseo"],
+   ["Tren a Tokio","Hida 11 + Kagayaki 512. Ya comprado.","Traslado"],
+   ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
+   ],
+   routes:[
+   ["Takayama · última mañana","Hotel → Sanmachi Suji → Hida Kokubunji → Mametengu → hotel (mochilas) → estación. ~2 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7C%E9%A3%9B%E9%A8%A8%E5%9B%BD%E5%88%86%E5%AF%BA%20%E9%AB%98%E5%B1%B1%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
+   ]}},
+  /*PLANES_90*/title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",cash:6000,
   timeline:[
    ["07:00","Onsen","Último baño en la 13ª planta (abre de 5:00 a 10:00)."],
    ["07:45","Desayuno",""],
@@ -1581,7 +1636,7 @@ function toast(msg) {
 daysData.forEach(d => { if (d.variants) { const p = d.defaultPlan || "A"; Object.assign(d, d.variants[p]); d._plan = p; } });
 function planOf(d) {
   let c = null;
-  try { c = S.cols.checks["plan-" + d.id]; } catch (e) { }
+  try { c = S.cols.checks["plan-" + (d.planFrom || d.id)]; } catch (e) { }
   return c && d.variants[c.plan] ? c.plan : (d.defaultPlan || "A");
 }
 function applyPlans() {
@@ -1590,6 +1645,7 @@ function applyPlans() {
   return ch;
 }
 const planTabs = d => `<div class="plantabs" role="tablist">${Object.entries(d.variants).map(([k, v]) => `<button type="button" role="tab" class="${d._plan === k ? "on" : ""}" aria-selected="${d._plan === k}" data-action="set-plan" data-day="${d.id}" data-plan="${k}">${esc(v.tab || "Plan " + k)}</button>`).join("")}</div>`;
+const planNote = d => { const src = daysData.find(x => x.id === d.planFrom); return src ? `<p class="plannote">Va según el plan del ${esc(src.label)}: <b>${esc(src.variants[d._plan]?.tab || "Plan " + d._plan)}</b>. Se cambia en ese día.</p>` : ""; };
 const dayById = id => daysData.find(d => d.id === id);
 const dayIdx = id => daysData.findIndex(d => d.id === id);
 const TRIP_START = daysData[0].id, TRIP_END = daysData[daysData.length - 1].id;
@@ -2135,7 +2191,7 @@ function renderDay() {
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
-  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p>${d.variants ? planTabs(d) : ""}</div>
+  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p>${d.variants ? (d.planFrom ? planNote(d) : planTabs(d)) : ""}</div>
     <div class="dayhead-side"><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>

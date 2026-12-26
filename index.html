@@ -156,6 +156,9 @@ header .top-actions{flex-wrap:nowrap}
 .daybtn.today:not(.active){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
 .dayhead-side{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .daynav{display:flex;gap:6px;align-items:center}
+.plantabs{display:flex;gap:6px;margin-top:12px}
+.plantabs button{flex:1;font:inherit;font-weight:800;font-size:.86rem;padding:9px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.plantabs button.on{background:var(--red);border-color:var(--red);color:#fff}
 .daynav .iconbtn{width:42px;height:42px;padding:0;font-size:1.3rem;line-height:1}
 .todaytag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px;letter-spacing:.06em}
 .jump{display:flex;gap:6px;overflow:auto;margin:0 0 14px;padding-bottom:2px;scrollbar-width:none}
@@ -588,7 +591,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v88 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v89 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1043,7 +1046,8 @@ const daysData = [
    ["🏨","Takayama Ouan","26–29 dic · 613 €"],
    ["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
  },
- {id:"2026-12-27",label:"Dom 27",city:"Takayama",title:"Esquí en Hoonoki-daira",subtitle:"Pista por la mañana · Jinya y sake por la tarde · ✅ ALQUILER RESERVADO · <b>*</b> = se puede saltar",cash:34000,cashNote:"Alquiler ¥24.000 (se paga allí; llevadlo en efectivo por si no cogen tarjeta), bus ¥4.920 los dos ida y vuelta, comida en la pista, Jinya y sake.",
+ {id:"2026-12-27",label:"Dom 27",city:"Takayama",defaultPlan:"A",variants:{
+  A:{tab:"⛷️ Plan A · Esquí",title:"Esquí en Hoonoki-daira",subtitle:"Pista por la mañana · Jinya y sake por la tarde · ✅ ALQUILER RESERVADO · <b>*</b> = se puede saltar",cash:34000,cashNote:"Alquiler ¥24.000 (se paga allí; llevadlo en efectivo por si no cogen tarjeta), bus ¥4.920 los dos ida y vuelta, comida en la pista, Jinya y sake.",
   timeline:[
    ["06:30","Desayuno y ropa","Konbini, o el desayuno del hotel si ya está abierto. <b>Vestíos con capas térmicas, calcetines largos y gorro</b>: la chaqueta, el pantalón, los guantes y las gafas van en el alquiler. Una mochila pequeña para la ropa de calle."],
    ["06:45","Hotel → Takayama Nohi Bus Center","~7 min andando. Es la terminal de buses pegada a la estación JR, salida este. Se compra el billete de ida en la máquina o la ventanilla: <b>¥1.230/persona</b>. Si a esa hora aún está cerrada, se paga en el bus con efectivo."],
@@ -1082,8 +1086,42 @@ const daysData = [
   ],
   reservations:[
    ["✅","Alquiler de esquí · Rest House Raicho","<b>Reserva 202612152250</b> · 27 dic · a nombre de Martin Alvaro · 2 packs <b>手ぶ楽 (tebura-ku)</b>: ropa + esquís, botas y bastones + guantes y gafas + <b>forfait de día</b>. <b>¥24.000 los dos, se paga allí.</b> Alquiler de 8:00 a 16:30.","http://hounoki-raicho.com/","Web del alquiler"],
-   ["🏨","Takayama Ouan","Noche 2 de 3"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]
- /*ESQUI_88*/
+   ["🏨","Takayama Ouan","Noche 2 de 3"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]},
+  B:{tab:"🏯 Plan B · Sin esquí",title:"Takayama sin esquí",subtitle:"Mercados · Sanmachi · Jinya · sake · onsen · <b>*</b> = se puede saltar",cash:12000,cashNote:"Mercados, comida de Hida beef, Jinya (¥440) y sake.",
+  timeline:[
+   ["07:00","❌ Cancelar el esquí","Si no abre el remonte 7 (lo avisan en la web antes de las 6:00), <b>avisad a Raicho</b>: contestando a su correo o llamando al 0577-79-2452. Reserva 202612152250."],
+   ["07:30","<b>*</b> Onsen y desayuno","Sin madrugar. El onsen del hotel abre hasta las 10:00."],
+   ["08:30","Mercado de delante del Jinya + mercado de fin de año","El <i>Toshinose-ichi</i> se monta solo del 27 al 31, de 7:00 a 12:00: puestos de comida y adornos de Año Nuevo que no están el resto del año."],
+   ["09:15","Mercado de Miyagawa","Junto al río, de 8:00 a 12:00 en invierno. Encurtidos, miso, dulces de la zona."],
+   ["10:00","Sanmachi Suji","Las calles de casas de madera, con las tiendas abiertas. Nigiri de Hida beef en la calle."],
+   ["11:15","<b>*</b> Parque Shiroyama","Las ruinas del castillo en el monte de detrás de Sanmachi: paseo por el bosque nevado y vistas de la ciudad. Gratis, ~45 min."],
+   ["12:30","Comida · Hida beef","Maruaki o un sitio de Sanmachi."],
+   ["14:15","Takayama Jinya","La única casa de gobierno del shogunato que queda en pie en Japón (¥440). <b>Hoy o nunca: cierra del 29 al 3.</b> Última entrada a las 16:00."],
+   ["15:30","Bodegas de sake","Sanmachi. Hirase abre hasta las 17:00. La bola de ramas de cedro en la puerta indica que hay sake nuevo."],
+   ["17:00","Onsen","Hotel, 13ª planta."],
+   ["19:00","Cena","Kyoya: casa antigua de madera, <i>hoba miso</i> y Hida beef."]
+  ],
+  routes:[
+   ["Takayama a pie · ruta circular","Hotel → mercado del Jinya → mercado de Miyagawa → puente Nakabashi → Sanmachi Suji → parque Shiroyama → Takayama Jinya → bodega Hirase → hotel. ~4 km. <strong>ANDANDO SIN VISITAS: ~1 H · CON TODO: ~7 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Ouan%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%AD%E6%A9%8B%20%E9%AB%98%E5%B1%B1%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7C%E5%9F%8E%E5%B1%B1%E5%85%AC%E5%9C%92%20%E9%AB%98%E5%B1%B1%7C%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%7C%E5%B9%B3%E7%80%AC%E9%85%92%E9%80%A0%E5%BA%97%20%E9%AB%98%E5%B1%B1"]
+  ],
+  activities:[
+   ["Mercados y mercado de fin de año","Delante del Jinya y en Miyagawa, por la mañana. Si los veis hoy, el 29 podéis saltarlos y dormir más.","Mañana"],
+   ["Sanmachi Suji","El casco antiguo con las tiendas abiertas.","Principal"],
+   ["Takayama Jinya","Solo se puede ver hoy: cierra del 29 al 3.","Cultura"],
+   ["Bodegas de sake","Hasta las 17:00. El 29 no es seguro que abran.","Paseo"],
+   ["<b>*</b> Parque Shiroyama","Paseo por el monte del antiguo castillo, gratis.","Paseo"]
+  ],
+  restaurants:[
+   ["⭐ Maruaki","Hida beef a la parrilla en la mesa, con carnicería delante.","€€","maps","Maruaki Hida Beef Takayama","Comida"],
+   ["Hida beef sushi en Sanmachi","Nigiri de Hida beef en puestos de la calle, para picar mientras se pasea.","€€","maps","Hida beef sushi Sanmachi Suji Takayama","Picar"],
+   ["Kyoya","Casa antigua de madera: <i>hoba miso</i> y Hida beef.","€€","maps","Kyoya Takayama","Cena"]
+  ],
+  transport:[["A pie","Centro de Takayama","Todo el día se hace andando desde el hotel."]],
+  reservations:[
+   ["❌","Cancelar el alquiler de esquí","Reserva <b>202612152250</b> en Rest House Raicho, a nombre de Martin. Contestad a su correo o llamad al 0577-79-2452. No habéis pagado nada: se pagaba allí.","http://hounoki-raicho.com/","Web del alquiler"],
+   ["🏨","Takayama Ouan","Noche 2 de 3"],["♨️","Onsen · Takayama Ouan","13ª planta · 15:00–01:00 y 05:00–10:00.","https://dormy-hotels.com/resort/hotels/takayama/hotspring/","Web oficial"]]}
+ }
+ /*ESQUI_88 PLANES_89*/
  },
  {id:"2026-12-28",label:"Lun 28",city:"Shirakawa-go",title:"Excursión a Shirakawa-go",subtitle:"Bus 07:20 ida · 15:45 vuelta · todo comprado",cash:6000,cashNote:"Las casas de Shirakawa-go y la comida. El bus ya está pagado.",
   timeline:[
@@ -1538,6 +1576,20 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
 }
 
+// Días con dos planes (pestañas Plan A / Plan B). La elección se guarda en
+// checks["plan-<día>"], así se sincroniza y la ven los dos móviles.
+daysData.forEach(d => { if (d.variants) { const p = d.defaultPlan || "A"; Object.assign(d, d.variants[p]); d._plan = p; } });
+function planOf(d) {
+  let c = null;
+  try { c = S.cols.checks["plan-" + d.id]; } catch (e) { }
+  return c && d.variants[c.plan] ? c.plan : (d.defaultPlan || "A");
+}
+function applyPlans() {
+  let ch = false;
+  daysData.forEach(d => { if (!d.variants) return; const p = planOf(d); if (d._plan !== p) { Object.assign(d, d.variants[p]); d._plan = p; ch = true; } });
+  return ch;
+}
+const planTabs = d => `<div class="plantabs" role="tablist">${Object.entries(d.variants).map(([k, v]) => `<button type="button" role="tab" class="${d._plan === k ? "on" : ""}" aria-selected="${d._plan === k}" data-action="set-plan" data-day="${d.id}" data-plan="${k}">${esc(v.tab || "Plan " + k)}</button>`).join("")}</div>`;
 const dayById = id => daysData.find(d => d.id === id);
 const dayIdx = id => daysData.findIndex(d => d.id === id);
 const TRIP_START = daysData[0].id, TRIP_END = daysData[daysData.length - 1].id;
@@ -1875,6 +1927,7 @@ function onData() {
   rafPending = true;
   requestAnimationFrame(() => {
     rafPending = false;
+    if (applyPlans() && view === "day") renderDay();   // el otro móvil ha cambiado de plan
     renderDayDynamic(); renderBanner(); renderTodoCount();
     if (view === "expenses") renderExpensesView();
     if (view === "todo") renderTodo();
@@ -2078,10 +2131,11 @@ function renderNow(d) {
 }
 
 function renderDay() {
+  applyPlans();
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
-  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p></div>
+  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p>${d.variants ? planTabs(d) : ""}</div>
     <div class="dayhead-side"><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
@@ -2995,6 +3049,12 @@ document.addEventListener("click", ev => {
     case "toggle-check": { const k = el.dataset.key; const prev = S.cols.checks[k] || {}; store.put("checks", k, { ...prev, done: !prev.done, at: Date.now() }); break; }
     case "toggle-task": { const t = S.cols.tasks[id]; if (t) store.put("tasks", id, { ...t, done: !t.done, doneAt: Date.now() }); break; }
     case "delete-task": if (confirm("¿Quitar esta tarea?")) store.del("tasks", id); break;
+    case "set-plan": {
+      const dd = dayById(el.dataset.day);
+      if (!dd || !dd.variants || !dd.variants[el.dataset.plan]) break;
+      store.put("checks", "plan-" + dd.id, { plan: el.dataset.plan, at: Date.now() });
+      renderDay(); break;
+    }
     case "tl-mode": tlSlim = !tlSlim; localStorage.setItem("jp3_tl", tlSlim ? "slim" : "full"); renderDay(); break;
     case "tl-one": el.classList.toggle("open"); break;
     case "mal-edit": malEdit = !malEdit; malAsk = null; renderTodo(); break;

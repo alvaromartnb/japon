@@ -416,7 +416,20 @@ select{max-width:100%}
 .bar > span{grid-area:l}.bar > strong{grid-area:a;text-align:right}.bar > i{grid-area:b}
 .bar i{display:flex}
 .bar i b{border-radius:0}
-.bar i b.pre{background:#6d1520}
+.bar i b.pre{background:#2f6db5}
+.barleg{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin:-2px 0 10px}
+.barleg span{display:inline-flex;align-items:center;gap:6px}
+.barleg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.dayrow2{flex-direction:column;align-items:stretch;gap:7px}
+.dayrow2 .dr-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dayrow2 .dr-top span small{display:block;color:var(--muted)}
+.dr-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--soft)}
+.dr-bar b{display:block;height:100%}
+.dr-bar b + b{border-left:2px solid #fff}
+.dr-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;color:var(--muted)}
+.dr-leg span{display:inline-flex;align-items:center;gap:5px}
+.dr-leg b{color:var(--ink)}
+.dr-leg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
 .bar i b:first-child{border-radius:999px 0 0 999px}
 .bar i b:last-child{border-radius:0 999px 999px 0}
 @media(max-width:560px){.fx-quick{grid-template-columns:repeat(3,1fr)}}
@@ -592,7 +605,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v90 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v91 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1588,6 +1601,8 @@ const CATEGORIES = [
 ];
 const CAT = Object.fromEntries([["vuelos", "✈️", "Vuelos"], ...CATEGORIES].map(c => [c[0], c]));
 const ALL_CATS = [["vuelos", "✈️", "Vuelos"], ...CATEGORIES];
+// Un color por familia, bien distintos entre sí (barras del gasto por día)
+const CATCOLOR = { comida: "#e8862a", transporte: "#2f6db5", alojamiento: "#8a55c4", entradas: "#2e9a6b", compras: "#d6427f", otros: "#8b919a", vuelos: "#35a7c9" };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -2384,7 +2399,15 @@ function renderExpensesView() {
   const prepaidHtml = PREPAID.map(x => `<div class="expense planned"><span class="ecat">${CAT[x.category][1]}</span><span class="etext"><b>${x.concept}</b><small>${x.detail}</small><small>${x.nights ? `${fmtEUR(x.amount / x.nights)}/noche · ` : ""}${fmtEUR(x.amount / PEOPLE)}/persona${x.estimated ? " · calculado" : ""}</small></span><span class="money"><b>${fmtEUR(x.amount)}</b></span></div>`).join("");
   const dayTotals = daysData.map(d => ({ d, list: all.filter(e => e.day === d.id) }));
   const dayRows = dayTotals.filter(r => r.list.length)
-    .map(r => `<button class="dayrow${dayFilter === r.d.id ? " on" : ""}" data-action="day-filter" data-day="${r.d.id}"><span><b>${r.d.label} · ${r.d.city}</b><small>${r.list.length} ${r.list.length === 1 ? "gasto" : "gastos"}</small></span><strong>${fmtEUR(totals(r.list).eur)}</strong></button>`).join("");
+    .map(r => {
+      const tot = totals(r.list).eur || 0, by = {};
+      r.list.forEach(e => { const k = CAT[e.category] ? e.category : "otros"; by[k] = (by[k] || 0) + eurOf(e); });
+      const cats = ALL_CATS.filter(c => by[c[0]] > 0).sort((a, b) => by[b[0]] - by[a[0]]);
+      const pct = k => tot ? by[k] / tot * 100 : 0;
+      const segs = cats.map(c => `<b style="width:${pct(c[0]).toFixed(1)}%;background:${CATCOLOR[c[0]]}" title="${c[2]} ${Math.round(pct(c[0]))}%"></b>`).join("");
+      const legend = cats.map(c => `<span><i style="background:${CATCOLOR[c[0]]}"></i>${c[1]} ${c[2]} <b>${fmtEUR(by[c[0]])}</b> · ${Math.round(pct(c[0]))}%</span>`).join("");
+      return `<button class="dayrow dayrow2${dayFilter === r.d.id ? " on" : ""}" data-action="day-filter" data-day="${r.d.id}"><div class="dr-top"><span><b>${r.d.label} · ${r.d.city}</b><small>${r.list.length} ${r.list.length === 1 ? "gasto" : "gastos"}</small></span><strong>${fmtEUR(tot)}</strong></div><div class="dr-bar">${segs}</div><div class="dr-leg">${legend}</div></button>`;
+    }).join("");
   const present = ALL_CATS.filter(c => all.some(e => (CAT[e.category] ? e.category : "otros") === c[0]));
   if (catFilter !== "all" && !present.some(c => c[0] === catFilter)) catFilter = "all";
   if (dayFilter !== "all" && !dayById(dayFilter)) dayFilter = "all";
@@ -2453,7 +2476,7 @@ function renderExpensesView() {
         ${fundHtml}
         ${tfHtml}
         <section id="xp-pre" class="card"><h3>✅ Ya pagado antes del viaje</h3><div class="expense-list" style="margin-top:0">${prepaidHtml}</div><div class="daytotal"><span>Total pagado</span><span>${fmtEUR(BASE_COST)}</span></div></section>
-        <section id="xp-cat" class="card"><h3>📊 Por categoría</h3>${bars ? `<div class="bars">${bars}</div>` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
+        <section id="xp-cat" class="card"><h3>📊 Por categoría</h3>${bars ? `<div class="barleg"><span><i style="background:#2f6db5"></i>Ya pagado antes</span><span><i style="background:var(--red)"></i>Gastado en el viaje</span></div><div class="bars">${bars}</div>` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         <section id="xp-day" class="card"><h3>📅 Por día</h3>${dayRows ? `<p class="section-note">Toca un día para ver solo sus gastos.</p>${dayRows}` : `<div class="empty">Aparecerá cuando apuntéis gastos.</div>`}</section>
         ${plannedHtml ? `<section id="xp-plan" class="card"><h3>🗓 Previstos (aún sin pagar)</h3><div class="expense-list" style="margin-top:0">${plannedHtml}</div></section>` : ""}
         <p id="xp-note" class="muted" style="order:8">Los gastos en yenes se pasan a euros con el tipo del momento en que se apuntaron. Tipo actual: 1 € = ${fmtYen1(jpyPerEur())} (${rateLine()}).</p>

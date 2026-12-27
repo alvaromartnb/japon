@@ -615,7 +615,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v92 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v93 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1409,36 +1409,42 @@ const daysData = [
    ],
    transport:[["Airbnb","Asakusa","Tozai + Ginza, ~35 min."],["Asakusa","Tobu Nikko","Spacia X 07:50 → 09:39. Vuelta Liberty Kegon 16:20 → 18:15."],["Tobu Nikko","Shinkyo","Bus circular Patrimonio, ¥500 el día."]],
    reservations:[["🚆","Trenes TOBU a Nikko","<b>Sin comprar.</b> NIKKO PASS + suplemento Spacia X/Liberty. Fecha límite online: 30 de diciembre.","https://tobu-japantrip-tickets.com/","Comprar"],["🏠","Airbnb Tokio","Noche 5 de 7"]]},
-  B:{tab:"🗻 Fuji",city:"Monte Fuji · Kawaguchiko",title:"Excursión al monte Fuji",subtitle:"Bus a Kawaguchiko · pagoda Chureito · udon de Yoshida · vuelta en tren · <b>*</b> = se puede saltar",cash:18000,cashNote:"Bus de ida ¥2.200 y tren de vuelta ~¥2.600 por persona, tren local de Fujikyu, comida y el teleférico si se hace.",
+  B:{tab:"🗻 Fuji",city:"Monte Fuji · Kawaguchiko",title:"Excursión al monte Fuji",subtitle:"Pagoda Chureito · calle Honcho · udon de Yoshida · orilla norte del lago (Oishi y Nagasaki) · <b>*</b> = se puede saltar /*FUJI_93*/",cash:18000,cashNote:"Bus de ida ¥2.200 y tren de vuelta ~¥2.600 por persona, tren local de Fujikyu (¥310 el trayecto), bus Red Line del lago y comida.",
    fuji:{date:"2027-01-02"},
    cond:{place:"Kawaguchiko",lat:35.4983,lon:138.7686,sunrise:"06:53",sunset:"16:43"},
    timeline:[
     ["06:40","Salir del Airbnb","JR Yamanote de Takadanobaba a Shinjuku, 4 min. La terminal de buses (Busta Shinjuku) está encima de la salida sur, 4ª planta."],
     ["07:10","🚌 Busta Shinjuku → Kawaguchiko","~1 h 45 min, <b>¥2.200 por persona, asiento reservado</b> (highway-buses.jp o FUJIYAMA CONNECT). A primera hora del día 2 la autopista que sale de Tokio va vacía. Si no hay plaza: tren JR Chuo + Fujikyu, sin reserva y con la ICOCA, ~2 h 30."],
-    ["09:00","Kawaguchiko → Shimoyoshida","Tren local de Fujikyu, ~15 min."],
-    ["09:30","Pagoda Chureito","La foto famosa: la pagoda roja de cinco pisos con el Fuji detrás. Está en el parque Arakurayama Sengen, a ~10 min de la estación y <b>398 escalones</b> arriba. Gratis. Por la mañana es cuando más se ve el Fuji."],
-    ["10:45","Calle Honcho","La calle de Fujiyoshida con el Fuji al fondo, entre Shimoyoshida y Gekkoji. Gratis."],
-    ["11:30","Comida · udon de Yoshida","El plato de aquí: udon muy duro y grueso, con col y carne de caballo o ternera. Casas de barrio, ~¥600–900."],
-    ["13:00","Tren a Kawaguchiko","Desde Gekkoji, ~15 min."],
-    ["13:30","<b>*</b> Lago Kawaguchi y teleférico Kachi Kachi","Paseo por la orilla del lago con el Fuji enfrente. El teleférico sube en 3 min a un mirador sobre el lago (de pago)."],
+    ["09:00","Kawaguchiko → Shimoyoshida","Tren local de Fujikyu, ~15 min, ¥310."],
+    ["09:30","Pagoda Chureito","La foto famosa: la pagoda roja de cinco pisos con el Fuji detrás, en el parque Arakurayama Sengen. ~20 min andando desde la estación y <b>398 escalones</b> desde el santuario. Gratis. Por la mañana es cuando más se ve el Fuji. Ojo con el hielo en los escalones."],
+    ["10:45","Calle Honcho","La calle de Fujiyoshida con carteles antiguos, farolillos y cables, y el Fuji enorme al fondo. Gratis."],
+    ["11:15","Comida · udon de Yoshida","El plato de aquí: udon muy duro y grueso, con col y carne de caballo o ternera. Casas de barrio, ~¥600–900. Muchas cierran a primera hora de la tarde."],
+    ["12:15","Gekkoji → Kawaguchiko","Tren de Fujikyu, ~15 min."],
+    ["12:45","🚌 Red Line → parque Oishi","Bus circular del lago desde la parada 1 de la estación, ~25–30 min, con ICOCA. Sentaos a la <b>izquierda</b>: se ve el Fuji por el camino. Bajad en <b>Kawaguchiko Shizen Seikatsukan</b>."],
+    ["13:20","Parque Oishi","En la orilla norte: el Fuji enfrente, al otro lado del lago, con la isla Unoshima. En invierno no hay lavanda (es en junio y julio), pero la vista es la misma. El Shizen Seikatsukan tiene tienda y café con vistas."],
+    ["14:00","<b>*</b> Orilla norte y parque Nagasaki","Paseo hacia el este por la orilla, con muelles de madera, hasta el parque Nagasaki: un cabo pequeño que entra en el lago, poco conocido, con el Fuji enfrente. Para volver, el Red Line pasa por la carretera de arriba."],
+    ["15:00","🚌 Red Line → estación de Kawaguchiko","~25 min."],
     ["15:30","🚆 Kawaguchiko → Shinjuku","<b>Mejor en tren que en bus</b>: el día 2 por la tarde la autopista hacia Tokio se atasca con la vuelta de vacaciones. Fujikyu + JR por Otsuki con la ICOCA (~2 h 30, sin reserva) o el especial Fuji Excursion (~¥4.130, reservado)."],
     ["18:00","Shinjuku","Cena por Shinjuku y a casa."]
    ],
    routes:[
-    ["Fujiyoshida a pie · pagoda y calle Honcho","Estación Shimoyoshida → pagoda Chureito → calle Honcho → estación Gekkoji, y de ahí en tren a Kawaguchiko. ~3 km. <strong>ANDANDO SIN VISITAS: ~45 MIN</strong>.","https://www.google.com/maps/dir/?api=1&origin=Shimoyoshida%20Station%2C%20Fujiyoshida&destination=Kawaguchiko%20Station&travelmode=walking&waypoints=Chureito%20Pagoda%2C%20Fujiyoshida%7C%E6%9C%AC%E7%94%BA%E9%80%9A%E3%82%8A%20%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%7CGekkoji%20Station"]
+    ["Fujiyoshida a pie · pagoda y calle Honcho","Estación Shimoyoshida → santuario Arakura Fuji Sengen → pagoda Chureito → calle Honcho → estación Gekkoji. ~3 km. <strong>ANDANDO SIN VISITAS: ~45 MIN</strong>.","https://www.google.com/maps/dir/?api=1&origin=Shimoyoshida%20Station%2C%20Fujiyoshida&destination=Gekkoji%20Station%2C%20Fujiyoshida&travelmode=walking&waypoints=%E6%96%B0%E5%80%89%E5%AF%8C%E5%A3%AB%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE%7CChureito%20Pagoda%2C%20Fujiyoshida%7C%E6%9C%AC%E7%94%BA%E9%80%9A%E3%82%8A%20%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0"],
+    ["Orilla norte del lago Kawaguchi","Parada Shizen Seikatsukan → parque Oishi → orilla y muelles → parque Nagasaki. ~1,5 km. <strong>ANDANDO: ~25 MIN</strong>. Ida y vuelta desde la estación en el bus Red Line.","https://www.google.com/maps/dir/?api=1&origin=%E6%B2%B3%E5%8F%A3%E6%B9%96%E8%87%AA%E7%84%B6%E7%94%9F%E6%B4%BB%E9%A4%A8&destination=%E9%95%B7%E5%B4%8E%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA&travelmode=walking&waypoints=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA"]
    ],
    activities:[
     ["Pagoda Chureito","La vista más famosa del Fuji. 398 escalones. Gratis.","Principal"],
     ["Calle Honcho","El Fuji al fondo de una calle de pueblo. Gratis.","Paseo"],
-    ["<b>*</b> Teleférico Kachi Kachi","Mirador sobre el lago Kawaguchi. De pago.","Mirador"],
-    ["Bus a Kawaguchiko","Busta Shinjuku, ¥2.200, asiento reservado.","Reserva","https://www.highway-buses.jp/","Reservar"]
+    ["Parque Oishi","El Fuji al otro lado del lago, con la isla Unoshima. Gratis.","Mirador"],
+    ["<b>*</b> Parque Nagasaki y muelles","Cabo poco conocido en la orilla norte, a ~20 min andando del parque Oishi.","Mirador"],
+    ["Bus a Kawaguchiko","Busta Shinjuku, ¥2.200, asiento reservado.","Reserva","https://www.highway-buses.jp/","Reservar"],
+    ["Hakone (Torii Heiwa)","No cabe en el mismo día: es otra zona, a unas 2 h de Kawaguchiko.","Descartado"]
    ],
    restaurants:[
     ["⭐ Udon de Yoshida","Udon duro y grueso, lo típico de Fujiyoshida. Casas pequeñas cerca de la calle Honcho.","€","maps","吉田のうどん 富士吉田","Comida"],
     ["Hoto","El otro plato de la zona: guiso de fideos planos con calabaza, en cazuela de hierro.","€€","maps","ほうとう 河口湖","Comida"],
     ["Shinjuku","Cena al volver.","€€","maps","Omoide Yokocho Shinjuku","Cena"]
    ],
-   transport:[["Takadanobaba","Shinjuku","JR Yamanote, 4 min."],["Busta Shinjuku","Kawaguchiko","Bus 07:10 → ~09:00 · ¥2.200 · reservado.","https://www.highway-buses.jp/","Reservar"],["Kawaguchiko","Shimoyoshida","Fujikyu, ~15 min."],["Kawaguchiko","Shinjuku","Tren por Otsuki con ICOCA (~2 h 30) o Fuji Excursion reservado."]],
+   transport:[["Takadanobaba","Shinjuku","JR Yamanote, 4 min."],["Busta Shinjuku","Kawaguchiko","Bus 07:10 → ~09:00 · ¥2.200 · reservado.","https://www.highway-buses.jp/","Reservar"],["Kawaguchiko","Shimoyoshida","Fujikyu, ~15 min, ¥310."],["Estación de Kawaguchiko","Parque Oishi","Bus Red Line, parada 1, ~25–30 min, con ICOCA."],["Kawaguchiko","Shinjuku","Tren por Otsuki con ICOCA (~2 h 30) o Fuji Excursion reservado."]],
    reservations:[["🚌","Bus Shinjuku → Kawaguchiko","<b>Sin comprar.</b> ¥2.200/persona, asiento reservado.","https://www.highway-buses.jp/","Reservar"],["🏠","Airbnb Tokio","Noche 5 de 7"]]},
   C:{tab:"🏙️ Tokio",city:"Tokio",title:"Tokio · 2 de enero",subtitle:"Salida del Hakone Ekiden · saludo del Emperador · Zojo-ji y Tokyo Tower · Ebisu · <b>*</b> = se puede saltar",cash:6000,cashNote:"Comida, metro y, si se sube, Tokyo Tower.",fuji:null,
    cond:{place:"Tokio",lat:35.6762,lon:139.6503,sunrise:"06:51",sunset:"16:39"},

@@ -615,7 +615,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v93 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v94 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1475,14 +1475,11 @@ const daysData = [
    reservations:[["🏠","Airbnb Tokio","Noche 5 de 7"]]}}
   /*TRES_PLANES_92*/
  },
- {id:"2027-01-03",label:"Dom 3",city:"Tokio",title:"Asakusa, kabuki y Akihabara",subtitle:"Senso-ji de día · 🎭 Tsuchigumo en el Kabukiza · relojes en Akihabara · <b>*</b> = se puede saltar",cash:10000,cashNote:"Comida, metro y lo que falte. Las entradas de kabuki se pagan con tarjeta al comprarlas el día 2.",
+ {id:"2027-01-03",label:"Dom 3",city:"Tokio",title:"Asakusa, kabuki y Akihabara",subtitle:"Free tour de Asakusa ✅ · 🎭 Tsuchigumo en el Kabukiza · relojes en Akihabara · <b>*</b> = se puede saltar",cash:15000,cashNote:"Propina del free tour (recomiendan 10–15 € por persona, ~¥2.000–2.500 cada uno), comida y metro. Las entradas de kabuki se pagan con tarjeta al comprarlas el día 2.",
   timeline:[
-   ["09:30","Kaminarimon","La puerta del farol gigante de 700 kilos."],
-   ["09:45","Nakamise","La calle de puestos que lleva al templo, 250 metros, desde el siglo XVII. El día 3 está llena: es la primera visita del año."],
-   ["10:15","Senso-ji","El templo más antiguo de Tokio, del año 628. El incienso del caldero grande: la gente se echa el humo por encima."],
-   ["11:00","<b>*</b> Santuario Asakusa","Pegado al templo, a la derecha. Sintoísta, y sobrevivió a los bombardeos."],
-   ["11:30","<b>*</b> Denboin-dori","Calle con fachadas de época y carteles pintados a mano."],
-   ["12:00","Comida · Asakusa","Tempura en Daikokuya o algo sin reserva."],
+   ["09:45","Punto de encuentro · free tour","<b>Delante del Burger King Asakusa Azumabashi</b>, junto a la estación de Asakusa (2-20 Kaminarimon), al lado del puente Azuma. El guía lleva una <b>bandera naranja</b>. Piden llegar 15 min antes."],
+   ["10:00","🚶 Free tour de Asakusa (en español)","✅ <b>Reservado</b> · Civitatis A43307976 · 2 personas. 2 h–2 h 30: puerta Kaminarimon, calle Nakamise, templo Senso-ji y santuario Asakusa, con las explicaciones. Al final se deja propina: recomiendan 10–15 € por persona. Necesita un mínimo de 5 personas; si no se llega, avisan."],
+   ["12:30","Comida · Asakusa","Tempura en Daikokuya o algo sin reserva."],
    ["13:30","🚇 Asakusa → Higashi-Ginza","Línea Toei Asakusa directa, ~15 min. El Kabukiza está encima de la estación, salida 3."],
    ["14:00","🎭 Kabukiza · Tsuchigumo","El último acto de la función de día (empieza a las 11:00). <b>La hora exacta va en la entrada</b>: calculad ~14:15–15:30. Las entradas de un acto (幕見席) se entran por la puerta de la <b>izquierda</b> del edificio y son en la 4ª planta, sin bar ni tienda arriba: llevad agua. Es una danza-teatro: el espíritu de la araña lanza telarañas de papel por todo el escenario."],
    ["15:45","🚇 Higashi-Ginza → Akihabara","Línea Hibiya directa, ~10 min."],
@@ -1494,6 +1491,7 @@ const daysData = [
    ["Asakusa → Kabukiza → Akihabara","Kaminarimon → Senso-ji → santuario Asakusa → metro a Higashi-Ginza (Kabukiza) → metro a Akihabara (Yodobashi).","https://www.google.com/maps/dir/?api=1&origin=Kaminarimon%20Gate%2C%20Asakusa%2C%20Tokyo&destination=Yodobashi%20Akiba%2C%20Tokyo&travelmode=transit&waypoints=Senso-ji%2C%20Tokyo%7CAsakusa%20Shrine%2C%20Tokyo%7CKabukiza%20Theatre%2C%20Tokyo"]
   ],
   activities:[
+   ["🚶 Free tour de Asakusa","Reservado con Civitatis, en español, 10:00. Kaminarimon, Nakamise, Senso-ji y santuario Asakusa.","Reserva","https://www.civitatis.com/es/tokio/free-tour-asakusa/","Civitatis"],
    ["🎭 Kabukiza · Tsuchigumo","Entrada de un acto (幕見席), asiento numerado: <b>salen online el día 2 a las 12:00</b> (Ticket Web Shochiku, con tarjeta, hasta 4 por persona). ~¥2.000–3.500 por persona. Si se agotan, el mismo día a las 10:00 venden en la taquilla sitios sin numerar (solo efectivo, uno por persona).","Reserva","https://www.kabuki-bito.jp/theaters/kabukiza/","Kabuki-bito"],
    ["⌚ Más relojes en Akihabara", "Además de Yodobashi Akiba, a 5 min andando:<br><br>• <b>Bic Camera AKIBA</b> (Sotokanda 4-1-1): relojes en la 5ª planta.<br>• <b>LAOX Akihabara</b> (Sotokanda 1-2-9): relojes en la planta baja, todo tax free.<br><br>💡 Llevad apuntado el modelo y el precio de Yodobashi para comparar.", "Compras"]
   ],
@@ -1502,7 +1500,7 @@ const daysData = [
    ["Akihabara","Cena sin reserva por la zona.","€","maps","restaurants Akihabara","Cena"]
   ],
   transport:[["Airbnb","Asakusa","Tozai + Ginza, ~35 min."],["Asakusa","Higashi-Ginza (Kabukiza)","Toei Asakusa, directo, ~15 min."],["Higashi-Ginza","Akihabara","Hibiya, directo, ~10 min."]],
-  reservations:[["🎭","Kabukiza · Tsuchigumo","<b>Comprar el 2 de enero a las 12:00</b> (está en el calendario del móvil). Función de día, acto 三 «土蜘».","https://www.kabuki-bito.jp/theaters/kabukiza/","Kabuki-bito"],["🏠","Airbnb Tokio","Noche 6 de 7"]]
+  reservations:[["✅","Free tour de Asakusa · Civitatis","<b>Reserva A43307976</b> · 3 ene · 10:00 · 2 personas · en español. Encuentro delante del Burger King Asakusa Azumabashi (bandera naranja), 15 min antes. El bono está en Documentos.","https://www.google.com/maps/search/?api=1&query=Burger%20King%20Asakusa%20Azumabashi","Punto de encuentro"],["🎭","Kabukiza · Tsuchigumo","<b>Comprar el 2 de enero a las 12:00</b> (está en el calendario del móvil). Función de día, acto 三 «土蜘».","https://www.kabuki-bito.jp/theaters/kabukiza/","Kabuki-bito"],["🏠","Airbnb Tokio","Noche 6 de 7"]]
  },
  {id:"2027-01-04",label:"Lun 4",city:"Tokio",title:"Todoroki, Meiji Jingu y Shibuya",subtitle:"Un barranco dentro de Tokio por la mañana y la ciudad por la tarde · última noche",cash:8000,
   timeline:[

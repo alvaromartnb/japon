@@ -615,7 +615,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v94 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v95 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1274,39 +1274,58 @@ const daysData = [
    ["✅","TRENES COMPRADOS · Takayama → Tokio","<b>Reserva 45470</b> · Receipt ID AEZ2660L · 2 adultos · ¥34.280 (≈ 190,44 €) pagados con la VISA acabada en 7416.<br><br>🚆 <b>Hida 11</b> · 15:17 Takayama → 16:44 Toyama · <b>coche 7, asientos 6-C y 6-D</b><br>↕ transbordo 25 min en Toyama<br>🚅 <b>Kagayaki 512</b> · 17:09 Toyama → 19:20 Tokio · <b>coche 4, asientos 1-A y 1-B</b><br><br>Ordinary Car reservado, no fumadores. El billete base vale hasta cualquier estación de los 23 barrios de Tokio, del 29 de diciembre al 1 de enero.<br><br>⚠️ <b>Billetes de papel otra vez.</b> Se recogen junto con los del día 26, en Kyoto Station el día 23. En Takayama no se pueden sacar, es zona de JR Central.","https://www.westjr.co.jp/global/en/howto/train-reservation/receive/","Cómo recoger los billetes"],
    ["🏠","Airbnb Tokio","29 dic–5 ene · 510 € · sin cambio de alojamiento"]]
  },
- {id:"2026-12-30",label:"Mié 30",city:"Tokio",title:"Tsukiji, Ginza y Marunouchi",subtitle:"El mercado en su día más fuerte del año · el centro andando",cash:8000,
+ {id:"2026-12-30",label:"Mié 30",city:"Tokio",title:"Tsukiji, Tsukuda, Ginza y Marunouchi",subtitle:"Mercado en su día grande · isla de pescadores · monja · reloj de Miyazaki · luces de Marunouchi · <b>*</b> = se puede saltar",cash:15000,cashNote:"Mercado y desayuno en efectivo; monja, sushi y tiendas aceptan tarjeta.",
   timeline:[
-   ["07:00","Salir hacia Tsukiji","Tozai hasta Kayabacho y Hibiya hasta Tsukiji, ~30 min. Hay que estar pronto: de 9:00 a 13:00 es cuando más gente hay de todo el año."],
-   ["07:30","Mercado exterior de Tsukiji","<b>Único día que abre.</b> Del 31 de diciembre al 4 de enero está cerrado todo el mercado. Estos días es el periodo de grandes ventas de fin de año: Tokio entero comprando cangrejo, atún y huevas para la comida de Año Nuevo. Se come picando por los puestos: tamagoyaki, brochetas, ostras."],
-   ["08:00","Santuario Namiyoke","En la esquina de entrada. Es el santuario de los pescaderos: literalmente 'el que aparta las olas'."],
-   ["08:30","🔪 Cuchillos","<b>Aquí o en Kioto, no hay más opciones.</b> Las cuchillerías de Kappabashi cierran del 28 de diciembre al 5 de enero. En el mercado hay varias casas buenas."],
-   ["10:00","Tsukiji → Ginza","Andando, 10 min. De paso se ve el teatro Kabukiza por fuera, el edificio de tejados curvos."],
-   ["10:30","Ginza","Chuo-dori. <b>Seiko House</b> es el edificio de la torre del reloj del cruce de Ginza 4-chome, el de todas las fotos: antes se llamaba Wako y por eso no sale en Google con ese nombre."],
-   ["11:15","Itoya","Papelería de nueve plantas. El mejor sitio del viaje para regalos pequeños que pesen poco."],
-   ["12:00","🦄 Uniqlo Ginza","Modelos japoneses que no se venden en Europa. Recuerda: ahora se paga con impuestos y se recupera el 10% en el aeropuerto."],
-   ["13:00","Comida","Por Ginza o Yurakucho, sin reserva."],
-   ["14:15","Tokyo International Forum","Gratis y se entra: por dentro es un casco de barco de cristal y acero de 60 metros de alto. Cinco minutos y se sale."],
-   ["15:00","Tokyo Station y KITTE","La fachada de ladrillo rojo de 1914, restaurada. Enfrente, KITTE tiene una <b>terraza gratis en la sexta planta</b> con la mejor vista de la estación desde arriba."],
-   ["15:45","Palacio Imperial","Jardines de Wadakura y el puente Nijubashi. Los jardines del este cierran en fin de año, pero el puente y el foso se ven siempre."],
-   ["17:00","Vuelta","Tozai desde Otemachi, directo a Takadanobaba."]
+   ["07:00", "Salir hacia Tsukiji", "Tozai de Takadanobaba a Kayabacho y Hibiya hasta Tsukiji, ~30 min. Hay que estar pronto: de 9:00 a 13:00 es cuando más gente hay de todo el año."],
+   ["07:30", "Mercado de Tsukiji y desayuno", "Hoy abren <b>todas las tiendas</b> y es la última gran compra del año: Tokio entero buscando cangrejo, atún y huevas para Año Nuevo. Desayuno de pescado en el mercado (sitios abajo) y vuelta por <b>Tsukiji Uogashi</b>, el edificio de los mayoristas. ⚠️ Aquí no se come andando: se come delante del puesto donde se compra. <b>Desayunad ligero, que a las 11:15 hay monja.</b>"],
+   ["08:45", "Santuario Namiyoke", "En la esquina del mercado, 5 min. Es el de los pescaderos: tiene dos cabezas de león gigantes que sacan en procesión en verano."],
+   ["09:00", "Templo Tsukiji Hongan-ji", "No parece un templo japonés: fachada de piedra de estilo indio, vidrieras y <b>animales escondidos</b> por las escaleras (leones, elefantes, pavos reales). Picaos a ver quién encuentra más. Gratis, 15 min."],
+   ["09:30", "Puente Kachidoki", "Un puente de hierro de 1940 que se partía en dos para dejar pasar los barcos. Se cruza andando, con el río Sumida y los rascacielos a los lados."],
+   ["10:00", "Tsukuda, la isla de los pescadores", "Lo más distinto del día y casi sin turistas: un barrio de pescadores de hace 400 años, con callejones, pozos en las puertas y el santuario Sumiyoshi, <b>rodeado de rascacielos</b>. La foto es el puentecito rojo Tsukuda-kobashi con las torres detrás."],
+   ["11:15", "🍳 Comida · monja en Tsukishima", "Una calle entera (Nishinaka-dori) con decenas de casas de <b>monjayaki</b>: masa líquida que se hace en la plancha de la mesa y se come rascándola con una espátula pequeña. Es el plato de Tokio y no se encuentra fuera. Pedid dos distintos y a compartir, unos ¥4.000–5.000 los dos. Id a <b>Moheji</b>."],
+   ["12:30", "🚇 Tsukishima → Ginza-itchome", "Línea Yurakucho, 2 paradas, ~4 min."],
+   ["12:40", "Itoya", "Papelería de varias plantas. El mejor sitio del viaje para regalos pequeños que pesen poco."],
+   ["13:15", "Cruce de Ginza y Uniqlo", "El edificio de la torre del reloj (<b>Seiko House</b>) es el de todas las fotos. Uniqlo Ginza tiene modelos que no se venden en Europa. Los relojes, en «Qué hacer»."],
+   ["14:00", "⛸️ Azotea de Ginza Six", "Jardín en la azotea con vistas a todo Ginza, gratis. <b>*</b> Este invierno tiene <b>pista de patinaje</b>: ¥2.000 por persona con los patines incluidos, abierta hoy de 11:00 a 20:30. Los guantes son obligatorios (allí los venden por ¥400)."],
+   ["14:55", "🕰️ El reloj gigante de Miyazaki", "En la sede de la tele Nippon TV, en Shiodome, ~12 min andando. Lo diseñó Hayao Miyazaki, el de Studio Ghibli: cobre, cañones y herreros que se mueven con música. Entre semana funciona a las 12, 13, <b>15</b>, 18 y 20 h, y <b>empieza 3 minutos antes</b>. Gratis."],
+   ["15:15", "🚆 Shimbashi → estación de Tokio", "JR Yamanote o Keihin-Tohoku, 2 paradas, ~4 min."],
+   ["15:30", "KITTE · coged número para cenar", "Enfrente de la estación. <b>Lo primero, subir a la 5ª planta y coger número en Nemuro Hanamaru</b>: escaneáis el QR y os avisan por LINE o correo. Hay cola de horas, por eso se coge ahora. Luego, la <b>terraza gratis de la 6ª planta</b>, con la estación de ladrillo rojo desde arriba."],
+   ["16:10", "<b>*</b> Atardecer en el foso del palacio", "Puente Nijubashi y foso, a ~10 min. El sol se pone sobre las 16:36. Si el día 2 elegís el plan Tokio, saltadlo: allí se entra al palacio."],
+   ["16:50", "✨ Iluminación de Marunouchi", "Naka-dori: 1,2 km de árboles con luces color champán, encendidas de 16:00 a 24:00. Y la estación de Tokio iluminada, vista de frente. Gratis."],
+   ["18:00", "🍣 Cena · sushi en KITTE", "Cuando avisen de vuestro número. <b>Tenéis 15 minutos para volver</b>; si no, se pierde el turno. Si la espera es imposible: Toro Masa, en Yurakucho, a ~10 min andando."],
+   ["20:00", "Vuelta", "Tozai desde Otemachi, directo a Takadanobaba."]
   ],
   routes:[
-   ["Tsukiji → Ginza → Marunouchi → Palacio","Mercado de Tsukiji → Namiyoke → Tsukiji Uogashi → Kabukiza → Seiko House Ginza → Itoya → International Forum → KITTE → Nijubashi. Todo seguido y todo llano. ~4 km. <strong>ANDANDO SIN PARADAS: ~55 MIN · CON TODO: ~9 H</strong>.","https://www.google.com/maps/dir/?api=1&origin=Tsukiji%20Outer%20Market%2C%20Tokyo&destination=Nijubashi%20Bridge%2C%20Imperial%20Palace%2C%20Tokyo&travelmode=walking&waypoints=Namiyoke%20Inari%20Shrine%2C%20Tokyo%7CTsukiji%20Uogashi%2C%20Tokyo%7CKabukiza%20Theatre%2C%20Tokyo%7CSeiko%20House%20Ginza%2C%20Tokyo%7CItoya%20Ginza%2C%20Tokyo%7CTokyo%20International%20Forum%7CKITTE%20Marunouchi%2C%20Tokyo"]
+   ["Mañana · Tsukiji → Tsukuda → Tsukishima", "Estación de Tsukiji → mercado → Tsukiji Uogashi → Namiyoke → Hongan-ji → puente Kachidoki → santuario Sumiyoshi → puente rojo → Moheji (monja). ~4 km. <strong>ANDANDO SIN PARADAS: ~55 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Tsukiji%20Station%2C%20Tokyo&destination=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%82%82%E3%81%B8%E3%81%98%20%E7%B7%8F%E6%9C%AC%E5%BA%97&travelmode=walking&waypoints=%E7%AF%89%E5%9C%B0%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4%7C%E7%AF%89%E5%9C%B0%E9%AD%9A%E6%B2%B3%E5%B2%B8%20%E5%B0%8F%E7%94%B0%E5%8E%9F%E6%A9%8B%E6%A3%9F%7C%E6%B3%A2%E9%99%A4%E7%A5%9E%E7%A4%BE%7C%E7%AF%89%E5%9C%B0%E6%9C%AC%E9%A1%98%E5%AF%BA%7C%E5%8B%9D%E9%AC%A8%E6%A9%8B%7C%E4%BD%8F%E5%90%89%E7%A5%9E%E7%A4%BE%20%E4%BD%83%7C%E4%BD%83%E5%B0%8F%E6%A9%8B"],
+   ["Tarde · Ginza → reloj de Miyazaki", "Ginza-itchome → Itoya → Seiko House → Uniqlo → Ginza Six → reloj de Nippon TV → estación de Shimbashi. ~2,3 km. <strong>ANDANDO SIN PARADAS: ~30 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Ginza-itchome%20Station%2C%20Tokyo&destination=Shimbashi%20Station%2C%20Tokyo&travelmode=walking&waypoints=Itoya%20Ginza%2C%20Tokyo%7CSeiko%20House%20Ginza%2C%20Tokyo%7CUNIQLO%20Ginza%2C%20Tokyo%7CGINZA%20SIX%2C%20Tokyo%7C%E6%97%A5%E3%83%86%E3%83%AC%E5%A4%A7%E6%99%82%E8%A8%88"],
+   ["Noche · KITTE → palacio → luces de Marunouchi", "KITTE → puente Nijubashi → Naka-dori → fachada de la estación → KITTE. ~3 km. <strong>ANDANDO SIN PARADAS: ~40 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=KITTE%20Marunouchi%2C%20Tokyo&destination=KITTE%20Marunouchi%2C%20Tokyo&travelmode=walking&waypoints=Nijubashi%20Bridge%2C%20Tokyo%7C%E4%B8%B8%E3%81%AE%E5%86%85%E4%BB%B2%E9%80%9A%E3%82%8A%7C%E6%9D%B1%E4%BA%AC%E9%A7%85%20%E4%B8%B8%E3%81%AE%E5%86%85%E9%A7%85%E5%89%8D%E5%BA%83%E5%A0%B4"]
   ],
   activities:[
-   ["Senso-ji","Templo y puerta Kaminarimon.","Principal"],
-   ["Nakamise","Tiendas tradicionales.","Paseo"],
-   ["Ameyoko","Mercado urbano bajo las vías.","Mercado"],
-   ["Akihabara","Electrónica, anime y recreativos.","Tarde"],
+   ["🏮 Tsukuda", "Barrio de pescadores entre rascacielos, con el puente rojo Tsukuda-kobashi.", "Principal"],
+   ["🍳 Monja en Tsukishima", "Se cocina en la plancha de la mesa.", "Comida"],
+   ["🕰️ Reloj de Miyazaki", "Función de las 15:00, empieza 3 min antes. Gratis.", "Ghibli", "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E3%83%86%E3%83%AC%E5%A4%A7%E6%99%82%E8%A8%88", "Maps"],
+   ["✨ Luces de Marunouchi", "Naka-dori, de 16:00 a 24:00. Gratis.", "Noche"],
+   ["<b>*</b> ⛸️ Patinar en la azotea de Ginza Six", "¥2.000 por persona con patines. Guantes obligatorios. Hoy de 11:00 a 20:30; sin reserva.", "Reto", "https://ginza6.tokyo/news/detail/news/224387/", "Ginza Six"],
    ["⌚ Seiko y segunda mano en Ginza", "Todo alrededor del cruce de Ginza 4-chome, por donde ya pasamos a las 10:30.<br><br>• ⭐ <b>Seiko Dream Square</b> (Ginza 4-4-10): la tienda oficial de Seiko más completa. Seiko 5 Sports, Prospex y Presage, todo junto para probar. Precio oficial, sin descuento. <b>11:00–19:00</b>; otros años el 30 cerraba a las 18:00.<br>• <b>KOMEHYO Ginza</b> (Ginza 2-7-18): relojes de segunda mano revisados. <b>11:00–20:00</b>.<br>• <b>Katsumido</b> (Ginza 5-9-1): cámaras nuevas y de segunda mano, a un paso del cruce. <b>10:00–19:00</b>. Cierra del 1 al 3 de enero.<br>• <b>Don Quijote Ginza</b> (Ginza 8-10, al final de Chuo-dori): <b>7:00–1:00</b>.<br>• <b>Bic Camera Yurakucho</b>: delante de la estación de Yurakucho, planta de relojes con Seiko y Citizen.<br><br>💡 Mirad el reloj en Dream Square y comparad precio en Bic o Don Quijote, que suelen descontar.", "Compras", "https://dreamsquare.seikowatches.com/jp-ja/", "Seiko Dream Square"]
   ],
   restaurants:[
-   ["Asakusa Imahan","Sukiyaki; candidato reservable para comida especial.","€€€","maps","Asakusa Imahan Tokyo","Comida"],
-   ["Daikokuya Tempura","Tempura en Asakusa; verificar cola/horario.","€€","maps","Daikokuya Tempura Asakusa","Comida"],
-   ["Ueno / Ameyoko","Street food e izakayas sencillos.","€–€€","maps","Ameyoko restaurants Tokyo","Cena"]
+   ["⭐ Comida · Moheji (Tsukishima)", "<b>Monja.</b> La casa más conocida de la calle; es de una familia de pescaderos de Tsukiji. Os lo preparan ellos en la plancha. El de mentaiko (huevas picantes) con mochi y queso es el que pide todo el mundo. Tabelog 3,40. ¥4.000–5.000 los dos. Mañana abre de 10:15 a 23:00. Si hay cola, tiene más locales en la misma calle.", "€€", "maps", "月島もんじゃ もへじ 総本店", "Comida"],
+   ["⭐ Cena · Nemuro Hanamaru (KITTE, 5ª planta)", "<b>Sushi de cinta de Hokkaido</b>, de los mejores de Tokio en su precio. ~¥4.000–6.000 los dos. Sin reserva: se coge número en la máquina. <b>Cola de 1 a 3 horas o más</b>, y dejan de dar números si hay demasiada gente: por eso se coge a las 15:30. Abre de 11:00 a 22:00.", "€€", "maps", "根室花まる KITTE丸の内店", "Cena"],
+   ["Desayuno · Nippon Gyoko Ichiba (Tsukiji)", "Cuencos de arroz con atún marinado, bonito rallado y huevo, dentro del mercado. Abre a las 7:00.", "€–€€", "maps", "にっぽん漁港市場 築地", "Desayuno"],
+   ["Desayuno · Matakoiya (Tsukiji)", "Solo atún: cuencos con cortes que no se ven en otros sitios (mejilla, mandíbula). Muy pequeño, id antes de las 9:00. Se paga en máquina con efectivo. Abre a las 7:00.", "€", "maps", "又こい家 築地 本店", "Desayuno"],
+   ["Tonkatsu Ginza Bairin", "Plan B de comida o cena en Ginza. <b>Cerdo rebozado desde 1927</b>; lo suyo son el lomo de cerdo negro y el katsudon especial. Tabelog 3,54. ¥4.000–6.000 los dos.", "€€", "maps", "銀座梅林 本店", "Plan B"],
+   ["Tsujita Ginza", "Plan B barato. <b>Tsukemen</b>: fideos gordos aparte que se mojan en un caldo muy espeso de cerdo y pescado. ~¥3.000 los dos. Mañana solo de 11:00 a 15:00.", "€", "maps", "つじ田 銀座店", "Plan B"],
+   ["Nishimura (Higashi-Ginza)", "El tonkatsu mejor valorado por su precio: lista de los 100 mejores de Tabelog 2026, 3,69, <b>~¥1.500 por persona</b>. Barra pequeña y mucha cola; solo efectivo. ⚠️ No está confirmado que abra el 30.", "€", "maps", "にし邑 銀座 とんかつ", "Si está abierto"],
+   ["Toro Masa (Yurakucho)", "Plan B de cena. <b>Izakaya especializada en atún</b>, llena de gente de Tokio. ¥5.000–8.000 los dos según lo que se beba. Abierta hasta la madrugada.", "€€", "maps", "トロ政 有楽町日比谷店", "Plan B"]
   ],
-  transport:[["Airbnb","Asakusa","Ruta desde Takada/Takadanobaba a cerrar con metro/JR."],["Asakusa","Ueno → Akihabara","Desplazamientos cortos en metro/JR."]],
+  transport:[
+   ["Airbnb (Takadanobaba)", "Tsukiji", "Tozai hasta Kayabacho + Hibiya, ~30 min."],
+   ["Tsukishima", "Ginza-itchome", "Línea Yurakucho, 2 paradas, ~4 min."],
+   ["Shimbashi", "Estación de Tokio", "JR Yamanote o Keihin-Tohoku, 2 paradas, ~4 min."],
+   ["Otemachi", "Takadanobaba", "Tozai directo, ~15 min."]
+  ],
   reservations:[["🏠","Airbnb Tokio","Noche 2 de 7"]]
+  /*DIA30_95*/
  },
  {id:"2026-12-31",label:"Jue 31",city:"Tokio",title:"Nochevieja",subtitle:"Mercado de Ameyoko · cena de anguila a las 16:30 · Nochevieja en el barrio",cash:6000,cashNote:"Los puestos del Senso-ji de madrugada son solo efectivo.",
   timeline:[

@@ -189,6 +189,7 @@ header .top-actions{flex-wrap:nowrap}
 .card.fold:not(.open) > h3 .foldarrow{transform:rotate(-90deg)}
 .card.fold:not(.open) > .foldbody{display:none}
 .card.fold > h3{-webkit-user-select:none;touch-action:manipulation}
+.copia{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.copia small{display:block;color:var(--muted);font-weight:700}.copia b{font-size:1.12rem;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.copia + .docbig{margin-top:14px}
 .gtit{font-weight:900;margin:20px 0 12px;font-size:.92rem}.gtit:first-child{margin-top:2px}
 
 /* qué toca ahora */
@@ -618,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v103 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v104 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1207,7 +1208,8 @@ const daysData = [
    ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
   ],
    routes:[
-   ["Takayama · última mañana","Hotel → mercado del Jinya → mercado de Miyagawa → Sanmachi Suji → Mametengu → hotel (mochilas) → estación. ~2,5 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
+   ["Tokio · esta noche", "Estación de Takadanobaba → Airbnb (dejar las mochilas) → cena en Domannaka. <strong>~10 min andando en total</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Takadanobaba%20Station%2C%20Tokyo&destination=Domannaka%20%E9%AB%98%E7%94%B03-10-11%20%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4&travelmode=walking&waypoints=3-chome-21-10%20Takada%2C%20Toshima%20City%2C%20Tokyo"],
+    ["Takayama · última mañana","Hotel → mercado del Jinya → mercado de Miyagawa → Sanmachi Suji → Mametengu → hotel (mochilas) → estación. ~2,5 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
   ]},
   B:{subtitle:"Mañana tranquila (los mercados ya se vieron el 27) · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",
    timeline:[
@@ -1233,7 +1235,8 @@ const daysData = [
    ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
    ],
    routes:[
-   ["Takayama · última mañana","Hotel → Sanmachi Suji → Hida Kokubunji → Mametengu → hotel (mochilas) → estación. ~2 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7C%E9%A3%9B%E9%A8%A8%E5%9B%BD%E5%88%86%E5%AF%BA%20%E9%AB%98%E5%B1%B1%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
+   ["Tokio · esta noche", "Estación de Takadanobaba → Airbnb (dejar las mochilas) → cena en Domannaka. <strong>~10 min andando en total</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Takadanobaba%20Station%2C%20Tokyo&destination=Domannaka%20%E9%AB%98%E7%94%B03-10-11%20%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4&travelmode=walking&waypoints=3-chome-21-10%20Takada%2C%20Toshima%20City%2C%20Tokyo"],
+    ["Takayama · última mañana","Hotel → Sanmachi Suji → Hida Kokubunji → Mametengu → hotel (mochilas) → estación. ~2 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7C%E9%A3%9B%E9%A8%A8%E5%9B%BD%E5%88%86%E5%AF%BA%20%E9%AB%98%E5%B1%B1%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
    ]}},
   /*PLANES_90*/title:"Última mañana en Takayama y tren a Tokio",subtitle:"Mercados por la mañana · Hida 11 + Kagayaki 512 · ✅ TRENES COMPRADOS",cash:6000,
   timeline:[
@@ -1260,7 +1263,8 @@ const daysData = [
    ["Takadanobaba","Reconocer el barrio del Airbnb.","Noche"]
   ],
   routes:[
-   ["Takayama · última mañana","Hotel → mercado del Jinya → mercado de Miyagawa → Sanmachi Suji → Mametengu → hotel (mochilas) → estación. ~2,5 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
+   ["Tokio · esta noche", "Estación de Takadanobaba → Airbnb (dejar las mochilas) → cena en Domannaka. <strong>~10 min andando en total</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Takadanobaba%20Station%2C%20Tokyo&destination=Domannaka%20%E9%AB%98%E7%94%B03-10-11%20%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4&travelmode=walking&waypoints=3-chome-21-10%20Takada%2C%20Toshima%20City%2C%20Tokyo"],
+    ["Takayama · última mañana","Hotel → mercado del Jinya → mercado de Miyagawa → Sanmachi Suji → Mametengu → hotel (mochilas) → estación. ~2,5 km. <strong>A las 14:40 hay que recoger las mochilas</strong>.","https://www.google.com/maps/dir/?api=1&origin=Takayama%20Ouan%2C%20Takayama&destination=Takayama%20Station%2C%20Takayama&travelmode=walking&waypoints=%E9%AB%98%E5%B1%B1%E9%99%A3%E5%B1%8B%E5%89%8D%E6%9C%9D%E5%B8%82%7C%E5%AE%AE%E5%B7%9D%E6%9C%9D%E5%B8%82%7C%E4%B8%89%E7%94%BA%E4%BC%9D%E7%B5%B1%E7%9A%84%E5%BB%BA%E9%80%A0%E7%89%A9%E7%BE%A4%E4%BF%9D%E5%AD%98%E5%9C%B0%E5%8C%BA%7CMametengu%20Honten%20Takayama%7CTakayama%20Ouan%2C%20Takayama"]
   ],
   restaurants:[
     ["Mametengu Honten · ramen de Takayama", "<b>Recomendado.</b> Casa de 1948 en Sanmachi. El ramen de aquí es el <i>Hida chuka soba</i>: caldo de soja claro con fideos finos rizados, ligero y de toda la vida, nada que ver con el ramen espeso de Tokio. Se pide en máquina de tickets a la entrada y luego se hace cola fuera. Pocas mesas. Abre 11:00–16:00 y en fin de año sigue abierto.", "€", "maps", "Mametengu Honten Takayama", "Comida"],
@@ -2185,6 +2189,35 @@ function renderWeatherAlert(d) {
    SINCRONIZACIÓN · archivo privado en GitHub
    ===================================================================== */
 const SYNC_KEY = "jp3_sync";
+/* DIAG_104 · si algo falla en un móvil, se apunta en el archivo privado para poder arreglarlo */
+const ERRORES = [];
+addEventListener("error", e => { ERRORES.push(`${e.message || "error"} @${e.lineno || 0}:${e.colno || 0}`); diagPronto(); });
+addEventListener("unhandledrejection", e => { ERRORES.push("promesa: " + (e.reason?.message || e.reason)); diagPronto(); });
+let diagTimer = null, diagN = 0, diagUlt = "", ultimoToque = null;
+function diagPronto(ms = 3000) { clearTimeout(diagTimer); diagTimer = setTimeout(diagEnvia, ms); }
+function diagToque(sec) { if (ultimoToque) return; setTimeout(() => { ultimoToque = [sec.id, sec.classList.contains("open"), sec.offsetHeight]; diagPronto(1500); }, 700); }
+function diagEnvia() {
+  if (!syncReady() || diagN > 4) return;
+  let dev = localStorage.getItem("jp3_dev"); if (!dev) { dev = Math.random().toString(36).slice(2, 8); try { localStorage.setItem("jp3_dev", dev); } catch (e) { } }
+  const alto = {}; ["sec-plan", "routeCard", "sec-do", "sec-food", "sec-move", "sec-res"].forEach(id => { const x = document.getElementById(id); if (x) alto[id] = [x.offsetHeight, x.querySelector(".foldbody")?.innerHTML.length || 0, x.classList.contains("open") ? 1 : 0]; });
+  let ls = 0; try { Object.keys(localStorage).forEach(k => { ls += localStorage[k].length; }); } catch (e) { }
+  const d = { v: VERSION, ua: navigator.userAgent, app: !!(navigator.standalone || matchMedia("(display-mode: standalone)").matches), ancho: innerWidth, vista: view, dia: current, alto, toque: ultimoToque, errores: [...new Set(ERRORES)].slice(-6), ls };
+  const firma = JSON.stringify([d.v, d.errores, d.toque]);
+  if (firma === diagUlt || firma === localStorage.getItem("jp3_diag")) return;
+  diagUlt = firma; diagN++; try { localStorage.setItem("jp3_diag", firma); } catch (e) { }
+  store.put("checks", "diag-" + dev, { ...d, at: Date.now() });
+}
+const VERSION = +((document.querySelector("footer")?.textContent.match(/v(\d+)/) || [])[1] || 0);
+// Si hay una versión más nueva publicada, la app se recarga sola (salvo escribiendo, jugando o con una ventana abierta)
+async function buscaVersion() {
+  if (!navigator.onLine || document.hidden) return;
+  try {
+    const n = +(((await (await fetch("sw.js?t=" + Date.now(), { cache: "no-store" })).text()).match(/japon-v(\d+)/) || [])[1] || 0);
+    const ae = document.activeElement;
+    if (n <= VERSION || sessionStorage.getItem("jp3_upd") === String(n) || view === "games" || document.querySelector("dialog[open]") || (ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName))) return;
+    sessionStorage.setItem("jp3_upd", String(n)); location.reload();
+  } catch (e) { }
+}
 let token = localStorage.getItem("jp3_token") || "";
 const syncState = (() => {
   const o = readJSON(SYNC_KEY, null);
@@ -2198,7 +2231,7 @@ function applyOps(base, ops) {
   return c;
 }
 let S = { cols: applyOps(syncState.remote, syncState.ops) };
-const saveSync = () => localStorage.setItem(SYNC_KEY, JSON.stringify(syncState));
+const saveSync = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(syncState)); } catch (e) { ERRORES.push("guardar: " + e.name); } };
 const recompute = () => { S.cols = applyOps(syncState.remote, syncState.ops); };
 function pushOp(op) {
   op.n = ++syncState.seq;
@@ -2402,12 +2435,13 @@ function goDay(id) {
 const ext = (href, label, cls = "btn soft") => `<a class="${cls}" target="_blank" rel="noopener" href="${href}">${label}</a>`;
 
 /* ---------- secciones plegables ---------- */
-// Qué secciones están abiertas, para que no se cierren al llegar datos o al volver de Google Maps
-let foldsDia = null, foldsAbiertas = [];
-try { const f = JSON.parse(localStorage.getItem("jp3_folds") || "null"); if (f && Date.now() - f.at < 3 * 3600e3) { foldsDia = f.dia; foldsAbiertas = f.ids || []; } } catch (e) { }
-function guardaFolds() {
-  foldsDia = current; foldsAbiertas = [...document.querySelectorAll("[data-fold].open")].map(x => x.id);
-  try { localStorage.setItem("jp3_folds", JSON.stringify({ dia: foldsDia, ids: foldsAbiertas, at: Date.now() })); } catch (e) { }
+// Las secciones salen abiertas; si alguien cierra o abre una, se recuerda en ese móvil
+const ABIERTAS = ["routeCard", "sec-do", "sec-food", "sec-move"];
+let folds = {};
+try { folds = JSON.parse(localStorage.getItem("jp3_folds2") || "{}") || {}; localStorage.removeItem("jp3_folds"); } catch (e) { }
+function guardaFold(sec) {
+  folds[sec.id] = sec.classList.contains("open");
+  try { localStorage.setItem("jp3_folds2", JSON.stringify(folds)); } catch (e) { }
 }
 function setupFolds() {
   document.querySelectorAll("[data-fold]").forEach(sec => {
@@ -2421,7 +2455,7 @@ function setupFolds() {
     h.insertAdjacentHTML("beforeend", '<span class="foldcount"></span><span class="foldarrow" aria-hidden="true">⌄</span>');
     h.setAttribute("role", "button");
     h.tabIndex = 0;
-    const toggle = () => { sec.classList.toggle("open"); h.setAttribute("aria-expanded", sec.classList.contains("open")); guardaFolds(); };
+    const toggle = () => { sec.classList.toggle("open"); h.setAttribute("aria-expanded", sec.classList.contains("open")); guardaFold(sec); diagToque(sec); };
     h.addEventListener("click", toggle);
     h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     sec.dataset.foldReady = "1";
@@ -2430,7 +2464,7 @@ function setupFolds() {
 
 function setFold(id, count, { hideIfEmpty = false, open = false } = {}) {
   const sec = document.getElementById(id); if (!sec) return;
-  if (foldsDia === current) open = foldsAbiertas.includes(id);
+  open = folds[id] ?? (open || ABIERTAS.includes(id));
   sec.classList.add("fold");
   sec.classList.toggle("open", open);
   const h = sec.querySelector("h3");
@@ -2505,6 +2539,7 @@ function renderNow(d) {
     ${cur && nxt ? `<div class="nownext">Después · <b>${nxt[0]}</b> ${yen(nxt[1])}</div>` : ""}`;
 }
 
+let chipsDia = null;
 function renderDay() {
   applyPlans();
   const d = dayById(current) || daysData[0];
@@ -2582,7 +2617,8 @@ function renderDay() {
   $("#transport").innerHTML = d.transport.map(transportRow).join("");
 
   const jumps = [["sec-plan", "Plan"], d.routes?.length && ["routeCard", "Ruta"], ["sec-move", "Moverse"], ["sec-do", "Qué hacer"], ["sec-food", "Comer"], ["sec-res", "Reservas"], ["sec-ours", "Nuestro"], ["sec-notes", "Notas"]].filter(Boolean);
-  $("#jump").innerHTML = jumps.map(([id, l]) => `<button data-action="jump" data-target="${id}">${l}</button>`).join("");
+  const pintaChips = () => { const h = docsDe(d).filter(x => x.chip).map(x => `<button data-action="doc-view" data-id="${esc(x.id)}">${esc(x.chip)}</button>`).join("") + jumps.map(([id, l]) => `<button data-action="jump" data-target="${id}">${l}</button>`).join(""), j = $("#jump"); if (j._h !== h) { j._h = h; j.innerHTML = h; } };
+  pintaChips(); chipsDia = pintaChips;
 
   $("#notes").value = S.cols.notes[current]?.text || "";
   setupFolds();
@@ -2609,6 +2645,8 @@ function expenseRow(e) {
 
 function renderDayDynamic() {
   const d = dayById(current); if (!d) return;
+  if (chipsDia) chipsDia();
+  renderDayDocs(d);
   $("#reservations").innerHTML = d.reservations.map(r => {
     const pending = isPendingRes(r), key = resKey(d.id, r), done = !!S.cols.checks[key]?.done;
     const lead = pending ? `<button class="check${done ? " on" : ""}" data-action="toggle-check" data-key="${key}" aria-pressed="${done}" aria-label="Marcar como hecho">${done ? "✓" : ""}</button>` : `<div class="emoji">${r[0]}</div>`;
@@ -2662,9 +2700,19 @@ async function getDocs(day) {
   catch { return []; }
 }
 async function deleteDoc(id) { if (!confirm("¿Borrar este documento de este móvil?")) return; const db = await dbOpen(); const tx = db.transaction(STORE, "readwrite"); tx.objectStore(STORE).delete(id); tx.oncomplete = renderDocs; }
+const docsDe = d => docsArr().filter(x => x.day === d.id || (x.hasta && x.day < d.id && d.id <= x.hasta));
+const filasCopiar = x => (x.copiar || []).map(([k, v]) => `<div class="copia"><span><small>${esc(k)}</small><b>${esc(v)}</b></span><button type="button" class="btn red small" data-action="copiar" data-valor="${esc(v)}">Copiar</button></div>`).join("");
+async function copiar(v) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(v); ok = true; } catch (e) {
+    const t = document.createElement("textarea"); t.value = v; t.style.cssText = "position:fixed;top:0;opacity:0;font-size:16px";
+    (document.querySelector("dialog[open]") || document.body).appendChild(t); t.select(); try { ok = document.execCommand("copy"); } catch (e2) { } t.remove();
+  }
+  toast(ok ? "Copiado" : "No se ha podido copiar: mantén pulsado el texto");
+}
 function renderDayDocs(d) {
   const box = $("#dayDocs"); if (!box) return;
-  const mine = docsArr().filter(x => x.day === d.id);
+  const mine = docsDe(d);
   box.innerHTML = mine.length ? mine.map(x =>
     `<div class="reservation"><div class="emoji">📄</div><div><b>${esc(x.title)}</b>${x.who ? `<small>${esc(x.who)}</small>` : ""}<div class="actions"><button class="btn red small" data-action="doc-view" data-id="${esc(x.id)}">Abrir</button></div></div></div>`
   ).join("") : "";
@@ -2947,7 +2995,7 @@ function openDocView(id) {
   const d = (S.cols.docs || {})[id]; if (!d) return;
   docViewing = id;
   $("#docViewTitle").textContent = d.title + (d.who ? ` · ${d.who}` : "");
-  $("#docViewBody").innerHTML = `<div class="docbig"><img src="${d.img}" alt="${esc(d.title)}"></div>`;
+  $("#docViewBody").innerHTML = `${filasCopiar(d)}<div class="docbig"><img src="${d.img}" alt="${esc(d.title)}"></div>`;
   $("#docViewDialog").showModal();
 }
 let docViewing = null;
@@ -3420,7 +3468,7 @@ document.addEventListener("click", ev => {
       goDay(el.dataset.day); break;
     case "jump": {
       const sec = document.getElementById(el.dataset.target);
-      if (sec) { sec.classList.add("open"); sec.querySelector("h3")?.setAttribute("aria-expanded", "true"); guardaFolds(); sec.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      if (sec) { sec.classList.add("open"); sec.querySelector("h3")?.setAttribute("aria-expanded", "true"); guardaFold(sec); sec.scrollIntoView({ behavior: "smooth", block: "start" }); diagToque(sec); }
       break;
     }
     case "add-expense": openExpense(); break;
@@ -3457,6 +3505,7 @@ document.addEventListener("click", ev => {
     case "delete-idea": if (confirm("¿Quitar este elemento?")) store.del("ideas", id); break;
     case "delete-doc": deleteDoc(id); break;
     case "open-settings": openSettings(); break;
+    case "copiar": copiar(el.dataset.valor); break;
     case "doc-add": $("#docForm").reset(); $("#docDialog").showModal(); break;
     case "doc-view": openDocView(el.dataset.id); break;
     case "doc-del": {
@@ -3553,13 +3602,13 @@ document.addEventListener("change", ev => {
 /* =====================================================================
    ARRANQUE Y ACTUALIZACIÓN AUTOMÁTICA
    ===================================================================== */
-function refreshAll() { syncNow(); refreshWeather(); refreshRate(); renderCountdown(); }
+function refreshAll() { buscaVersion(); syncNow(); refreshWeather(); refreshRate(); renderCountdown(); }
 function boot() {
   const m = location.hash.match(/clave=([^&]+)/);
   if (m) { localStorage.setItem("jp3_token", decodeURIComponent(m[1]).trim()); token = localStorage.getItem("jp3_token"); history.replaceState(null, "", location.pathname + location.search); }
   importOldVersions();
   renderCountdown(); renderSync(); renderDaysBar(); centerActiveDay(); renderDay(); renderBanner(); renderTodoCount();
-  refreshAll();
+  refreshAll(); diagPronto(8000);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => { });
 }
 addEventListener("hashchange", () => { if (/clave=/.test(location.hash)) location.reload(); });
@@ -3567,7 +3616,7 @@ addEventListener("online", () => { renderSync(); refreshAll(); });
 addEventListener("offline", renderSync);
 document.addEventListener("visibilitychange", () => { if (document.hidden) flushNote(); else refreshAll(); });
 setInterval(() => { if (!document.hidden) syncNow(); }, 20000);               // gastos y notas: cada 20 s
-setInterval(() => { if (!document.hidden) { refreshWeather(); refreshRate(); renderCountdown(); const d = dayById(current); if (d) renderConditions(d); syncNotesField(); } }, 5 * 60e3);
+setInterval(() => { if (!document.hidden) { refreshWeather(); refreshRate(); renderCountdown(); buscaVersion(); const d = dayById(current); if (d) renderConditions(d); syncNotesField(); } }, 5 * 60e3);
 window.JP = {
   $, esc, uid,
   store,

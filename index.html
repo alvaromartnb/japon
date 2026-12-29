@@ -88,7 +88,7 @@
     .upload input{border:0;padding:0;background:transparent}
     .muted{color:var(--muted);font-size:.82rem}
     .reservation{display:flex;gap:11px;align-items:flex-start;padding:10px;border-radius:15px;background:#faf8f5;margin-top:8px}
-    .reservation .emoji{font-size:1.25rem}.reservation b{display:block}.reservation small{display:block;color:var(--muted);margin-top:2px}
+    .reservation .emoji{font-size:1.25rem}.reservation .emoji:empty{display:none}.reservation b{display:block}.reservation small{display:block;color:var(--muted);margin-top:2px}
     .notesave{margin-top:8px}
     footer{color:var(--muted);font-size:.79rem;padding:16px 2px}
     .empty{color:var(--muted);font-size:.84rem;padding:8px 0}
@@ -543,36 +543,36 @@ select{max-width:100%}
       <div class="grid">
         <div>
           <section id="sec-plan" class="card">
-            <h3>🧭 Plan del día</h3>
+            <h3>Plan del día</h3>
             <div id="cashBar"></div>
             <div id="tlBar" class="tlbar"></div>
             <div id="timeline" class="timeline"></div>
           </section>
 
           <section id="routeCard" class="card" data-fold style="display:none">
-            <h3>🗺️ Ruta del día</h3>
+            <h3>Ruta del día</h3>
             <div id="routeList"></div>
           </section>
 
           <section id="sec-do" class="card" data-fold>
-            <h3>✨ Cosas que hacer</h3>
+            <h3>Cosas que hacer</h3>
             <div id="activities"></div>
           </section>
 
           <section id="sec-food" class="card" data-fold>
-            <h3>🍜 Dónde comer</h3>
+            <h3>Dónde comer</h3>
             <div id="restaurants"></div>
           </section>
         </div>
 
         <aside>
           <section id="sec-move" class="card" data-fold>
-            <h3>🚆 Cómo movernos</h3>
+            <h3>Cómo movernos</h3>
             <div id="transport"></div>
           </section>
 
           <section id="sec-res" class="card" data-fold>
-            <h3>🎟 Reservas y billetes</h3>
+            <h3>Reservas y billetes</h3>
             <div id="reservations"></div>
             <div class="upload" style="margin-top:12px">
               <b>Guardar un documento</b>
@@ -584,7 +584,7 @@ select{max-width:100%}
           </section>
 
           <section id="sec-ours" class="card" data-fold>
-            <h3>📌 Añadido por nosotros</h3>
+            <h3>Añadido por nosotros</h3>
             <p id="oursNote" class="section-note"></p>
             <div id="ideas"></div>
             <form id="ideaForm" class="inline-form three" autocomplete="off">
@@ -595,7 +595,7 @@ select{max-width:100%}
           </section>
 
           <section id="sec-notes" class="card" data-fold>
-            <h3>📝 Notas del día <span id="noteStatus" class="muted h3-extra"></span></h3>
+            <h3>Notas del día <span id="noteStatus" class="muted h3-extra"></span></h3>
             <textarea id="notes" placeholder="Ideas, horarios, compras pendientes, qué nos gustó…"></textarea>
             <div class="muted" style="margin-top:6px">Se guarda solo mientras escribes.</div>
           </section>
@@ -616,7 +616,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v99 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v100 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1289,7 +1289,7 @@ const daysData = [
    ["13:15", "Cruce de Ginza y Uniqlo", "El edificio de la torre del reloj (<b>Seiko House</b>) es el de todas las fotos. Uniqlo Ginza tiene modelos que no se venden en Europa. Los relojes, en «Qué hacer»."],
    ["14:00", "⛸️ Azotea de Ginza Six", "Jardín en la azotea con vistas a todo Ginza, gratis. <b>*</b> Este invierno tiene <b>pista de patinaje</b>: ¥2.000 por persona con los patines incluidos, abierta hoy de 11:00 a 20:30. Los guantes son obligatorios (allí los venden por ¥400)."],
    ["14:55", "🕰️ El reloj gigante de Miyazaki", "En la sede de la tele Nippon TV, en Shiodome, ~12 min andando. Lo diseñó Hayao Miyazaki, el de Studio Ghibli: cobre, cañones y herreros que se mueven con música. Entre semana funciona a las 12, 13, <b>15</b>, 18 y 20 h, y <b>empieza 3 minutos antes</b>. Gratis."],
-   ["15:15", "🚆 Shimbashi → estación de Tokio", "JR Yamanote o Keihin-Tohoku, 2 paradas, ~4 min."],
+   ["15:15", "Shimbashi → estación de Tokio", "JR Yamanote o Keihin-Tohoku, 2 paradas, ~4 min."],
    ["15:30", "KITTE · coged número para cenar", "Enfrente de la estación. <b>Lo primero, subir a la 5ª planta y coger número en Nemuro Hanamaru</b>: escaneáis el QR y os avisan por LINE o correo. Hay cola de horas, por eso se coge ahora. Luego, la <b>terraza gratis de la 6ª planta</b>, con la estación de ladrillo rojo desde arriba."],
    ["16:10", "<b>*</b> Atardecer en el foso del palacio", "Puente Nijubashi y foso, a ~10 min. El sol se pone sobre las 16:36. Si el día 2 elegís el plan Tokio, saltadlo: allí se entra al palacio."],
    ["16:50", "✨ Iluminación de Marunouchi", "Naka-dori: 1,2 km de árboles con luces color champán, encendidas de 16:00 a 24:00. Y la estación de Tokio iluminada, vista de frente. Gratis."],
@@ -1298,9 +1298,7 @@ const daysData = [
    ["20:00", "Vuelta", "Tozai desde Otemachi, directo a Takadanobaba."]
   ],
   routes:[
-   ["Mañana · Tsukiji → Tsukuda → Tsukishima", "Estación de Tsukiji → mercado → Tsukiji Uogashi → Namiyoke → Hongan-ji → puente Kachidoki → santuario Sumiyoshi → puente rojo → Moheji (monja). ~4 km. <strong>ANDANDO SIN PARADAS: ~55 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Tsukiji%20Station%2C%20Tokyo&destination=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%82%82%E3%81%B8%E3%81%98%20%E7%B7%8F%E6%9C%AC%E5%BA%97&travelmode=walking&waypoints=%E7%AF%89%E5%9C%B0%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4%7C%E7%AF%89%E5%9C%B0%E9%AD%9A%E6%B2%B3%E5%B2%B8%20%E5%B0%8F%E7%94%B0%E5%8E%9F%E6%A9%8B%E6%A3%9F%7C%E6%B3%A2%E9%99%A4%E7%A5%9E%E7%A4%BE%7C%E7%AF%89%E5%9C%B0%E6%9C%AC%E9%A1%98%E5%AF%BA%7C%E5%8B%9D%E9%AC%A8%E6%A9%8B%7C%E4%BD%8F%E5%90%89%E7%A5%9E%E7%A4%BE%20%E4%BD%83%7C%E4%BD%83%E5%B0%8F%E6%A9%8B"],
-   ["Tarde · Ginza → reloj de Miyazaki", "Ginza-itchome → Itoya → Seiko House → Uniqlo → Ginza Six → reloj de Nippon TV → estación de Shimbashi. ~2,3 km. <strong>ANDANDO SIN PARADAS: ~30 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=Ginza-itchome%20Station%2C%20Tokyo&destination=Shimbashi%20Station%2C%20Tokyo&travelmode=walking&waypoints=Itoya%20Ginza%2C%20Tokyo%7CSeiko%20House%20Ginza%2C%20Tokyo%7CUNIQLO%20Ginza%2C%20Tokyo%7CGINZA%20SIX%2C%20Tokyo%7C%E6%97%A5%E3%83%86%E3%83%AC%E5%A4%A7%E6%99%82%E8%A8%88"],
-   ["Noche · KITTE → palacio → luces de Marunouchi", "KITTE → puente Nijubashi → Naka-dori → fachada de la estación → KITTE. ~3 km. <strong>ANDANDO SIN PARADAS: ~40 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=KITTE%20Marunouchi%2C%20Tokyo&destination=KITTE%20Marunouchi%2C%20Tokyo&travelmode=walking&waypoints=Nijubashi%20Bridge%2C%20Tokyo%7C%E4%B8%B8%E3%81%AE%E5%86%85%E4%BB%B2%E9%80%9A%E3%82%8A%7C%E6%9D%B1%E4%BA%AC%E9%A7%85%20%E4%B8%B8%E3%81%AE%E5%86%85%E9%A7%85%E5%89%8D%E5%BA%83%E5%A0%B4%7C%E4%B8%B8%E5%96%84%20%E4%B8%B8%E3%81%AE%E5%86%85%E6%9C%AC%E5%BA%97"]
+   ["Todo el día · de Tsukiji a Marunouchi", "Mercado de Tsukiji → templo Hongan-ji → puente Kachidoki → puente rojo de Tsukuda → Moheji → Itoya → Ginza Six → reloj de Miyazaki → KITTE → puente Nijubashi → Maruzen. <strong>~7 KM ANDANDO</strong>. Dos tramos se hacen en metro o tren: de Moheji a Itoya y del reloj a KITTE. El santuario Namiyoke está dentro del mercado, y el cruce de Ginza y Uniqlo, de camino a Ginza Six.", "https://www.google.com/maps/dir/?api=1&origin=%E7%AF%89%E5%9C%B0%E5%A0%B4%E5%A4%96%E5%B8%82%E5%A0%B4&destination=%E4%B8%B8%E5%96%84%20%E4%B8%B8%E3%81%AE%E5%86%85%E6%9C%AC%E5%BA%97&travelmode=walking&waypoints=%E7%AF%89%E5%9C%B0%E6%9C%AC%E9%A1%98%E5%AF%BA%7C%E5%8B%9D%E9%AC%A8%E6%A9%8B%7C%E4%BD%83%E5%B0%8F%E6%A9%8B%7C%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%82%82%E3%81%B8%E3%81%98%20%E7%B7%8F%E6%9C%AC%E5%BA%97%7C%E4%BC%8A%E6%9D%B1%E5%B1%8B%20%E9%8A%80%E5%BA%A7%E6%9C%AC%E5%BA%97%7CGINZA%20SIX%7C%E6%97%A5%E3%83%86%E3%83%AC%E5%A4%A7%E6%99%82%E8%A8%88%7CKITTE%E4%B8%B8%E3%81%AE%E5%86%85%7C%E4%BA%8C%E9%87%8D%E6%A9%8B"]
   ],
   activities:[
    ["🏮 Tsukuda", "Barrio de pescadores entre rascacielos, con el puente rojo Tsukuda-kobashi.", "Principal"],
@@ -1338,7 +1336,7 @@ const daysData = [
    ["12:45", "Estanque Shinobazu", "A 5 min: un templo octogonal (Bentendo) en una isla en medio del estanque, con los rascacielos detrás. Gratis."],
    ["13:30", "Santuario Toshogu de Ueno", "Un santuario de 1651 <b>cubierto de pan de oro</b>, con un camino de linternas de piedra. Sobrevivió a incendios, al terremoto de 1923 y a los bombardeos. La puerta dorada se ve gratis desde fuera."],
    ["14:15", "<b>*</b> Yodobashi Ueno", "Bajo techo y con la 7ª planta entera de relojes. Las demás tiendas, en «Qué hacer»."],
-   ["15:40", "🚆 Ueno → Yurakucho", "JR Yamanote o Keihin-Tohoku, ~10 min."],
+   ["15:40", "Ueno → Yurakucho", "JR Yamanote o Keihin-Tohoku, ~10 min."],
    ["16:30", "🍱 CENA · Unafuji · RESERVADO", "<b>Sumiyaki Unafuji, Yurakucho.</b> Anguila a la brasa al estilo de Nagoya. Es cena temprana a propósito: así la noche queda libre. ¥5.750–8.250 por persona. Cómo se come el hitsumabushi, abajo en restaurantes."],
    ["18:15", "Vuelta al Airbnb", "~25 min. Descanso, que queda noche larga."],
    ["19:00", "<b>*</b> ♨️ Baño de fin de año", "En Japón el 31 se va al baño público a quitarse de encima el año viejo. <b>Sekaiyu</b> es el del barrio, desde 1954, con bañera de roca al aire libre: ¥600. La asociación de baños lo da abierto <b>de 14:00 a 22:00</b>, pero en su propio calendario hoy sale sin horario: miradlo al pasar. Si está cerrado, <b>Kinsen-yu</b> (Nishi-Waseda) abre hoy."],
@@ -1352,8 +1350,7 @@ const daysData = [
    ["02:00", "A casa andando", "⚠️ <b>Esta noche el metro no circula de madrugada</b>; solo hay trenes de JR. Por eso todo lo de la noche está a pie de casa."]
   ],
   routes:[
-   ["Mañana · Ameyoko y Ueno", "Okachimachi → Ameyoko → estanque Shinobazu → Toshogu → Yodobashi → estación de Ueno, andando. <strong>~3 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E5%BE%A1%E5%BE%92%E7%94%BA%E9%A7%85%20%E5%8C%97%E5%8F%A3&destination=%E4%B8%8A%E9%87%8E%E9%A7%85%20%E4%B8%8D%E5%BF%8D%E5%8F%A3&travelmode=walking&waypoints=%E3%82%A2%E3%83%A1%E3%83%A4%E6%A8%AA%E4%B8%81%7C%E4%B8%8D%E5%BF%8D%E6%B1%A0%E8%BE%AF%E5%A4%A9%E5%A0%82%7C%E4%B8%8A%E9%87%8E%E6%9D%B1%E7%85%A7%E5%AE%AE%20%E5%94%90%E9%96%80%7C%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%B8%8A%E9%87%8E"],
-   ["Cena · de Yurakucho a Unafuji", "El destino va en coordenadas porque está dentro de Hibiya OKUROJI, la galería bajo las vías, y desde la calle no se ve. <strong>~8 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E6%9C%89%E6%A5%BD%E7%94%BA%E9%A7%85%20%E6%97%A5%E6%AF%94%E8%B0%B7%E5%8F%A3&destination=35.6703288%2C139.7590179&travelmode=walking"],
+   ["Día · Ueno y la cena", "Okachimachi → Ameyoko → estanque Shinobazu → santuario Toshogu → Yodobashi → estación de Ueno → Unafuji. <strong>~3 KM ANDANDO</strong>. De Ueno a Yurakucho se va en tren. Unafuji sale en coordenadas porque está dentro de la galería Hibiya OKUROJI, bajo las vías, y desde la calle no se ve.", "https://www.google.com/maps/dir/?api=1&origin=%E5%BE%A1%E5%BE%92%E7%94%BA%E9%A7%85%20%E5%8C%97%E5%8F%A3&destination=35.6703288%2C139.7590179&travelmode=walking&waypoints=%E3%82%A2%E3%83%A1%E3%83%A4%E6%A8%AA%E4%B8%81%7C%E4%B8%8D%E5%BF%8D%E6%B1%A0%E8%BE%AF%E5%A4%A9%E5%A0%82%7C%E4%B8%8A%E9%87%8E%E6%9D%B1%E7%85%A7%E5%AE%AE%20%E5%94%90%E9%96%80%7C%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2%E4%B8%8A%E9%87%8E%7C%E4%B8%8A%E9%87%8E%E9%A7%85%20%E4%B8%8D%E5%BF%8D%E5%8F%A3"],
    ["Noche · por el barrio", "Casa → soba → Mikado → karaoke → campana de Homyo-ji → Kishimojin → bar. Todo andando. <strong>~7 KM EN TOTAL</strong>, repartidos en cinco horas.", "https://www.google.com/maps/dir/?api=1&origin=%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%8A%E5%B3%B6%E5%8C%BA%E9%AB%98%E7%94%B03-21-10&destination=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B44-13-8&travelmode=walking&waypoints=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8C%BA%E5%A4%A7%E4%B9%85%E4%BF%9D3-13-1%7C%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4%E3%82%B2%E3%83%BC%E3%82%BB%E3%83%B3%E3%83%9F%E3%82%AB%E3%83%89%7C%E3%82%AB%E3%83%A9%E3%82%AA%E3%82%B1%E9%A4%A8%20%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B42%E5%8F%B7%E5%BA%97%7C%E5%A8%81%E5%85%89%E5%B1%B1%20%E6%B3%95%E6%98%8E%E5%AF%BA%7C%E9%9B%91%E5%8F%B8%E3%82%B1%E8%B0%B7%20%E9%AC%BC%E5%AD%90%E6%AF%8D%E7%A5%9E%E5%A0%82"]
   ],
   activities:[
@@ -1505,16 +1502,16 @@ const daysData = [
     ["06:40", "Salir del Airbnb", "JR Yamanote de Takadanobaba a Shinjuku, 4 min. La terminal de buses (Busta Shinjuku) está encima de la salida sur, 4ª planta."],
     ["07:10", "🚌 Busta Shinjuku → Kawaguchiko", "~1 h 45 min, <b>¥2.200 por persona, asiento reservado</b> (highway-buses.jp o FUJIYAMA CONNECT). A primera hora del día 2 la autopista que sale de Tokio va vacía. Si no hay plaza: tren JR Chuo + Fujikyu, sin reserva y con la ICOCA, ~2 h 30."],
     ["09:00", "🚲 Recoger las bicis · Fuji Kanko Travel", "En el edificio de enfrente de la estación, a 1 min. <b>Eléctrica: ¥3.000 al día cada una</b>, con tarjeta. Sin reserva: por orden de llegada, así que directos al bajar del bus. Abre de 9:00 a 17:00. Guardan mochilas por ¥300.<br>Si está cerrado o no quedan: <b>Fuji-no-kura</b>, a 2 min, abre a las 8:00 (¥4.000 al día).<br>⚠️ <b>Si no hay bicis en ninguno o hay hielo en la carretera, cambiad a la pestaña «Fuji en bus».</b>"],
-    ["09:15", "1️⃣ Lawson", "La tienda con el Fuji saliendo por el tejado. Está al lado; foto y seguir, que siempre hay gente."],
-    ["09:45", "2️⃣ Pagoda Chureito", "~4 km, casi todo cuesta abajo. Las bicis se quedan abajo, y son <b>398 escalones</b> hasta la foto famosa: la pagoda roja con el Fuji detrás. Va de las primeras porque por la mañana es cuando más se ve. Gratis."],
-    ["10:50", "3️⃣ Calle Honcho", "A 5 min en bici. Carteles antiguos, cables y el Fuji enorme al fondo de la calle. Las fotos, <b>desde la acera</b>."],
+    ["09:15", "1. Lawson", "La tienda con el Fuji saliendo por el tejado. Está al lado; foto y seguir, que siempre hay gente."],
+    ["09:45", "2. Pagoda Chureito", "~4 km, casi todo cuesta abajo. Las bicis se quedan abajo, y son <b>398 escalones</b> hasta la foto famosa: la pagoda roja con el Fuji detrás. Va de las primeras porque por la mañana es cuando más se ve. Gratis."],
+    ["10:50", "3. Calle Honcho", "A 5 min en bici. Carteles antiguos, cables y el Fuji enorme al fondo de la calle. Las fotos, <b>desde la acera</b>."],
     ["11:15", "Comida · udon de Yoshida", "El plato de aquí: udon muy duro y grueso, con col y carne de caballo o ternera. Casas de barrio, ~¥600–900. Muchas cierran a primera hora de la tarde."],
     ["12:00", "Vuelta al lago", "~5,5 km con unos 100 m de subida suave. Para esto es eléctrica."],
-    ["12:30", "4️⃣ Puente Ohashi", "Cruza el lago por el medio, con el Fuji de frente al mirar atrás. En el puente <b>se va por la acera</b>."],
-    ["12:45", "5️⃣ Ubuyagasaki", "Un cabo pequeño nada más cruzar. Si no hay viento, el Fuji se refleja en el agua."],
-    ["13:10", "6️⃣ Parque Nagasaki", "Por la orilla norte. Otro cabo, mucho más tranquilo, con muelles de madera."],
-    ["13:35", "7️⃣ Parque Oishi", "El mirador más conocido del lago. Descanso con café en el Shizen Seikatsukan. Ojo al llegar: hay un túnel y un tramo estrecho."],
-    ["14:20", "<b>*</b> 8️⃣ Tenku no Torii", "La puerta roja en lo alto del monte con el Fuji enmarcado. Las bicis se dejan en el santuario Kawaguchi Asama y se sube andando 20–30 min <b>con mucha cuesta</b>. Abre de 9:00 a 16:00, ¥200 por persona, y hay cola para la foto. Con nieve o hielo, saltadlo."],
+    ["12:30", "4. Puente Ohashi", "Cruza el lago por el medio, con el Fuji de frente al mirar atrás. En el puente <b>se va por la acera</b>."],
+    ["12:45", "5. Ubuyagasaki", "Un cabo pequeño nada más cruzar. Si no hay viento, el Fuji se refleja en el agua."],
+    ["13:10", "6. Parque Nagasaki", "Por la orilla norte. Otro cabo, mucho más tranquilo, con muelles de madera."],
+    ["13:35", "7. Parque Oishi", "El mirador más conocido del lago. Descanso con café en el Shizen Seikatsukan. Ojo al llegar: hay un túnel y un tramo estrecho."],
+    ["14:20", "<b>*</b> 8. Tenku no Torii", "La puerta roja en lo alto del monte con el Fuji enmarcado. Las bicis se dejan en el santuario Kawaguchi Asama y se sube andando 20–30 min <b>con mucha cuesta</b>. Abre de 9:00 a 16:00, ¥200 por persona, y hay cola para la foto. Con nieve o hielo, saltadlo."],
     ["15:50", "Devolver las bicis", "~4 km hasta la estación. <b>Como muy tarde a las 17:00.</b>"],
     ["16:15", "🚆 Kawaguchiko → Shinjuku", "<b>Mejor en tren que en bus</b>: el día 2 por la tarde la autopista hacia Tokio se atasca con la vuelta de vacaciones. Fujikyu + JR por Otsuki con la ICOCA (~2 h 30, sin reserva) o el especial Fuji Excursion (~¥4.130, reservado)."],
     ["18:50", "Shinjuku", "Cena por Shinjuku y a casa."]
@@ -1557,7 +1554,7 @@ const daysData = [
     ["18:00","Cena · Ebisu Yokocho","Callejón cubierto de bares pequeños, muy de barrio."]
    ],
    routes:[
-    ["Tokio · 2 de enero","Otemachi (Ekiden) → puerta principal del palacio → estación de Tokio → Zojo-ji → Tokyo Tower → Ebisu. Tramos a pie y en metro.","https://www.google.com/maps/dir/?api=1&origin=Otemachi%20Station%2C%20Tokyo&destination=Ebisu%20Yokocho%2C%20Tokyo&travelmode=transit&waypoints=Imperial%20Palace%20Seimon%20Gate%2C%20Tokyo%7CTokyo%20Station%7CZojoji%20Temple%2C%20Tokyo%7CTokyo%20Tower"]
+    ["Tokio · 2 de enero","Otemachi (Ekiden) → puerta principal del palacio → estación de Tokio → Zojo-ji → Tokyo Tower → Ebisu. Tramos a pie y en metro.","https://www.google.com/maps/dir/?api=1&origin=Otemachi%20Station%2C%20Tokyo&destination=Ebisu%20Yokocho%2C%20Tokyo&travelmode=walking&waypoints=Imperial%20Palace%20Seimon%20Gate%2C%20Tokyo%7CTokyo%20Station%7CZojoji%20Temple%2C%20Tokyo%7CTokyo%20Tower"]
    ],
    activities:[
     ["Saludo del Emperador","Entrada de 9:30 a 14:10 por la puerta Nijubashi. Gratis.","Principal"],
@@ -1588,8 +1585,7 @@ const daysData = [
    ["19:00","Cena","Por Akihabara o de vuelta en el barrio."]
   ],
   routes:[
-   ["Asakusa → Kabukiza → Akihabara","Kaminarimon → Senso-ji → santuario Asakusa → metro a Higashi-Ginza (Kabukiza) → metro a Akihabara (Yodobashi).","https://www.google.com/maps/dir/?api=1&origin=Kaminarimon%20Gate%2C%20Asakusa%2C%20Tokyo&destination=Yodobashi%20Akiba%2C%20Tokyo&travelmode=transit&waypoints=Senso-ji%2C%20Tokyo%7CAsakusa%20Shrine%2C%20Tokyo%7CKabukiza%20Theatre%2C%20Tokyo"],
-   ["Akihabara · cartas, recuerdos y relojes", "Estación de Akihabara → Hareruya 2 → Don Quijote → Yodobashi Akiba, andando. <strong>~1,5 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E7%A7%8B%E8%91%89%E5%8E%9F%E9%A7%85%20%E9%9B%BB%E6%B0%97%E8%A1%97%E5%8F%A3&destination=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba&travelmode=walking&waypoints=%E6%99%B4%E3%82%8C%E3%82%8B%E5%B1%8B2%20%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%BF%E3%83%AF%E3%83%BC%E5%BA%97%7C%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97"]
+   ["Todo el día · Asakusa, Kabukiza y Akihabara", "Puerta Kaminarimon → Senso-ji → santuario Asakusa → Kabukiza (recuerdos debajo) → Hareruya 2 → Yodobashi → Don Quijote. <strong>~3 KM ANDANDO</strong>. En metro, de Asakusa al Kabukiza y del Kabukiza a Akihabara.", "https://www.google.com/maps/dir/?api=1&origin=%E9%9B%B7%E9%96%80&destination=%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E7%A7%8B%E8%91%89%E5%8E%9F%E5%BA%97&travelmode=walking&waypoints=%E6%B5%85%E8%8D%89%E5%AF%BA%7C%E6%B5%85%E8%8D%89%E7%A5%9E%E7%A4%BE%7C%E6%AD%8C%E8%88%9E%E4%BC%8E%E5%BA%A7%7C%E6%99%B4%E3%82%8C%E3%82%8B%E5%B1%8B2%20%E7%A7%8B%E8%91%89%E5%8E%9F%E3%82%BF%E3%83%AF%E3%83%BC%E5%BA%97%7C%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2Akiba"]
   ],
   activities:[
    ["🚶 Free tour de Asakusa","Reservado con Civitatis, en español, 10:00. Kaminarimon, Nakamise, Senso-ji y santuario Asakusa.","Reserva","https://www.civitatis.com/es/tokio/free-tour-asakusa/","Civitatis"],
@@ -1606,11 +1602,11 @@ const daysData = [
  },
  {id:"2027-01-04",/*SINPIZZA_99*/label:"Lun 4",city:"Tokio",title:"Gotokuji, Todoroki, Harajuku y Shibuya",subtitle:"Gatos de la suerte y barranco por la mañana · tarde de Harajuku a Shibuya · última noche · <b>*</b> = se puede saltar",cash:8000,
   timeline:[
-   ["08:15", "🚆 Hacia Gotokuji", "Yamanote a Shinjuku, línea Odakyu (tren local) hasta Gotokuji y 15 min andando. ~50 min en total."],
+   ["08:15", "Hacia Gotokuji", "Yamanote a Shinjuku, línea Odakyu (tren local) hasta Gotokuji y 15 min andando. ~50 min en total."],
    ["09:05", "🐱 Templo Gotokuji", "El templo de los <b>gatos de la suerte</b>: miles de figuras blancas con la pata levantada. Cuenta la leyenda que un gato salvó de un rayo a un señor feudal haciéndole señas desde aquí. Los venden en la oficina, <b>de 8:00 a 15:00</b>, desde ¥500; los tamaños pequeños vuelan a media mañana, por eso va lo primero. Gratis."],
    ["09:50", "<b>*</b> 🚋 Gotokuji → Todoroki", "Desde Miyanosaka, a 5 min, el <b>tranvía Setagaya</b>, de dos vagones (hay uno con cara de gato), hasta Sangenjaya. Luego Den-en-toshi a Futako-Tamagawa y Oimachi a Todoroki. ~45 min."],
    ["10:45", "<b>*</b> 🌿 Valle de Todoroki", "<b>Lo único de naturaleza del viaje en Tokio.</b> Un barranco de un kilómetro con un río, puentes rojos y bambú, hundido bajo el nivel de la ciudad: se baja por unas escaleras y el ruido desaparece. Al final hay un templo y una casa de té. Gratis. <b>Se baja por el puente rojo Golf-bashi</b> y se camina río abajo. Suelo irregular: zapatillas. En enero muchos árboles están sin hoja: más tranquilo, pero menos verde que en los vídeos.<br><b>Si lo saltáis:</b> desde Gotokuji, Odakyu hasta Yoyogi-Uehara y Chiyoda hasta Omotesando, ~30 min, y coméis a las 11:00 sin cola."],
-   ["11:50", "🚆 Todoroki → Meiji-jingumae", "Oimachi hasta Jiyugaoka y Toyoko, que sigue como Fukutoshin. ~35 min y 10 andando."],
+   ["11:50", "Todoroki → Meiji-jingumae", "Oimachi hasta Jiyugaoka y Toyoko, que sigue como Fukutoshin. ~35 min y 10 andando."],
    ["12:35", "🍽 Comida · Maisen Aoyama", "Cerdo rebozado (<i>tonkatsu</i>) en una casa muy conocida; el comedor grande es <b>una antigua casa de baños</b>. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00. Suele haber algo de cola, que va rápida."],
    ["13:45", "Meiji Jingu", "El santuario del emperador Meiji, en un bosque de 100.000 árboles plantados a mano en 1920. Para el día 4 ya ha bajado la marea del hatsumode. Gratis."],
    ["15:00", "Takeshita-dori", "La calle de Harajuku: 350 metros de ropa imposible, crepes y adolescentes."],
@@ -1621,10 +1617,8 @@ const daysData = [
    ["19:30", "🍽 Cena final", "La última del viaje. Sin reserva todavía: queda por decidir."]
   ],
   routes:[
-   ["☀️ Mañana 1/3 · Casa → Gotokuji", "En tren y a pie. <strong>~50 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E9%AB%98%E7%94%B0%E9%A6%AC%E5%A0%B4%E9%A7%85&destination=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA&travelmode=transit"],
-   ["☀️ Mañana 2/3 · Gotokuji → Todoroki", "Tranvía y dos trenes. <strong>~45 MIN</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA&destination=%E7%AD%89%E3%80%85%E5%8A%9B%E9%A7%85&travelmode=transit"],
-   ["☀️ Mañana 3/3 · Valle de Todoroki", "Estación de Todoroki → puente rojo → río abajo → templo Todoroki Fudo → estación, andando. <strong>~2 KM · ~1 H</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E7%AD%89%E3%80%85%E5%8A%9B%E9%A7%85&destination=%E7%AD%89%E3%80%85%E5%8A%9B%E9%A7%85&travelmode=walking&waypoints=%E3%82%B4%E3%83%AB%E3%83%95%E6%A9%8B%20%E7%AD%89%E3%80%85%E5%8A%9B%E6%B8%93%E8%B0%B7%7C%E7%AD%89%E3%80%85%E5%8A%9B%E4%B8%8D%E5%8B%95%E5%B0%8A"],
-   ["🌆 Tarde · Harajuku → Shibuya", "Maisen → Meiji Jingu → Takeshita-dori → Cat Street → Omotesando → Miyashita Park → cruce de Shibuya, todo andando. <strong>~6 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%BE%E3%81%84%E6%B3%89%20%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97&destination=%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E4%BA%A4%E5%B7%AE%E7%82%B9&travelmode=walking&waypoints=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%20%E6%9C%AC%E6%AE%BF%7C%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%7C%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%20%E5%8E%9F%E5%AE%BF%7C%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%92%E3%83%AB%E3%82%BA%7C%E5%AE%AE%E4%B8%8B%E5%85%AC%E5%9C%92%20%E6%B8%8B%E8%B0%B7"]
+   ["Mañana · Gotokuji y Todoroki", "Estación de Gotokuji → templo Gotokuji → tranvía en Miyanosaka → estación de Todoroki → puente rojo Golf-bashi → valle → templo Todoroki Fudo. <strong>~3 KM ANDANDO</strong>. De Miyanosaka a Todoroki se va en tranvía y tren.", "https://www.google.com/maps/dir/?api=1&origin=%E8%B1%AA%E5%BE%B3%E5%AF%BA%E9%A7%85&destination=%E7%AD%89%E3%80%85%E5%8A%9B%E4%B8%8D%E5%8B%95%E5%B0%8A&travelmode=walking&waypoints=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%7C%E5%AE%AE%E3%81%AE%E5%9D%82%E9%A7%85%7C%E7%AD%89%E3%80%85%E5%8A%9B%E9%A7%85%7C%E3%82%B4%E3%83%AB%E3%83%95%E6%A9%8B%20%E7%AD%89%E3%80%85%E5%8A%9B%E6%B8%93%E8%B0%B7"],
+   ["Tarde · de Harajuku a Shibuya", "Maisen → Meiji Jingu → Takeshita-dori → Cat Street → Omotesando → Miyashita Park → cruce de Shibuya, todo andando. <strong>~6 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%BE%E3%81%84%E6%B3%89%20%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97&destination=%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E4%BA%A4%E5%B7%AE%E7%82%B9&travelmode=walking&waypoints=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%20%E6%9C%AC%E6%AE%BF%7C%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%7C%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%20%E5%8E%9F%E5%AE%BF%7C%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%92%E3%83%AB%E3%82%BA%7C%E5%AE%AE%E4%B8%8B%E5%85%AC%E5%9C%92%20%E6%B8%8B%E8%B0%B7"]
   ],
   activities:[
    ["🐱 Gotokuji", "Oficina de los gatos, de 8:00 a 15:00.", "Mañana", "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA", "Maps"],
@@ -1835,6 +1829,17 @@ function toast(msg) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
 }
 
+// ICONOS_100 · el contenido de los días se pinta sin iconos. Aunque se escriban en daysData, aquí se limpian.
+// VIAJES guarda los trenes, buses y vuelos largos, que en el resumen sí cuentan como plan.
+const ICONOS = /(?![©®™↔-↙])[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D\u20E3]+/gu;
+const sinIconos = t => /^https?:/.test(t) ? t : t.replace(ICONOS, " ").replace(/ {2,}/g, " ").replace(/(<br>|<b>|\() +/g, "$1").replace(/^[ ·]+| +$/g, "");
+const VIAJES = new Set();
+const limpiaDia = o => {
+  (o.timeline || []).forEach(e => { if (/^[🚆🚅🚌🚢✈🛫🛬]/u.test(e[1])) VIAJES.add(sinIconos(e[1])); });
+  for (const k in o) { if (typeof o[k] === "string") o[k] = sinIconos(o[k]); else if (o[k] && typeof o[k] === "object") limpiaDia(o[k]); }
+};
+daysData.forEach(limpiaDia);
+
 // Días con dos planes (pestañas Plan A / Plan B). La elección se guarda en
 // checks["plan-<día>"], así se sincroniza y la ven los dos móviles.
 daysData.forEach(d => { if (d.variants) { const p = d.defaultPlan || "A"; Object.assign(d, d.variants[p]); d._plan = p; } });
@@ -1871,8 +1876,8 @@ async function loadFuji(date) {
   let html;
   if (!j) {
     const dd = Math.round((new Date(date + "T00:00:00+09:00") - Date.now()) / 864e5);
-    html = dd > 10 ? `🗻 <b>Aún no hay previsión de nubes</b> para el ${nice}: sale unos 10 días antes. Aquí aparecerá sola.<br><small>${off}</small>`
-      : `🗻 No he podido cargar la previsión ahora (¿sin conexión?). Vuelve a abrir el día.<br><small>${off}</small>`;
+    html = dd > 10 ? `<b>Aún no hay previsión de nubes</b> para el ${nice}: sale unos 10 días antes. Aquí aparecerá sola.<br><small>${off}</small>`
+      : `No he podido cargar la previsión ahora (¿sin conexión?). Vuelve a abrir el día.<br><small>${off}</small>`;
   } else {
     const H = j.hourly, rows = [];
     H.time.forEach((t, i) => {
@@ -1889,7 +1894,7 @@ async function loadFuji(date) {
     const mean = a => a.reduce((x, r) => x + r.tapa, 0) / Math.max(1, a.length);
     let best = null, cur = null;
     rows.forEach(r => { if (r.lvl <= 1) { cur = cur ? { a: cur.a, b: r.h } : { a: r.h, b: r.h }; if (!best || cur.b - cur.a > best.b - best.a) best = { ...cur }; } else cur = null; });
-    const verdict = avg <= 25 ? `🗻 <b>Muy buena:</b> el Fuji se verá entero casi todo el día.`
+    const verdict = avg <= 25 ? `<b>Muy buena:</b> el Fuji se verá entero casi todo el día.`
       : avg <= 45 ? `🌤️ <b>Buena:</b> se verá, con algunas nubes${mean(am) < mean(pm) - 10 ? "; mejor por la mañana" : mean(pm) < mean(am) - 10 ? "; mejor por la tarde" : ""}.`
       : avg <= 65 ? `⛅ <b>Regular:</b> puede verse a ratos. Id pronto a la pagoda.`
       : `☁️ <b>Mala:</b> lo más probable es que esté tapado. Valorad Nikko o Tokio.`;
@@ -2408,10 +2413,10 @@ function splitLead(raw) {
 function transportRow(t) {
   const [lead, rest] = splitLead(t[2]);
   const facts = transportFacts(t[2]);
-  const chips = facts.length ? `<div class="facts">${facts.map(f => `<span class="fact"><i>${f[0]}</i>${f[1]}</span>`).join("")}</div>` : "";
+  const chips = facts.length ? `<div class="facts">${facts.map(f => `<span class="fact">${f[1]}</span>`).join("")}</div>` : "";
   const more = rest ? `<details class="mini"><summary>Detalles</summary><small>${yen(rest)}</small></details>` : "";
   const link = t[3] ? `<div class="actions">${ext(t[3], `↗ ${t[4] || "Abrir"}`)}</div>` : "";
-  return `<div class="reservation"><div class="emoji">🚉</div><div style="flex:1;min-width:0">
+  return `<div class="reservation"><div style="flex:1;min-width:0">
     <b>${t[0]} → ${t[1]}</b>${chips}<small class="lead">${yen(lead)}</small>${more}${link}</div></div>`;
 }
 
@@ -2446,7 +2451,7 @@ function renderDay() {
   const d = dayById(current) || daysData[0];
   const i = dayIdx(d.id), prev = daysData[i - 1], next = daysData[i + 1];
   const isToday = d.id === todayId();
-  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p>${d.variants ? (d.planFrom ? planNote(d) : planTabs(d)) : ""}${d.fuji ? `<div id="fujiBox" class="fujibox">🗻 Mirando cómo se verá el Fuji…</div>` : ""}</div>
+  $("#dayHead").innerHTML = `<div><div class="eyebrow">${d.label}${isToday ? ' <span class="todaytag">Hoy</span>' : ""}</div><h2>${esc(d.city)}</h2><p>${yen(d.subtitle)}</p>${d.variants ? (d.planFrom ? planNote(d) : planTabs(d)) : ""}${d.fuji ? `<div id="fujiBox" class="fujibox">Mirando cómo se verá el Fuji…</div>` : ""}</div>
     <div class="dayhead-side"><div class="daynav">
       ${inTrip() && !isToday ? `<button class="btn soft" data-action="go-day" data-day="${todayId()}">Ir a hoy</button>` : ""}
       <button class="iconbtn" data-action="go-day" data-day="${prev?.id || ""}" ${prev ? "" : "disabled"} aria-label="Día anterior">‹</button>
@@ -2458,7 +2463,7 @@ function renderDay() {
   const tl = $("#timeline");
   const cb = $("#cashBar");
   if (cb) cb.innerHTML = d.cash
-    ? `<div class="cashbar"><b>💴 ¥${String(d.cash).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</b><span class="eur">≈ ${Math.round(d.cash / 180)} € · para los dos</span>${d.cashNote ? `<small>${yen(d.cashNote)}</small>` : ""}</div>`
+    ? `<div class="cashbar"><b>¥${String(d.cash).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</b><span class="eur">≈ ${Math.round(d.cash / 180)} € · para los dos</span>${d.cashNote ? `<small>${yen(d.cashNote)}</small>` : ""}</div>`
     : "";
   const bar = $("#tlBar");
   if (bar) bar.innerHTML = `<button class="btn soft small" data-action="tl-mode">${tlSlim ? "Ver hora a hora" : "Ver resumen"}</button>`;
@@ -2470,7 +2475,7 @@ function renderDay() {
   tl.className = "blocks";
   const esLogis = t0 => {
     const t = String(t0);
-    if (/^[🚆🚅🚌🚢✈🛫🛬]/.test(t)) return false;              // los trenes y vuelos sí son el plan
+    if (VIAJES.has(t)) return false;              // los trenes y vuelos sí son el plan
     if (/→/.test(t)) return true;                             // "Namba → Shinsekai" es un traslado
     return /^(salir|bajar|bajarse|subir|hacia|volver|vuelta|ir a|llegar|llegada|recoger|check|coger|tomar|andando|traslado|parada|camino a|en tren|en bus|trenes|hotel )\b/i.test(t);
   };
@@ -2502,23 +2507,23 @@ function renderDay() {
   const routeCard = $("#routeCard");
   if (d.routes && d.routes.length) {
     routeCard.style.display = "block";
-    $("#routeList").innerHTML = d.routes.map(r => `<div class="reservation"><div class="emoji">🧭</div><div><b>${r[0]}</b><small>${yen(r[1])}</small><div class="actions">${ext(r[2], "📍 Abrir recorrido en Google Maps", "btn red")}</div></div></div>`).join("");
+    $("#routeList").innerHTML = d.routes.map(r => `<div class="reservation"><div><b>${r[0]}</b><small>${yen(r[1])}</small><div class="actions">${ext(r[2], "Abrir recorrido en Google Maps", "btn red")}</div></div></div>`).join("");
   } else { routeCard.style.display = "none"; $("#routeList").innerHTML = ""; }
 
   $("#activities").innerHTML = d.activities.length ? d.activities.map(a => `<div class="activity"><div class="rowtop"><div><b>${a[0]}</b><div class="meta">${yen(a[1])}</div>${a[3] ? `<div class="actions">${ext(a[3], `↗ ${a[4] || "Ver / reservar"}`)}</div>` : ""}</div><span class="badge green">${a[2]}</span></div></div>`).join("") : `<div class="empty">Sin actividades añadidas.</div>`;
 
-  const restaurantHtml = r => `<div class="restaurant"><div class="rowtop"><div><b>${r[0]}</b><div class="meta">${r[2]}</div></div><span class="badge amber">${r[5] || "Comida / cena"}</span></div><div class="desc">${yen(r[1])}</div><div class="actions">${ext(mapsLink(r[4]), "📍 Google Maps")}${r[6] ? ext(r[6], "📅 Reservar", "btn") : ""}</div></div>`;
+  const restaurantHtml = r => `<div class="restaurant"><div class="rowtop"><div><b>${r[0]}</b><div class="meta">${r[2]}</div></div><span class="badge amber">${r[5] || "Comida / cena"}</span></div><div class="desc">${yen(r[1])}</div><div class="actions">${ext(mapsLink(r[4]), "Google Maps")}${r[6] ? ext(r[6], "Reservar", "btn") : ""}</div></div>`;
   const types = new Set(d.restaurants.map(r => r[5]).filter(Boolean));
   const rest = $("#restaurants");
   if (!d.restaurants.length) rest.innerHTML = `<div class="empty">Sin opciones añadidas.</div>`;
   else if (types.has("Comida") && types.has("Cena")) {
-    rest.innerHTML = `<div style="font-weight:900;margin:2px 0 12px;font-size:.92rem">☀️ Comida</div>${d.restaurants.filter(r => r[5] === "Comida").map(restaurantHtml).join("")}` +
-      `<div style="font-weight:900;margin:20px 0 12px;font-size:.92rem">🌙 Cena</div>${d.restaurants.filter(r => r[5] === "Cena").map(restaurantHtml).join("")}`;
+    rest.innerHTML = `<div style="font-weight:900;margin:2px 0 12px;font-size:.92rem">Comida</div>${d.restaurants.filter(r => r[5] === "Comida").map(restaurantHtml).join("")}` +
+      `<div style="font-weight:900;margin:20px 0 12px;font-size:.92rem">Cena</div>${d.restaurants.filter(r => r[5] === "Cena").map(restaurantHtml).join("")}`;
   } else rest.innerHTML = d.restaurants.map(restaurantHtml).join("");
 
   $("#transport").innerHTML = d.transport.map(transportRow).join("");
 
-  const jumps = [["sec-plan", "🧭 Plan"], d.routes?.length && ["routeCard", "🗺️ Ruta"], ["sec-move", "🚆 Moverse"], ["sec-do", "✨ Qué hacer"], ["sec-food", "🍜 Comer"], ["sec-res", "🎟 Reservas"], ["sec-ours", "📌 Nuestro"], ["sec-notes", "📝 Notas"]].filter(Boolean);
+  const jumps = [["sec-plan", "Plan"], d.routes?.length && ["routeCard", "Ruta"], ["sec-move", "Moverse"], ["sec-do", "Qué hacer"], ["sec-food", "Comer"], ["sec-res", "Reservas"], ["sec-ours", "Nuestro"], ["sec-notes", "Notas"]].filter(Boolean);
   $("#jump").innerHTML = jumps.map(([id, l]) => `<button data-action="jump" data-target="${id}">${l}</button>`).join("");
 
   $("#notes").value = S.cols.notes[current]?.text || "";
@@ -2554,7 +2559,7 @@ function renderDayDynamic() {
 
   const ideas = Object.entries(S.cols.ideas).map(([id, x]) => ({ id, ...x })).filter(x => x.day === current).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
   $("#oursNote").textContent = syncReady() ? "Sitios, ideas o enlaces para este día. También aparecen en el otro móvil." : "Sitios, ideas o enlaces para este día.";
-  $("#ideas").innerHTML = ideas.map(x => `<div class="reservation"><div class="emoji">📌</div><div style="flex:1;min-width:0"><b style="overflow-wrap:anywhere">${esc(x.title)}</b>${x.note ? `<small style="overflow-wrap:anywhere">${esc(x.note)}</small>` : ""}<div class="actions">${x.url ? ext(esc(x.url), "↗ Abrir enlace") : ext(mapsLink(x.title), "📍 Buscar en Maps")}<button class="btn" data-action="delete-idea" data-id="${esc(x.id)}">Quitar</button></div></div></div>`).join("");
+  $("#ideas").innerHTML = ideas.map(x => `<div class="reservation"><div style="flex:1;min-width:0"><b style="overflow-wrap:anywhere">${esc(x.title)}</b>${x.note ? `<small style="overflow-wrap:anywhere">${esc(x.note)}</small>` : ""}<div class="actions">${x.url ? ext(esc(x.url), "↗ Abrir enlace") : ext(mapsLink(x.title), "📍 Buscar en Maps")}<button class="btn" data-action="delete-idea" data-id="${esc(x.id)}">Quitar</button></div></div></div>`).join("");
 
   const pend = d.reservations.filter(r => isPendingRes(r) && !S.cols.checks[resKey(d.id, r)]?.done).length;
   setFold("sec-res", d.reservations.length, { open: document.getElementById("sec-res")?.classList.contains("open") });

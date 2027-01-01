@@ -619,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v106 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v107 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1401,50 +1401,46 @@ const daysData = [
   ]
   /*DIA31_96*//*NOCHE_97*/
  },
- {id:"2027-01-01",label:"Vie 1",city:"Tokio",title:"Año Nuevo",subtitle:"teamLab · atardecer gratis desde el Tocho · Shinjuku de noche",cash:8000,cashNote:"Gifuya y los bares de Golden Gai, en efectivo. Hoy los bancos están cerrados.",
+ {id:"2027-01-01",/*SHINJUKU_107*/label:"Vie 1",city:"Tokio",title:"Shinjuku",subtitle:"Atardecer gratis desde el Tocho · Omoide Yokocho · Kabukicho · Golden Gai",cash:8000,cashNote:"Gifuya y los bares de Golden Gai, en efectivo. Hoy los bancos están cerrados.",
   timeline:[
-   ["10:00", "Dormir", "Por la mañana llueve y casi todo está cerrado, así que no se pierde nada. <b>Por la tarde mejora</b>, con hasta 15 °C y viento."],
-   ["10:45", "🚇 Hacia Toyosu", "Tozai hasta Iidabashi, línea Yurakucho hasta Toyosu y Yurikamome hasta Shijo-mae. ~50 min."],
-   ["11:40", "Comida · Senkyaku Banrai", "Una calle de casas de madera como las del Tokio antiguo, junto al mercado de pescado de Toyosu, con decenas de puestos de pescado, brochetas y tempura. Está al lado de teamLab y es de lo poco que abre hoy en la zona. Precios de sitio turístico: picad, no os sentéis en el primero. De 12:00 a 14:30 es cuando más se llena."],
-   ["13:00", "🌊 teamLab Planets", "Salas enteras de luz y agua por las que <b>se anda descalzo</b>: un estanque hasta la rodilla con carpas proyectadas que se deshacen al tocarlas, un cuarto infinito de luces y un jardín de orquídeas colgantes. ~2 h. Pantalón que se pueda remangar; dejan pantalones cortos gratis, y falda no, que hay suelos de espejo. <b>Entrada solo por internet y con hora</b>, desde ¥3.600 por persona."],
-   ["14:50", "🚇 Toyosu → Tochomae", "Andando 10 min a Toyosu, una parada de Yurakucho hasta Tsukishima y Oedo directa hasta Tochomae. ~55 min."],
-   ["15:50", "🌇 Mirador del Tocho", "El edificio del ayuntamiento de Tokio, dos torres en Shinjuku con un mirador acristalado en la planta 45: <b>202 metros y gratis</b>, sin reserva. El sol se pone a las 16:38 y, si se despeja, se ve el Fuji. Hoy abre <b>de 7:30 a 17:00</b> y es el único día que abre del 29 al 3. Subid antes de las 16:15, que hay cola."],
-   ["17:15", "🥟 Cena · Omoide Yokocho", "El callejón de tabernas de la posguerra, pegado a la estación. Varias cierran hoy, pero <b>Gifuya</b> abre: barra, gyozas, arroz frito y cerveza, solo efectivo."],
-   ["18:30", "Kabukicho", "El barrio de neones: la cabeza de Godzilla asomando de un hotel y la <b>Kabukicho Tower</b>, con recreativos y fotomatones en la 3ª planta y una nave de puestos de comida de todo Japón en la 2ª.<br>🏆 <b>Reto:</b> el que saque antes un peluche del gancho."],
-   ["19:45", "⛩️ Hanazono", "El santuario de Shinjuku, escondido entre edificios, con farolillos y puestos por Año Nuevo."],
-   ["20:30", "Golden Gai", "Seis callejones con unos doscientos bares del tamaño de un armario. Hoy abre una parte: entrad en uno con la entrada marcada en la puerta (¥500–1.000)."],
-   ["22:00", "Vuelta", "JR Yamanote de Shinjuku a Takadanobaba, 2 paradas. Mañana se madruga si vais a Nikko o al Fuji."]
+   ["13:40", "Takadanobaba → Shinjuku", "JR Yamanote, 2 paradas, 4 min. Salid por la salida este."],
+   ["14:00", "Comida · Gyukatsu Motomura", "Filete de ternera rebozado que os termináis de hacer vosotros en una piedra caliente. Hoy, de 11:00 a 20:00. Es pequeño y suele haber cola. <b>Si hay mucha:</b> a 1 min está Naganoya, casa de comidas de toda la vida, pero no dicen si hoy abren."],
+   ["15:00", "Shinjuku-sanchome", "Callejuelas de bares y restaurantes al este de la estación. Pasad por el <b>Suehirotei</b>, un teatro de madera de 1946 con farolillos y carteles pintados a mano, donde se cuentan historias cómicas. Se ve desde la calle. Luego, la fachada de los años 30 de los grandes almacenes <b>Isetan</b>; por dentro no, que hoy cierran."],
+   ["15:20", "Hacia el Tocho", "Andando 25 min, cruzando la estación de lado a lado. O metro Marunouchi de Shinjuku-sanchome a Nishi-Shinjuku, 2 paradas, y 8 min andando."],
+   ["15:45", "Mirador del Tocho", "El edificio del ayuntamiento de Tokio, dos torres con un mirador acristalado en la planta 45: <b>202 metros y gratis</b>, sin reserva. El sol se pone a las <b>16:38</b> y, si está despejado, se ve el Fuji. Hoy se entra <b>hasta las 17:00</b>; mañana y pasado cierra. Llegad antes de las 16:00, que puede haber cola para el ascensor."],
+   ["17:15", "Cena · Omoide Yokocho", "El callejón de tabernas de la posguerra, pegado a la estación. Varias cierran hoy, pero <b>Gifuya</b> abre: barra, gyozas, arroz frito y cerveza. Solo efectivo."],
+   ["18:30", "Kabukicho y Godzilla", "El barrio de neones de Shinjuku, con la cabeza de Godzilla asomando por encima de un hotel. No hagáis caso a los que invitan a entrar en bares desde la calle."],
+   ["19:00", "Kabukicho Tower", "Un rascacielos de ocio. En la 2ª planta, una nave de puestos de comida de todo Japón con luces y música, que hoy abre. En la 3ª, recreativos.<br><b>Reto:</b> el que saque antes un peluche del gancho."],
+   ["19:50", "Santuario Hanazono", "El santuario de Shinjuku, escondido entre edificios. Hoy abre toda la noche por Año Nuevo y suele haber puestos de comida. Para rezar puede haber cola; para verlo, no."],
+   ["20:30", "Golden Gai", "Seis callejones con unos doscientos bares del tamaño de un armario, pegados a Hanazono. Hoy abre solo una parte: entrad en uno que ponga el precio de la entrada en la puerta (¥500–1.000)."],
+   ["21:45", "Vuelta", "JR Yamanote de Shinjuku a Takadanobaba, 2 paradas. <b>Mañana se sale a las 6:40 para el Fuji.</b>"]
   ],
   routes:[
-   ["Toyosu · comida y teamLab", "Estación de Shijo-mae → Senkyaku Banrai → teamLab Planets, andando. <strong>~1,5 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E5%B8%82%E5%A0%B4%E5%89%8D%E9%A7%85&destination=teamLab%20Planets%20TOKYO%20DMM&travelmode=walking&waypoints=%E8%B1%8A%E6%B4%B2%20%E5%8D%83%E5%AE%A2%E4%B8%87%E6%9D%A5"],
-   ["Shinjuku · del Tocho a Golden Gai", "Tocho → Omoide Yokocho → Godzilla → Kabukicho Tower → Hanazono → Golden Gai, andando. <strong>~3 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E7%AC%AC%E4%B8%80%E6%9C%AC%E5%BA%81%E8%88%8E&destination=%E6%96%B0%E5%AE%BF%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E8%A1%97&travelmode=walking&waypoints=%E6%80%9D%E3%81%84%E5%87%BA%E6%A8%AA%E4%B8%81%7C%E3%82%B4%E3%82%B8%E3%83%A9%E3%83%98%E3%83%83%E3%83%89%20%E6%96%B0%E5%AE%BF%7C%E6%9D%B1%E6%80%A5%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E3%82%BF%E3%83%AF%E3%83%BC%7C%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE"]
+   ["Día completo · Shinjuku", "Estación de Shinjuku → Gyukatsu Motomura → Suehirotei → Isetan → Tocho → Omoide Yokocho → Godzilla → Kabukicho Tower → Hanazono → Golden Gai. <strong>~5,5 KM ANDANDO</strong> en toda la tarde.", "https://www.google.com/maps/dir/?api=1&origin=%E6%96%B0%E5%AE%BF%E9%A7%85%20%E6%9D%B1%E5%8F%A3&destination=%E6%96%B0%E5%AE%BF%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E8%A1%97&travelmode=walking&waypoints=%E7%89%9B%E3%81%8B%E3%81%A4%E3%82%82%E3%81%A8%E6%9D%91%20%E6%96%B0%E5%AE%BF%E5%8D%97%E5%8F%A3%E5%BA%97%7C%E6%96%B0%E5%AE%BF%E6%9C%AB%E5%BB%A3%E4%BA%AD%7C%E4%BC%8A%E5%8B%A2%E4%B8%B9%E6%96%B0%E5%AE%BF%E5%BA%97%7C%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E7%AC%AC%E4%B8%80%E6%9C%AC%E5%BA%81%E8%88%8E%7C%E6%80%9D%E3%81%84%E5%87%BA%E6%A8%AA%E4%B8%81%7C%E3%82%B4%E3%82%B8%E3%83%A9%E3%83%98%E3%83%83%E3%83%89%20%E6%96%B0%E5%AE%BF%7C%E6%9D%B1%E6%80%A5%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E3%82%BF%E3%83%AF%E3%83%BC%7C%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE"]
   ],
   activities:[
-   ["🌊 teamLab Planets", "Hoy de 8:00 a 20:30, última entrada 19:30. Hora ideal, las <b>13:00</b>. Si hoy no queda, mirad el 31 a primera hora (8:30–9:00), antes de Ameyoko.", "Comprar ya", "https://teamlabplanets.dmm.com/ticket", "Entradas"],
-   ["🌌 teamLab Borderless", "El otro, en Azabudai Hills: sin agua, laberinto de salas donde las proyecciones se mueven de una a otra. Hoy de 8:30 a 21:00. Desde ¥3.400.", "Plan B", "https://borderless-azabudai.ticket.teamlab.art/#/?lang=ja", "Entradas"],
-   ["♨️ Spa LaQua", "<b>Si no hay entradas de teamLab:</b> aguas termales en pleno Tokio, en Tokyo Dome City, con parque de atracciones al lado (hoy de 11:00 a 20:00).", "Plan B", "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%91%20%E3%83%A9%E3%82%AF%E3%83%BC%E3%82%A2", "Maps"],
-   ["🌇 Tocho", "Gratis. Hoy hasta las 17:00.", "Mirador", "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E5%B1%95%E6%9C%9B%E5%AE%A4", "Maps"],
-   ["🛍️ Qué abre hoy para comprar", "<b>Las tiendas de segunda mano cierran hoy</b> (Katsumido, Lemon-sha, KOMEHYO…).<br><br>Sí abren las grandes: <b>MEGA Don Quijote Shibuya</b> (24 h; lo tenéis al lado el día 4) y <b>Yodobashi y Bic Camera</b>, que el 1 hacen el «hatsuuri», las rebajas de Año Nuevo con bolsas sorpresa y descuentos. Otros años Yodobashi abría el 1 a las 8:00 y Bic a las 10:00. <b>Yodobashi Shinjuku Nishiguchi</b> queda a 5 min del Tocho.", "Compras"]
+   ["Mirador del Tocho", "Gratis. Última entrada hoy a las 17:00; cierra a las 17:30. El 2 y el 3 no abre.", "Atardecer", "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E5%B1%95%E6%9C%9B%E5%AE%A4", "Maps"],
+   ["Lo que hoy está cerrado", "<b>Jardín Shinjuku Gyoen:</b> cerrado hasta el 4 incluido.<br><b>Isetan:</b> cerrado hoy; mañana abre a las 10:00.", "Aviso"],
+   ["Recreativos · Kabukicho Tower", "namco TOKYO, 3ª planta: ganchos, fotomatones y máquinas. Su horario normal de viernes es de 11:00 a 1:00; no he encontrado el de Año Nuevo.", "Noche", "https://www.google.com/maps/search/?api=1&query=namco%20TOKYO%20%E6%9D%B1%E6%80%A5%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E3%82%BF%E3%83%AF%E3%83%BC", "Maps"],
+   ["Qué abre hoy para comprar", "<b>Las tiendas de segunda mano cierran hoy.</b> Las grandes de electrónica suelen abrir el 1 con rebajas de Año Nuevo: <b>Yodobashi Shinjuku Nishiguchi</b> queda a 10 min del Tocho. Mirad el horario en Maps antes de ir.", "Compras", "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E6%9C%AC%E5%BA%97", "Maps"]
   ],
   restaurants:[
-    ["⭐ Gifuya · Omoide Yokocho", "Barra de comida china de la posguerra: gyozas, arroz frito y fideos con seta. Abre hoy con su horario normal, de 9:00 a 1:00. Solo efectivo, ¥2.000–3.500 los dos.", "€", "maps", "岐阜屋 思い出横丁", "Cena"],
-    ["Mata Aini Yukimasu · Nishi-Shinjuku", "Taberna de aire retro llena de gente de Tokio, a unos 6 min del callejón Omoide Yokocho. Gyozas, fideos salteados y parrilla. 4,6 en Google (1.087 reseñas). Horario de hoy confirmado: de 11:00 a 23:00.", "€€", "maps", "Mata Aini Yukimasu 西新宿7-17-6", "Cena"],
-    ["Suzuya Kabukicho", "Cerdo rebozado que se termina echándole té por encima, como un arroz caldoso (<i>tonkatsu chazuke</i>). Quinta planta con vistas al cruce de Kabukicho. 4,3 en Google. De 11:00 a 23:00. Es su horario normal; no han publicado el de Año Nuevo.", "€", "maps", "すずや 新宿本店 歌舞伎町1-23-15", "Cena"],
-    ["Uobei · Shibuya Dogenzaka", "Sushi que llega en un raíl hasta la mesa, pantalla en inglés. Hoy de 10:30 a 23:00.", "€", "maps", "Uobei Shibuya Dogenzaka", "Seguro"],
-    ["Kura Sushi · Harajuku", "Abre hoy de 11:00 a 22:00. Sushi de cinta, barato y sin reserva.", "€", "maps", "Kura Sushi Harajuku", "Seguro"],
-    ["Motsuyaki Ban · Takadanobaba", "Al lado de casa. Brochetas y <i>sours</i> de limón, hoy de 11:30 a 4:00.", "€", "maps", "もつ焼き ばん 高田馬場", "Cerca"]
-   ],
+   ["Gyukatsu Motomura · salida sur", "Ternera rebozada que se acaba de hacer en una piedra caliente. 4,6 en Google (7.571 reseñas). Horario de hoy confirmado: de 11:00 a 20:00.", "€€", "maps", "牛かつもと村 新宿南口店", "Comida"],
+   ["Naganoya", "Casa de comidas de 1915, con aire de otra época: guisos, pescado y arroz. 4,0 en Google. Solo efectivo. Viernes de 11:30 a 21:00; <b>no han publicado el horario de Año Nuevo</b>.", "€", "maps", "長野屋食堂 新宿3-35-7", "Comida"],
+   ["Gifuya · Omoide Yokocho", "Barra de comida china de 1947: gyozas, arroz frito y fideos con seta. Abre hoy con su horario normal, de 9:00 a 1:00. Solo efectivo, ¥2.000–3.500 los dos.", "€", "maps", "岐阜屋 思い出横丁", "Cena"],
+   ["Mata Aini Yukimasu · Nishi-Shinjuku", "Taberna de aire retro llena de gente de Tokio, a unos 6 min de Omoide Yokocho. Gyozas, fideos salteados y parrilla. 4,6 en Google (1.087 reseñas). Horario de hoy confirmado: de 11:00 a 23:00.", "€€", "maps", "Mata Aini Yukimasu 西新宿7-17-6", "Cena"],
+   ["Suzuya Kabukicho", "Cerdo rebozado que se termina echándole té por encima, como un arroz caldoso (<i>tonkatsu chazuke</i>). Quinta planta con vistas al cruce de Kabukicho. 4,3 en Google. De 11:00 a 23:00. Es su horario normal; no han publicado el de Año Nuevo.", "€", "maps", "すずや 新宿本店 歌舞伎町1-23-15", "Cena"],
+   ["Kabuki Yokocho · Kabukicho Tower", "Diez puestos de comida de todo Japón en una nave de neones. Más por el ambiente que por la comida. En Año Nuevo abre con su horario normal, casi las 24 horas.", "€€", "maps", "新宿カブキhall 歌舞伎横丁", "Noche"],
+   ["Motsuyaki Ban · Takadanobaba", "Al lado de casa. Brochetas y <i>sours</i> de limón, hoy de 11:30 a 4:00.", "€", "maps", "もつ焼き ばん 高田馬場", "Noche"]
+  ],
   transport:[
-   ["Takadanobaba", "Shijo-mae", "Tozai a Iidabashi, Yurakucho a Toyosu y Yurikamome. ~50 min."],
-   ["Toyosu", "Tochomae", "Yurakucho a Tsukishima y Oedo directa. ~45 min."],
-   ["Shinjuku", "Takadanobaba", "JR Yamanote, 2 paradas."],
-   ["Tokio", "Festivo", "Los trenes van con horario de festivo, con menos frecuencia. Los grandes almacenes están cerrados."]
+   ["Takadanobaba", "Shinjuku", "JR Yamanote, 2 paradas, 4 min."],
+   ["Shinjuku-sanchome", "Nishi-Shinjuku", "Metro Marunouchi, 2 paradas. Luego 8 min andando al Tocho."],
+   ["Shinjuku", "Takadanobaba", "JR Yamanote, 2 paradas, 4 min."]
   ],
   reservations:[
-   ["⏳", "teamLab Planets · FALTA COMPRAR", "1 de enero a las 13:00, 2 personas. No admite devolución, pero la hora se puede cambiar hasta 2 h antes.", "https://teamlabplanets.dmm.com/ticket", "Comprar entradas"],
-   ["🏠", "Airbnb Tokio", "Noche 4 de 7"]
+   ["", "Airbnb Tokio", "Noche 4 de 7"]
   ]
-  /*DIA1_96*/
  },
  {id:"2027-01-02",label:"Sáb 2",city:"Nikko",defaultPlan:"A",variants:{
   A:{tab:"🌲 Nikko",city:"Nikko",title:"Excursión a Nikko",subtitle:"Spacia X 07:50 · Toshogu, Taiyuin y los jizos del desfiladero · ⚠️ <b>Comprar los trenes antes del 30 dic</b>",cash:10000,cashNote:"Entradas de Toshogu (¥1.600 cada uno), el bus circular (¥500) y la comida. Los trenes van pagados con tarjeta al reservar.",fuji:null,
@@ -1643,34 +1639,35 @@ const daysData = [
   transport:[["Airbnb","Asakusa","Tozai + Ginza, ~35 min."],["Asakusa","Higashi-Ginza (Kabukiza)","Toei Asakusa, directo, ~15 min."],["Higashi-Ginza","Akihabara","Hibiya, directo, ~10 min."]],
   reservations:[["✅","Free tour de Asakusa · Civitatis","<b>Reserva A43307976</b> · 3 ene · 10:00 · 2 personas · en español. Encuentro delante del Burger King Asakusa Azumabashi (bandera naranja), 15 min antes. El bono está en Documentos.","https://www.google.com/maps/search/?api=1&query=Burger%20King%20Asakusa%20Azumabashi","Punto de encuentro"],["🎭","Kabukiza · Tsuchigumo","<b>Comprar el 2 de enero a las 12:00</b> (está en el calendario del móvil). Función de día, acto 三 «土蜘».","https://www.kabuki-bito.jp/theaters/kabukiza/","Kabuki-bito"],["🏠","Airbnb Tokio","Noche 6 de 7"]]
  },
- {id:"2027-01-04",/*SINPIZZA_99*/label:"Lun 4",city:"Tokio",title:"Gotokuji, Todoroki, Harajuku y Shibuya",subtitle:"Entrenamiento de sumo o barranco, y gatos de la suerte por la mañana · tarde de Harajuku a Shibuya · última noche · <b>*</b> = se puede saltar",cash:8000,
+ {id:"2027-01-04",/*SHIBUYA_107*/label:"Lun 4",city:"Tokio",title:"Gotokuji, Todoroki, Harajuku y Shibuya",subtitle:"Templo de los gatos y valle por la mañana · tarde de Omotesando a Shibuya · Shibuya Sky de noche",cash:8000,
   timeline:[
-   ["06:50", "<b>*</b> Hacia Hamacho", "Tozai hasta Kudanshita y línea Toei Shinjuku hasta Hamacho, ~30 min. <b>Solo si el calendario de la casa marca entrenamiento hoy.</b>"],
-   ["07:30", "<b>*</b> Entrenamiento de sumo · Arashio-beya", "Una casa de sumo de verdad, con luchadores en activo que preparan el torneo del día 10. La sala de entrenamiento da a la calle con un ventanal y <b>se mira desde la acera, gratis y sin reserva, de 7:30 a 9:00</b>. En silencio, sin flash y sin comer. Abrigaos, que se está de pie en la calle.<br><b>Mirad la noche antes el calendario</b> en «Qué hacer»: después de Año Nuevo suelen volver el 4 o el 5. Si hoy no hay, probad mañana antes del check-out.<br><b>Si vais, saltaos Todoroki:</b> de Hamacho a Shinjuku en directo, luego Odakyu, y llegáis a Gotokuji a las 9:45."],
    ["08:15", "Hacia Gotokuji", "Yamanote a Shinjuku, línea Odakyu (tren local) hasta Gotokuji y 15 min andando. ~50 min en total."],
-   ["09:05", "🐱 Templo Gotokuji", "El templo de los <b>gatos de la suerte</b>: miles de figuras blancas con la pata levantada. Cuenta la leyenda que un gato salvó de un rayo a un señor feudal haciéndole señas desde aquí. Los venden en la oficina, <b>de 8:00 a 15:00</b>, desde ¥500; los tamaños pequeños vuelan a media mañana, por eso va lo primero. Gratis."],
-   ["09:50", "<b>*</b> 🚋 Gotokuji → Todoroki", "Desde Miyanosaka, a 5 min, el <b>tranvía Setagaya</b>, de dos vagones (hay uno con cara de gato), hasta Sangenjaya. Luego Den-en-toshi a Futako-Tamagawa y Oimachi a Todoroki. ~45 min."],
-   ["10:45", "<b>*</b> 🌿 Valle de Todoroki", "<b>Lo único de naturaleza del viaje en Tokio.</b> Un barranco de un kilómetro con un río, puentes rojos y bambú, hundido bajo el nivel de la ciudad: se baja por unas escaleras y el ruido desaparece. Al final hay un templo y una casa de té. Gratis. <b>Se baja por el puente rojo Golf-bashi</b> y se camina río abajo. Suelo irregular: zapatillas. En enero muchos árboles están sin hoja: más tranquilo, pero menos verde que en los vídeos.<br><b>Si lo saltáis:</b> desde Gotokuji, Odakyu hasta Yoyogi-Uehara y Chiyoda hasta Omotesando, ~30 min, y coméis a las 11:00 sin cola."],
-   ["11:50", "Todoroki → Meiji-jingumae", "Oimachi hasta Jiyugaoka y Toyoko, que sigue como Fukutoshin. ~35 min y 10 andando."],
-   ["12:35", "🍽 Comida · Maisen Aoyama", "Cerdo rebozado (<i>tonkatsu</i>) en una casa muy conocida; el comedor grande es <b>una antigua casa de baños</b>. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00. Suele haber algo de cola, que va rápida."],
-   ["13:45", "Meiji Jingu", "El santuario del emperador Meiji, en un bosque de 100.000 árboles plantados a mano en 1920. Para el día 4 ya ha bajado la marea del hatsumode. Gratis."],
-   ["15:00", "Takeshita-dori", "La calle de Harajuku: 350 metros de ropa imposible, crepes y adolescentes."],
-   ["15:45", "Cat Street", "El antiguo cauce de un río convertido en calle peatonal. Es lo contrario de Takeshita: tranquila, marcas pequeñas, sin coches."],
-   ["16:30", "Omotesando", "La avenida ancha con los zelkovas y las tiendas de arquitectos. De paso, <b>Oriental Bazaar</b>, para recuerdos y noren (cierra a las 18:30). 🦄 <b>Uniqlo</b> está aquí y en Shibuya."],
-   ["17:30", "Miyashita Park", "Parque elevado sobre las vías con tiendas debajo y una azotea con vistas."],
-   ["18:15", "Cruce de Shibuya", "De noche, que es cuando se ve. Desde el Starbucks de enfrente o desde Miyashita Park se ve desde arriba. A 3 min está el <b>MEGA Don Quijote</b> (24 h): ocho plantas para los últimos regalos."],
-   ["19:30", "Cena final · Toriyasu", "De Shibuya a Takadanobaba en Yamanote, 11 min. Brochetas de pollo al carbón <b>desde 1967</b>, llena de estudiantes y vecinos. ¥4.000–6.000 los dos. Reabre hoy, de 17:00 a 23:00. Conviene reservar: +81 3-3368-6459."]
+   ["09:05", "Templo Gotokuji", "El templo de los <b>gatos de la suerte</b>: miles de figuras blancas con la pata levantada. Cuenta la leyenda que un gato salvó de un rayo a un señor feudal haciéndole señas desde aquí. Los venden en la oficina, <b>de 8:00 a 15:00</b>, desde ¥500; los tamaños pequeños vuelan a media mañana. Gratis."],
+   ["09:50", "Gotokuji → Todoroki", "Desde Miyanosaka, a 5 min, el <b>tranvía Setagaya</b>, de dos vagones (hay uno con cara de gato), hasta Sangenjaya. Luego Den-en-toshi a Futako-Tamagawa y Oimachi a Todoroki. ~45 min."],
+   ["10:45", "Valle de Todoroki", "Un barranco de un kilómetro con un río, puentes y bambú, hundido bajo el nivel de la ciudad: se baja por unas escaleras y el ruido desaparece. Al final hay un templo. Gratis. <b>Se baja por el puente rojo Golf-bashi</b> y se camina río abajo. Suelo irregular: zapatillas. En enero muchos árboles están sin hoja."],
+   ["11:50", "Todoroki → Omotesando", "Oimachi hasta Futako-Tamagawa y Den-en-toshi, que sigue como Hanzomon, hasta Omotesando. ~35 min."],
+   ["12:30", "Comida · Maisen Aoyama", "Cerdo rebozado (<i>tonkatsu</i>) en una casa muy conocida; el comedor grande es <b>una antigua casa de baños</b>. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00. Suele haber algo de cola, que va rápida."],
+   ["13:30", "Omotesando", "La avenida ancha de árboles y tiendas de arquitectos, cuesta abajo hacia Harajuku. De paso, <b>Oriental Bazaar</b>, para recuerdos y noren (de 11:00 a 18:30)."],
+   ["14:10", "Meiji Jingu", "El santuario del emperador Meiji, en un bosque de 100.000 árboles plantados a mano en 1920. Hoy cierra a las 17:30. Gratis."],
+   ["15:20", "Takeshita-dori", "La calle de Harajuku: 350 metros de ropa imposible, crepes y adolescentes."],
+   ["15:50", "Cat Street", "El antiguo cauce de un río convertido en calle peatonal, con marcas pequeñas y sin coches. Lleva andando hasta Shibuya."],
+   ["16:20", "Shibuya PARCO", "Centro comercial. Lo bueno está en la 6ª planta: la tienda de <b>Nintendo</b> y el <b>Pokémon Center</b>. Hoy, hasta las 20:00."],
+   ["17:10", "Center-Gai y Shibuya 109", "La calle peatonal de neones de Shibuya y la torre de moda juvenil que sale en todas las fotos."],
+   ["17:35", "Hachiko y cruce de Shibuya", "La estatua del perro que siguió esperando a su dueño en la estación casi diez años después de que muriera. Al lado, el cruce, ya de noche, que es cuando se ve."],
+   ["18:20", "Shibuya Sky", "Azotea al aire libre a 229 metros, encima de la estación: el cruce se ve justo debajo. ¥3.400 por persona por internet, <b>con hora de entrada</b>. ~1 h. Abrigaos, que arriba hace viento."],
+   ["19:50", "Cena final · Toriyasu", "De Shibuya a Takadanobaba en Yamanote, 11 min. Brochetas de pollo al carbón <b>desde 1967</b>, llena de estudiantes y vecinos. ¥4.000–6.000 los dos. Reabre hoy, de 17:00 a 23:00. Conviene reservar: +81 3-3368-6459."]
   ],
   routes:[
    ["Mañana · Gotokuji y Todoroki", "Estación de Gotokuji → templo Gotokuji → tranvía en Miyanosaka → estación de Todoroki → puente rojo Golf-bashi → valle → templo Todoroki Fudo. <strong>~3 KM ANDANDO</strong>. De Miyanosaka a Todoroki se va en tranvía y tren.", "https://www.google.com/maps/dir/?api=1&origin=%E8%B1%AA%E5%BE%B3%E5%AF%BA%E9%A7%85&destination=%E7%AD%89%E3%80%85%E5%8A%9B%E4%B8%8D%E5%8B%95%E5%B0%8A&travelmode=walking&waypoints=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%7C%E5%AE%AE%E3%81%AE%E5%9D%82%E9%A7%85%7C%E7%AD%89%E3%80%85%E5%8A%9B%E9%A7%85%7C%E3%82%B4%E3%83%AB%E3%83%95%E6%A9%8B%20%E7%AD%89%E3%80%85%E5%8A%9B%E6%B8%93%E8%B0%B7"],
-   ["Tarde · de Harajuku a Shibuya", "Maisen → Meiji Jingu → Takeshita-dori → Cat Street → Omotesando → Miyashita Park → cruce de Shibuya, todo andando. <strong>~6 KM</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%BE%E3%81%84%E6%B3%89%20%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97&destination=%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%96%E3%83%AB%E4%BA%A4%E5%B7%AE%E7%82%B9&travelmode=walking&waypoints=%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%20%E6%9C%AC%E6%AE%BF%7C%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%7C%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%20%E5%8E%9F%E5%AE%BF%7C%E8%A1%A8%E5%8F%82%E9%81%93%E3%83%92%E3%83%AB%E3%82%BA%7C%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%90%E3%82%B6%E3%83%BC%20%E5%8E%9F%E5%AE%BF%7C%E5%AE%AE%E4%B8%8B%E5%85%AC%E5%9C%92%20%E6%B8%8B%E8%B0%B7"]
+   ["Tarde · de Omotesando a Shibuya Sky", "Estación de Omotesando → Maisen → Oriental Bazaar → Meiji Jingu → Takeshita-dori → Cat Street → PARCO → Center-Gai → Shibuya 109 → Hachiko y el cruce → Shibuya Sky. <strong>~6 KM ANDANDO</strong>.", "https://www.google.com/maps/dir/?api=1&origin=%E8%A1%A8%E5%8F%82%E9%81%93%E9%A7%85&destination=%E6%B8%8B%E8%B0%B7%E3%82%B9%E3%82%AB%E3%82%A4&travelmode=walking&waypoints=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%BE%E3%81%84%E6%B3%89%20%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97%7C%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%82%BF%E3%83%AB%E3%83%90%E3%82%B6%E3%83%BC%20%E5%8E%9F%E5%AE%BF%7C%E6%98%8E%E6%B2%BB%E7%A5%9E%E5%AE%AE%20%E6%9C%AC%E6%AE%BF%7C%E7%AB%B9%E4%B8%8B%E9%80%9A%E3%82%8A%7C%E3%82%AD%E3%83%A3%E3%83%83%E3%83%88%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88%20%E5%8E%9F%E5%AE%BF%7C%E6%B8%8B%E8%B0%B7PARCO%7C%E6%B8%8B%E8%B0%B7%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E8%A1%97%7CSHIBUYA109%20%E6%B8%8B%E8%B0%B7%E5%BA%97%7C%E3%83%8F%E3%83%81%E5%85%AC%E5%83%8F"]
   ],
   activities:[
-   ["<b>*</b> Entrenamiento de sumo · calendario", "Arashio-beya, Nihonbashi-Hamacho 2-47-2, a 1 min de la salida A2 de Hamacho. En el calendario tiene que salir «Practice» ese día.", "Gratis", "https://arashio.net/tour_e.html", "Ver calendario"],
+   ["Shibuya Sky", "De 15:00 en adelante, ¥3.400 por persona por internet; en taquilla ¥3.700, si quedan. Las horas del atardecer (16:41) son las primeras que se agotan; de noche es más fácil.", "Comprar", "https://www.shibuya-scramble-square.com/sky/", "Web oficial"],
+   ["Gotokuji", "Oficina de los gatos, de 8:00 a 15:00.", "Mañana", "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA", "Maps"],
+   ["Valle de Todoroki", "Reabierto entero en marzo de 2026, después de casi tres años cerrado. Gratis.", "Mañana", "https://www.google.com/maps/search/?api=1&query=%E7%AD%89%E3%80%85%E5%8A%9B%E6%B8%93%E8%B0%B7%E5%85%AC%E5%9C%92", "Maps"],
+   ["Segunda mano en Shibuya", "Las dos están a 5 min del cruce de Shibuya y hoy ya abren tras el cierre de Año Nuevo.<br><br>• <b>Lemon-sha Shibuya</b> (Shibuya Modi, planta B1): cámaras de segunda mano, con un rincón de gangas. <b>11:00–20:00</b>.<br>• <b>KOMEHYO Shibuya</b> (Udagawacho 16-9, plantas 1–4): relojes de segunda mano revisados. <b>11:00–20:00</b>.", "Compras", "https://www.cameranonaniwa.co.jp/store/shibuya/", "Lemon-sha Shibuya"],
    ["Noren · Oriental Bazaar", "Tienda grande de recuerdos japoneses en plena Omotesando; suele tener también noren. Hoy de 11:00 a 18:30.", "Compras", "https://www.google.com/maps/search/?api=1&query=Oriental%20Bazaar%20%E8%A1%A8%E5%8F%82%E9%81%93", "Maps"],
-   ["🐱 Gotokuji", "Oficina de los gatos, de 8:00 a 15:00.", "Mañana", "https://www.google.com/maps/search/?api=1&query=%E8%B1%AA%E5%BE%B3%E5%AF%BA%20%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA", "Maps"],
-   ["🌿 Valle de Todoroki", "Reabierto entero en marzo de 2026, después de casi tres años cerrado. Gratis.", "Mañana", "https://www.google.com/maps/search/?api=1&query=%E7%AD%89%E3%80%85%E5%8A%9B%E6%B8%93%E8%B0%B7%E5%85%AC%E5%9C%92", "Maps"],
-   ["📷 Segunda mano en Shibuya", "Las dos están a 5 min del cruce de Shibuya y hoy ya abren tras el cierre de Año Nuevo.<br><br>• <b>Lemon-sha Shibuya</b> (Shibuya Modi, planta B1): cámaras de segunda mano, con un rincón de gangas. <b>11:00–20:00</b>.<br>• <b>KOMEHYO Shibuya</b> (Udagawacho 16-9, plantas 1–4): relojes de segunda mano revisados. <b>11:00–20:00</b>.", "Compras", "https://www.cameranonaniwa.co.jp/store/shibuya/", "Lemon-sha Shibuya"]
+   ["Últimos regalos · MEGA Don Quijote", "A 3 min del cruce de Shibuya, abierto 24 horas.", "Compras", "https://www.google.com/maps/search/?api=1&query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%E6%B8%8B%E8%B0%B7%E6%9C%AC%E5%BA%97", "Maps"]
   ],
   restaurants:[
     ["⭐ Maisen Aoyama", "Tonkatsu en una antigua casa de baños, a 4 min de Omotesando. 4,4 en Google. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00.", "€€", "maps", "とんかつ まい泉 青山本店", "Comida"],
@@ -1683,12 +1680,13 @@ const daysData = [
   transport:[
    ["Takadanobaba", "Gotokuji", "Yamanote + Odakyu local, ~30 min y 15 andando."],
    ["Miyanosaka", "Todoroki", "Tranvía Setagaya + Den-en-toshi + Oimachi, ~45 min."],
-   ["Todoroki", "Meiji-jingumae", "Oimachi a Jiyugaoka y Toyoko / Fukutoshin, ~35 min."],
+   ["Todoroki", "Omotesando", "Oimachi a Futako-Tamagawa y Den-en-toshi / Hanzomon, ~35 min."],
    ["Shibuya", "Takadanobaba", "JR Yamanote, ~11 min."]
   ],
   reservations:[
-   ["🍽️", "Cena final", "PENDIENTE"],
-   ["🏠", "Airbnb Tokio", "Última noche"]
+   ["", "Shibuya Sky · falta comprar", "4 de enero, sobre las 18:20, 2 personas: ¥6.800.", "https://www.shibuya-scramble-square.com/sky/", "Web oficial"],
+   ["", "Cena final", "PENDIENTE"],
+   ["", "Airbnb Tokio", "Última noche"]
   ]
  },
  {id:"2027-01-05",label:"Mar 5",city:"Tokio → Madrid",title:"Nuestro barrio y vuelta",subtitle:"Takadanobaba y Waseda sin prisa · vuelo HND 17:10",cash:8000,
@@ -2504,7 +2502,7 @@ function splitLead(raw) {
   return [str.slice(0, cut + 1), str.slice(cut + 2).trim()];
 }
 
-const LUGAR = {"Airbnb": "3-chome-21-10 Takada, Toshima City, Tokyo", "Airbnb (Takadanobaba)": "3-chome-21-10 Takada, Toshima City, Tokyo", "Tsukiji": "Tsukiji Station, Tokyo", "Estación de Tokio": "Tokyo Station", "Otemachi": "Otemachi Station, Tokyo", "Asakusa": "Asakusa Station, Tokyo", "Tobu Nikko": "Tobu-Nikko Station", "Shinkyo": "Shinkyo Bridge, Nikko", "Estación de Kawaguchiko": "Kawaguchiko Station", "Parque Oishi": "Oishi Park, Fujikawaguchiko", "Palacio": "Nijubashi Bridge, Tokyo", "Zojo-ji": "Zojoji Temple, Tokyo", "Tokyo Tower": "Tokyo Tower", "Higashi-Ginza (Kabukiza)": "Higashi-ginza Station", "Gotokuji": "Gotokuji Temple, Tokyo", "Haneda": "Haneda Airport Terminal 3", "Takadanobaba": "Takadanobaba Station", "Tsukishima": "Tsukishima Station", "Ginza-itchome": "Ginza-itchome Station", "Shimbashi": "Shimbashi Station", "Okachimachi": "Okachimachi Station", "Ueno": "Ueno Station", "Yurakucho": "Yurakucho Station", "Mejiro": "Mejiro Station", "Shijo-mae": "Shijo-mae Station", "Toyosu": "Toyosu Station", "Tochomae": "Tochomae Station", "Shinjuku": "Shinjuku Station", "Kawaguchiko": "Kawaguchiko Station", "Shimoyoshida": "Shimoyoshida Station", "Ebisu": "Ebisu Station", "Higashi-Ginza": "Higashi-Ginza Station", "Akihabara": "Akihabara Station", "Miyanosaka": "Miyanosaka Station", "Todoroki": "Todoroki Station", "Meiji-jingumae": "Meiji-jingumae Station", "Shibuya": "Shibuya Station", "Ginza": "Ginza Station"};
+const LUGAR = {"Airbnb": "3-chome-21-10 Takada, Toshima City, Tokyo", "Airbnb (Takadanobaba)": "3-chome-21-10 Takada, Toshima City, Tokyo", "Tsukiji": "Tsukiji Station, Tokyo", "Estación de Tokio": "Tokyo Station", "Otemachi": "Otemachi Station, Tokyo", "Asakusa": "Asakusa Station, Tokyo", "Tobu Nikko": "Tobu-Nikko Station", "Shinkyo": "Shinkyo Bridge, Nikko", "Estación de Kawaguchiko": "Kawaguchiko Station", "Parque Oishi": "Oishi Park, Fujikawaguchiko", "Palacio": "Nijubashi Bridge, Tokyo", "Zojo-ji": "Zojoji Temple, Tokyo", "Tokyo Tower": "Tokyo Tower", "Higashi-Ginza (Kabukiza)": "Higashi-ginza Station", "Gotokuji": "Gotokuji Temple, Tokyo", "Haneda": "Haneda Airport Terminal 3", "Takadanobaba": "Takadanobaba Station", "Tsukishima": "Tsukishima Station", "Ginza-itchome": "Ginza-itchome Station", "Shimbashi": "Shimbashi Station", "Okachimachi": "Okachimachi Station", "Ueno": "Ueno Station", "Yurakucho": "Yurakucho Station", "Mejiro": "Mejiro Station", "Shijo-mae": "Shijo-mae Station", "Toyosu": "Toyosu Station", "Tochomae": "Tochomae Station", "Shinjuku": "Shinjuku Station", "Kawaguchiko": "Kawaguchiko Station", "Shimoyoshida": "Shimoyoshida Station", "Ebisu": "Ebisu Station", "Higashi-Ginza": "Higashi-Ginza Station", "Akihabara": "Akihabara Station", "Miyanosaka": "Miyanosaka Station", "Todoroki": "Todoroki Station", "Meiji-jingumae": "Meiji-jingumae Station", "Shibuya": "Shibuya Station", "Ginza": "Ginza Station", "Shinjuku-sanchome": "Shinjuku-sanchome Station", "Nishi-Shinjuku": "Nishi-Shinjuku Station", "Omotesando": "Omotesando Station"};
 function rutaTren(t) {
   const a = LUGAR[t[0]], b = LUGAR[t[1]];
   if (!a || !b) return "";

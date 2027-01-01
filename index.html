@@ -619,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v113 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v114 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1425,11 +1425,16 @@ const daysData = [
    ["Qué abre hoy para comprar", "<b>Las tiendas de segunda mano cierran hoy.</b> Las grandes de electrónica suelen abrir el 1 con rebajas de Año Nuevo: <b>Yodobashi Shinjuku Nishiguchi</b> queda a 10 min del Tocho. Mirad el horario en Maps antes de ir.", "Compras", "https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%89%E3%83%90%E3%82%B7%E3%82%AB%E3%83%A1%E3%83%A9%20%E6%96%B0%E5%AE%BF%E8%A5%BF%E5%8F%A3%E6%9C%AC%E5%BA%97", "Maps"]
   ],
   restaurants:[
+    ["Menya Sho Honten · Shinjuku", "Ramen de caldo claro de pollo con sal, en una calle tranquila. 4,2 en Google (2.750 reseñas). Horario de hoy confirmado: hasta las 21:00.", "€", "maps", "麺屋翔 本店 西新宿7-22-34", "Ramen"],
+    ["Tsurutontan · Shinjuku", "Udon en cuencos enormes, con muchos caldos. 4,0 en Google (2.757 reseñas). En festivo, hasta las 23:00. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "つるとんたん 新宿店", "Udon"],
+    ["Gold-kan · Shinjuku", "Okonomiyaki que os hacéis vosotros en la plancha de la mesa. A 5 min de Golden Gai, 4ª planta. 4,6 en Google (340 reseñas). Horario de hoy confirmado: de 17:00 a 22:00. Tel. +81 3-5272-8429.", "€€", "maps", "ゴールド館 歌舞伎町1-6-5", "Okonomiyaki"],
+    ["Tatsuya · Shinjuku", "Barra barata de toda la vida: oyakodon y cuencos de ternera. 4,4 en Google (1.718 reseñas). Viernes, hasta las 21:00. <b>No confirma el horario de Año Nuevo.</b>", "€", "maps", "たつや 新宿3-35-2", "Oyakodon"],
+    ["Musashino Mori Diner", "Soufflé pancakes en el parque de detrás del Tocho. 4,3 en Google (1.669 reseñas). Tardan 20–30 min. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "むさしの森Diner 新宿中央公園店", "Pancakes"],
    ["Gyukatsu Motomura · salida sur", "Ternera rebozada que se acaba de hacer en una piedra caliente. 4,6 en Google (7.571 reseñas). Horario de hoy confirmado: de 11:00 a 20:00.", "€€", "maps", "牛かつもと村 新宿南口店", "Comida"],
    ["Naganoya", "Casa de comidas de 1915, con aire de otra época: guisos, pescado y arroz. 4,0 en Google. Solo efectivo. Viernes de 11:30 a 21:00; <b>no han publicado el horario de Año Nuevo</b>.", "€", "maps", "長野屋食堂 新宿3-35-7", "Comida"],
    ["Gifuya · Omoide Yokocho", "Barra de comida china de 1947: gyozas, arroz frito y fideos con seta. Abre hoy con su horario normal, de 9:00 a 1:00. Solo efectivo, ¥2.000–3.500 los dos.", "€", "maps", "岐阜屋 思い出横丁", "Cena"],
    ["Mata Aini Yukimasu · Nishi-Shinjuku", "Taberna de aire retro llena de gente de Tokio, a unos 6 min de Omoide Yokocho. Gyozas, fideos salteados y parrilla. 4,6 en Google (1.087 reseñas). Horario de hoy confirmado: de 11:00 a 23:00.", "€€", "maps", "Mata Aini Yukimasu 西新宿7-17-6", "Cena"],
-   ["Suzuya Kabukicho", "Cerdo rebozado que se termina echándole té por encima, como un arroz caldoso (<i>tonkatsu chazuke</i>). Quinta planta con vistas al cruce de Kabukicho. 4,3 en Google. De 11:00 a 23:00. Es su horario normal; no han publicado el de Año Nuevo.", "€", "maps", "すずや 新宿本店 歌舞伎町1-23-15", "Cena"],
+   ["Suzuya Kabukicho", "Cerdo rebozado que se termina echándole té por encima, como un arroz caldoso (<i>tonkatsu chazuke</i>). Quinta planta con vistas al cruce de Kabukicho. 4,3 en Google. Horario de hoy confirmado: de 12:00 a 21:00, último pedido a las 20:30.", "€", "maps", "すずや 新宿本店 歌舞伎町1-23-15", "Tonkatsu"],
    ["Kabuki Yokocho · Kabukicho Tower", "Diez puestos de comida de todo Japón en una nave de neones. Más por el ambiente que por la comida. En Año Nuevo abre con su horario normal, casi las 24 horas.", "€€", "maps", "新宿カブキhall 歌舞伎横丁", "Noche"],
    ["Motsuyaki Ban · Takadanobaba", "Al lado de casa. Brochetas y <i>sours</i> de limón, hoy de 11:30 a 4:00.", "€", "maps", "もつ焼き ばん 高田馬場", "Noche"]
   ],
@@ -1550,11 +1555,17 @@ const daysData = [
     ["Trenes", "Ida y vuelta en trenes normales, sin reserva: ¥5.160 por persona con la ICOCA.", "Transporte"]
    ],
    restaurants:[
-    ["Sakurai Udon", "Udon de Yoshida en una casa de barrio: hay que descalzarse y solo se elige frío o caliente. A unos 8 min de la calle Honcho. 4,2 en Google. Los sábados, de 10:00 a 14:30.", "€", "maps", "桜井うどん 下吉田5-1-33 富士吉田", "Comida"],
-    ["⭐ Udon de Yoshida", "Udon duro y grueso, lo típico de Fujiyoshida. Casas pequeñas cerca de la calle Honcho.", "€", "maps", "吉田のうどん 富士吉田", "Comida"],
+    ["Ramen Hachiyo · Kawaguchiko", "A 3 min de la estación; lo fuerte es el miso picante. 4,8 en Google (2.435 reseñas). De 11:00 a 21:00. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "Ramen Hachiyo 河口湖 船津3683-2", "Ramen"],
+    ["Menya Sho Honten · Shinjuku", "Ramen de caldo claro de pollo con sal, en una calle tranquila. 4,2 en Google (2.750 reseñas). Al volver. Horario de hoy confirmado: de 17:00 a 21:00.", "€", "maps", "麺屋翔 本店 西新宿7-22-34", "Ramen"],
+    ["Katsuyoshi · Kawaguchiko", "Cerdo y langostino rebozados, a 3 min de la estación. 4,8 en Google (691 reseñas). De 10:00 a 21:00. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "HAOSTAY Katsuyoshi Tonkatsu 河口湖 船津3729-3", "Tonkatsu"],
+    ["Gold-kan · Shinjuku", "Okonomiyaki que os hacéis vosotros en la plancha de la mesa. A 5 min de Golden Gai, 4ª planta. 4,6 en Google (340 reseñas). Para la vuelta. Horario de hoy confirmado: de 17:00 a 22:00. Tel. +81 3-5272-8429.", "€€", "maps", "ゴールド館 歌舞伎町1-6-5", "Okonomiyaki"],
+    ["Tatsuya · Shinjuku", "Barra barata de toda la vida: oyakodon y cuencos de ternera. 4,4 en Google (1.718 reseñas). Al volver. Sábado, hasta las 20:00. <b>No confirma el horario de Año Nuevo.</b>", "€", "maps", "たつや 新宿3-35-2", "Oyakodon"],
+    ["Kakashiya · Kawaguchiko", "<b>La apuesta segura de hoy:</b> <i>hoto</i>, el primo gordo del udon, con calabaza y verduras en cazuela de hierro. Al lado de la estación. 4,7 en Google (738 reseñas). Horario de hoy confirmado: de 11:00 a 15:00.", "€", "maps", "KAKASHIYA 河口湖 船津3646-1", "Comida"],
+    ["Sakurai Udon", "Udon de Yoshida en una casa de barrio: hay que descalzarse y solo se elige frío o caliente. A unos 8 min de la calle Honcho. 4,2 en Google. Los sábados, de 10:00 a 14:30.", "€", "maps", "桜井うどん 下吉田5-1-33 富士吉田", "Udon"],
+    ["Udon de Yoshida", "Udon duro y grueso, lo típico de Fujiyoshida. Casas pequeñas cerca de la calle Honcho.", "€", "maps", "吉田のうどん 富士吉田", "Udon"],
     ["Hotokura Funari", "El otro plato de la zona, <i>hoto</i>: guiso de fideos planos con calabaza en cazuela de hierro. A unos 18 min andando de la estación de Kawaguchiko. 4,2 en Google (3.771 reseñas). Horario de hoy confirmado: de 11:00 a 20:30.", "€€", "maps", "ほうとう蔵 歩成 河口湖店", "Comida"],
     ["Mata Aini Yukimasu · Nishi-Shinjuku", "Taberna de aire retro llena de gente de Tokio, a unos 6 min del callejón Omoide Yokocho. Gyozas, fideos salteados y parrilla. 4,6 en Google (1.087 reseñas). Hoy de 11:00 a 23:00.", "€€", "maps", "Mata Aini Yukimasu 西新宿7-17-6", "Cena"],
-    ["Keika Ramen", "Ramen de Kumamoto, blanco y con aceite de ajo tostado. Horario de hoy confirmado: hasta las 22:30.", "€", "maps", "桂花ラーメン 新宿末広店", "Cena"],
+    ["Keika Ramen", "Ramen de Kumamoto, blanco y con aceite de ajo tostado. Horario de hoy confirmado: hasta las 22:30.", "€", "maps", "桂花ラーメン 新宿末広店", "Ramen"],
     ["Shinjuku", "Cena al volver.", "€€", "maps", "Omoide Yokocho Shinjuku", "Cena"]
    ],
    transport:[
@@ -1630,11 +1641,18 @@ const daysData = [
    ["⌚ Más relojes en Akihabara", "Además de Yodobashi Akiba, a 5 min andando:<br><br>• <b>Bic Camera AKIBA</b> (Sotokanda 4-1-1): relojes en la 5ª planta.<br>• <b>LAOX Akihabara</b> (Sotokanda 1-2-9): relojes en la planta baja, todo tax free.<br><br>💡 Llevad apuntado el modelo y el precio de Yodobashi para comparar.", "Compras"]
   ],
   restaurants:[
+    ["Kyushu Jangara · Akihabara", "Ramen de caldo de cerdo de Kyushu, un clásico de Akihabara. 4,5 en Google (5.299 reseñas). De 11:00 a 21:45. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "九州じゃんがら 秋葉原本店", "Ramen"],
+    ["Sato Yosuke · Ginza", "Udon de Inaniwa: fino, liso y servido frío con salsas. A 10 min andando del Kabukiza. 4,2 en Google (2.637 reseñas). Domingo, de 11:30 a 14:30 y de 17:00 a 20:00. Suele haber cola. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "銀座 佐藤養助 銀座6-4-17", "Udon"],
+    ["Konosuke · Asakusa", "Cerdo de mucha calidad en un local de 12 sitios, a 6 min del templo. 4,9 en Google (1.035 reseñas). Horario de hoy confirmado: de 11:30 a 15:00 y de 16:00 a 21:00.", "€€", "maps", "Konosuke Tonkatsu 浅草2-12-6", "Tonkatsu"],
+    ["Sometaro · Asakusa", "<b>La que yo elegiría para comer.</b> Una casa vieja de madera <b>de 1937</b>, de las más antiguas de okonomiyaki que quedan: descalzos, en el tatami y con la plancha en la mesa. 4,4 en Google (1.706 reseñas). Domingo, de 12:00 a 14:30: <b>id al acabar el tour</b> y salid a las 13:30 para el kabuki. <b>No confirma el horario de Año Nuevo.</b>", "€", "maps", "風流お好み焼 染太郎 西浅草2-2-2", "Okonomiyaki"],
+    ["Shiraiwa · Asakusa", "Plan B si Sometaro está cerrado o con cola. Al lado del templo. 4,7 en Google (3.114 reseñas). Horario de hoy confirmado: de 10:00 a 22:00.", "€", "maps", "Okonomiyaki monja Shiraiwa 浅草1-30-5", "Okonomiyaki"],
+    ["Tamahide · Ningyocho", "<b>Aquí se inventó el oyakodon</b>, en 1891; la casa es de 1760. Desde ¥1.900 por persona. En la línea Hibiya, entre el teatro y Akihabara. 3,7 en Google (1.915 reseñas). De 11:30 a 13:30 y de 17:00 a 20:30. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "玉ひで 人形町", "Oyakodon"],
+    ["Benizuru · Asakusa", "Tortitas altas hechas a la plancha delante de ti. 4,0 en Google (2.681 reseñas). De 9:30 a 16:30, <b>con turno que se coge a primera hora</b> y se agota. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "紅鶴 西浅草2-1-11", "Pancakes"],
     ["Tokiwa Shokudo", "Casa de comidas de la misma familia <b>desde 1922</b>, al lado de la puerta Kaminarimon. Tempura, soba, cerdo rebozado, pescado a la plancha: cada uno pide lo suyo. 4,0 en Google. Horario de hoy confirmado: de 7:00 a 22:00.", "€", "maps", "ときわ食堂 浅草1-3-3", "Comida"],
     ["Mizuguchi", "El comedor de barrio de Asakusa, con tatami y carta larguísima. Lo suyo es el <i>iributa</i>, cerdo salteado. 3,49 en Tabelog y 4,1 en Google. Hoy de 10:00 a 20:00. Es su horario normal; no han publicado el de Año Nuevo.", "€", "maps", "水口食堂 浅草2-4-9", "Comida"],
     ["Tentou", "Tempura sobre arroz <b>desde 1902</b>, barra minúscula que lleva un matrimonio. El cuenco grande, ¥3.300. 4,3 en Google. Solo efectivo. De 10:30 a 16:30. Es su horario normal; no han publicado el de Año Nuevo.", "€€", "maps", "天藤 浅草1-41-1", "Comida"],
     ["Daikokuya", "La tempura famosa de Asakusa, desde 1887. 3,5 en Google y cola larga: con el kabuki a las 14:00 no compensa.", "€€", "maps", "Daikokuya Tempura Asakusa", "Si os hace ilusión"],
-    ["Marugo", "El cerdo rebozado de Akihabara, <b>desde 1975</b>: 3,73 en Tabelog y en su lista de los 100 mejores. ¥4.000–5.500 los dos, solo efectivo. Domingos de 17:00 a 20:00: <b>id a las 17:00</b>, antes de Yodobashi, que a las 19:00 hay cola. Es su horario normal; no han publicado el de Año Nuevo.", "€€", "maps", "丸五 外神田1-8-14", "Cena"],
+    ["Marugo", "El cerdo rebozado de Akihabara, <b>desde 1975</b>: 3,73 en Tabelog y en su lista de los 100 mejores. ¥4.000–5.500 los dos, solo efectivo. Domingos de 17:00 a 20:00: <b>id a las 17:00</b>, antes de Yodobashi, que a las 19:00 hay cola. Es su horario normal; no han publicado el de Año Nuevo.", "€€", "maps", "丸五 外神田1-8-14", "Tonkatsu"],
     ["Niku no Mansei", "La casa de carne de Akihabara: hamburguesa japonesa en plancha y filetes. Abre todos los días del año; última comanda, 21:30. 4,2 en Google.", "€€", "maps", "肉の万世 アキバプレイス店", "Cena"],
     ["Katsuji", "Sukiyaki y shabu-shabu a buen precio, a 8 min de Don Quijote. Lote de shabu-shabu para dos o tres, ¥3.850. 3,4 en Tabelog y 4,7 en Google. Hoy hasta las 23:00. Se puede reservar.", "€€", "maps", "大衆しゃぶしゃぶ勝治 上野御徒町店", "Cena", "https://www.hotpepper.jp/strJ004403810/"]
    ],
@@ -1672,7 +1690,13 @@ const daysData = [
    ["Últimos regalos · MEGA Don Quijote", "A 3 min del cruce de Shibuya, abierto 24 horas.", "Compras", "https://www.google.com/maps/search/?api=1&query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%E6%B8%8B%E8%B0%B7%E6%9C%AC%E5%BA%97", "Maps"]
   ],
   restaurants:[
-    ["⭐ Maisen Aoyama", "Tonkatsu en una antigua casa de baños, a 4 min de Omotesando. 4,4 en Google. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00.", "€€", "maps", "とんかつ まい泉 青山本店", "Comida"],
+    ["Kiraku · Shibuya", "Ramen de barrio <b>desde 1952</b>, con cebolleta frita, en una cuesta detrás del 109. 3,76 en Tabelog y 4,0 en Google (2.635 reseñas). De 11:30 a 20:30. <b>No confirma el horario de Año Nuevo.</b>", "€", "maps", "中華麺店 喜楽 渋谷", "Ramen"],
+    ["Ippuku ART · Shibuya", "Udon de Kagawa, hecho a mano; el famoso es el de carbonara. Al sur de la estación. 4,6 en Google (2.432 reseñas). De 11:00 a 22:00. <b>No confirma el horario de Año Nuevo.</b>", "€€", "maps", "香川一福 ART 渋谷3-17-4", "Udon"],
+    ["Yai-yai · Harajuku", "Okonomiyaki en la plancha, junto a Cat Street. 4,4 en Google (1.198 reseñas). De 11:30 a 15:30 y de 16:30 a 23:00.", "€", "maps", "やいやい 原宿 神宮前6-8-7", "Okonomiyaki"],
+    ["Hashidaya · Shibuya", "Su plato famoso es el oyakodon, con una yema más encima. 3,49 en Tabelog y 3,8 en Google. <b>Solo a mediodía</b>, de 11:30 a 14:00: habría que comer aquí en vez de en Maisen. <b>No confirma el horario de Año Nuevo.</b>", "€", "maps", "はし田屋 本店 渋谷3-15-4", "Oyakodon"],
+    ["A Happy Pancake · Omotesando", "<b>Los soufflé pancakes que mejor os pillan de todo el viaje:</b> a 3 min del metro de Omotesando y cerca de Maisen. 4,3 en Google (3.672 reseñas). De 10:00 a 19:00. Tardan unos 20 min en hacerlos.", "€€", "maps", "幸せのパンケーキ 表参道店", "Pancakes"],
+    ["FLIPPER'S · Shibuya", "La otra famosa, a 3 min de PARCO. 4,0 en Google (2.779 reseñas). De 9:00 a 19:00. Mucha cola.", "€€", "maps", "FLIPPER'S 渋谷店 神南1-15-5", "Pancakes"],
+    ["Maisen Aoyama", "Tonkatsu en una antigua casa de baños, a 4 min de Omotesando. 4,4 en Google. ¥3.500–6.000 los dos. Hoy de 11:00 a 21:00.", "€€", "maps", "とんかつ まい泉 青山本店", "Tonkatsu"],
     ["Harajuku Gyozarou", "Solo gyozas, a la plancha o cocidas, baratas y con cola que corre. 4,0 en Google (4.563 reseñas). De 11:30 a 21:30.", "€", "maps", "原宿餃子樓", "Comida"],
     ["Toriyasu", "Brochetas de pollo al carbón <b>desde 1967</b>, al fondo de la calle Sakae-dori. Estudiantes de Waseda y vecinos de siempre. ¥4.000–6.000 los dos. Se puede reservar: +81 3-3368-6459. <b>Mi recomendación para la última noche</b>: reabre hoy, de 17:00 a 23:00, y se vuelve a casa andando.", "€€", "maps", "鳥やす 本店 高田馬場3-5-7", "Cena"],
     ["Morimoto", "Brochetas de pollo y anguila en Shibuya <b>desde 1948</b>. 3,6 en Tabelog. Más caro: ¥8.000–10.000 los dos. Solo efectivo, sin reserva. Lunes de 16:00 a 22:00. Es su horario normal; no han publicado el de Año Nuevo.", "€€€", "maps", "森本 渋谷 道玄坂2-7-4", "Cena"],
@@ -1710,10 +1734,12 @@ const daysData = [
   ],
   activities:[["<b>*</b> Entrenamiento de sumo", "Si ayer no hubo: Arashio-beya, de 7:30 a 9:00, a ~30 min de casa. Dejad las maletas hechas la noche antes: hay que estar de vuelta para el check-out, antes de las 11:00.", "Gratis", "https://arashio.net/tour_e.html", "Ver calendario"],["Últimas compras","Nada que obligue a cruzar Tokio varias veces.","Suave"]],
   restaurants:[
-    ["Tonkyu", "Cerdo rebozado <b>desde 1971</b>, sótano del edificio FI, a 1 min de la estación. 4,1 en Google. Cierra del 31 al 3, así que hoy abre: 10:45–21:40.", "€", "maps", "とん久 高田馬場", "Comida"],
-    ["Tonkatsu Hinata", "El mejor puntuado del barrio: 3,71 en Tabelog y en su lista de los 100 mejores. Barra con cola antes de abrir. ¥2.000–4.000 los dos. Martes de 11:00 a 14:30.", "€€", "maps", "とんかつひなた 高田馬場", "Comida"],
-    ["Watanabe", "Ramen con caldo de cerdo y pescado, camino de Waseda. 4,0 en Google (1.407 reseñas). De 11:00 a 20:00.", "€", "maps", "渡なべ 高田馬場2-1-4", "Comida"],
-    ["Tsurutontan · Haneda", "Udon en cuencos gigantes, 4ª planta de la Terminal 3. 4,1 en Google. De 6:00 a 23:00. Si vamos justos, se come aquí.", "€€", "maps", "つるとんたん 羽田空港 第3ターミナル", "En el aeropuerto"]
+    ["Kageyamarou · Takadanobaba", "Ramen de caldo de pollo, suave, camino de Waseda. 4,3 en Google (1.371 reseñas). De 11:00 a 22:30.", "€€", "maps", "鶏白湯麺 蔭山樓 高田馬場1-4-18", "Ramen"],
+    ["Daichi no Udon · Takadanobaba", "Udon al estilo de Fukuoka, con una tempura de raíz que tapa el cuenco. A 5 min de la estación. 4,3 en Google (1.494 reseñas). De 11:00 a 14:45.", "€", "maps", "大地のうどん 高田馬場", "Udon"],
+    ["Tonkyu", "Cerdo rebozado <b>desde 1971</b>, sótano del edificio FI, a 1 min de la estación. 4,1 en Google. Cierra del 31 al 3, así que hoy abre: 10:45–21:40.", "€", "maps", "とん久 高田馬場", "Tonkatsu"],
+    ["Tonkatsu Hinata", "El mejor puntuado del barrio: 3,71 en Tabelog y en su lista de los 100 mejores. Barra con cola antes de abrir. ¥2.000–4.000 los dos. Martes de 11:00 a 14:30.", "€€", "maps", "とんかつひなた 高田馬場", "Tonkatsu"],
+    ["Watanabe", "Ramen con caldo de cerdo y pescado, camino de Waseda. 4,0 en Google (1.407 reseñas). De 11:00 a 20:00.", "€", "maps", "渡なべ 高田馬場2-1-4", "Ramen"],
+    ["Tsurutontan · Haneda", "Udon en cuencos gigantes, 4ª planta de la Terminal 3. 4,1 en Google. De 6:00 a 23:00. Si vamos justos, se come aquí.", "€€", "maps", "つるとんたん 羽田空港 第3ターミナル", "Udon"]
    ],
   transport:[["Airbnb","Haneda","JR Yamanote hasta Hamamatsucho y monorraíl hasta la Terminal 3. ~50 min, ~¥660 por persona."],["HND","PVG","Shanghai Airlines FM896 · 17:10"]],
   reservations:[["✈️","Vuelo FM896","HND 17:10 → PVG 19:15 · localizador PJ1HKT · 2 asientos seleccionados"],["🏠","Airbnb Tokio · check-out","Antes de las 11:00. La llave, otra vez en la caja. No se pueden dejar maletas."]]
@@ -2614,7 +2640,7 @@ function renderDay() {
 
   $("#activities").innerHTML = d.activities.length ? d.activities.map(a => `<div class="activity"><div class="rowtop"><div><b>${a[0]}</b><div class="meta">${yen(a[1])}</div>${a[3] ? `<div class="actions">${ext(a[3], `↗ ${a[4] || "Ver / reservar"}`)}</div>` : ""}</div><span class="badge green">${a[2]}</span></div></div>`).join("") : `<div class="empty">Sin actividades añadidas.</div>`;
 
-  const GRUPOS = ["Desayuno", "Comida", "Cena", "Noche"];
+  const GRUPOS = ["Desayuno", "Ramen", "Udon", "Tonkatsu", "Okonomiyaki", "Oyakodon", "Pancakes", "Comida", "Cena", "Noche"]; /*PLATOS_115*/
   const restaurantHtml = r => `<div class="restaurant"><div class="rowtop"><div><b>${r[0]}</b><div class="meta">${r[2]}</div></div>${GRUPOS.includes(r[5]) ? "" : `<span class="badge amber">${r[5] || "Comida / cena"}</span>`}</div><div class="desc">${yen(r[1])}</div><div class="actions">${ext(mapsLink(r[4]), "Google Maps")}${r[6] ? ext(r[6], "Reservar", "btn") : ""}</div></div>`;
   const rest = $("#restaurants");
   const grupoDe = r => GRUPOS.includes(r[5]) ? r[5] : "Más opciones";

@@ -619,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v112 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v113 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1525,7 +1525,7 @@ const daysData = [
    timeline:[
     ["05:40", "Salir del Airbnb", "JR Yamanote de Takadanobaba a Shinjuku, 4 min. Llevad <b>¥6.000 en cada ICOCA</b>: ida y vuelta son ¥5.160."],
     ["06:14", "Shinjuku → Takao → Kawaguchiko", "<b>Sin reserva y con la ICOCA</b>, ¥2.580 por persona. Los buses están llenos.<br>1. <b>6:14</b>, línea Chuo (la naranja), tren <i>Special Rapid</i> que pone «Takao». Llega a las 7:01.<br>2. <b>7:24</b>, en Takao, el tren que pone <b>«Kawaguchiko»</b>. Va directo y llega a las <b>9:15</b>. Subid en los <b>3 vagones de delante</b>: los de atrás se quedan en Otsuki.<br><b>Si perdéis el de las 6:14:</b> el de las 6:26 llega a Takao a las 7:21, muy justo; con el de las 6:35 se coge en Takao el de las 7:39 hasta Otsuki y allí otro a las 8:50."],
-    ["09:20", "🚲 Recoger las bicis · Fuji Kanko Travel", "En el edificio de enfrente de la estación, a 1 min. <b>Eléctrica: ¥3.000 al día cada una</b>, con tarjeta. Sin reserva: por orden de llegada, así que directos al bajar del tren. Abre de 9:00 a 17:00. Guardan mochilas por ¥300.<br>Si está cerrado o no quedan: <b>Fuji-no-kura</b>, a 2 min, abre a las 8:00 (¥4.000 al día).<br>⚠️ <b>Si no hay bicis en ninguno o hay hielo en la carretera, cambiad a la pestaña «Fuji en bus».</b>"],
+    ["09:20", "🚲 Recoger las bicis", "<b>Si habéis reservado en Chillspot,</b> está a 5 min de la estación. <b>Si no, Fuji Kanko Travel:</b> en el edificio de enfrente de la estación, a 1 min. <b>Eléctrica: ¥3.000 al día cada una</b>, con tarjeta. Sin reserva: por orden de llegada, así que directos al bajar del tren. Abre de 9:00 a 17:00. Guardan mochilas por ¥300.<br>Si está cerrado o no quedan: <b>Fuji-no-kura</b>, a 2 min, abre a las 8:00 (¥4.000 al día).<br>⚠️ <b>Si no hay bicis en ninguno o hay hielo en la carretera, cambiad a la pestaña «Fuji en bus».</b>"],
     ["09:40", "1. Lawson", "La tienda con el Fuji saliendo por el tejado. Está al lado; foto y seguir, que siempre hay gente."],
     ["09:55", "2. Pagoda Chureito", "~4 km, casi todo cuesta abajo. Las bicis se quedan abajo, y son <b>398 escalones</b> hasta la foto famosa: la pagoda roja con el Fuji detrás. Va de las primeras porque por la mañana es cuando más se ve. Gratis."],
     ["10:50", "3. Calle Honcho", "A 5 min en bici. Carteles antiguos, cables y el Fuji enorme al fondo de la calle. Las fotos, <b>desde la acera</b>."],
@@ -1565,10 +1565,12 @@ const daysData = [
    ],
    reservations:[
     ["", "Trenes al Fuji", "Sin reserva, ida y vuelta con la ICOCA. Hay que llevarla cargada."],
-    ["🚲", "Bicicletas", "Sin reserva: se alquilan al llegar."],
+    ["", "Bicis 1 · Chillspot (con reserva)", "<b>Deja reservar por internet.</b> A 5 min de la estación, de 8:30 a 20:00. Eléctrica, unos ¥2.500 al día. 4,9 en Google (167 reseñas). Se rellena el formulario: 2 de enero, 9:30, 2 «electric-assist», todo el día. La tienda tiene que confirmarlo.", "https://chillspot-kawaguchiko.com/#request", "Reservar"],
+    ["", "Bicis 2 · Fuji-no-kura", "Sin web de reservas. A 2 min de la estación. 4,7 en Google (362 reseñas). En Google solo marca cierre el día 1: el 2, de 8:00 a 17:00. Eléctrica, ¥4.000 al día.", "https://www.google.com/maps/search/?api=1&query=Fuji-no-kura%20Rental%20Bikes%20Kawaguchiko", "Maps"],
+    ["", "Bicis 3 · Fuji Kanko Travel", "No admite reservas. Enfrente de la estación, de 9:00 a 17:00. Eléctrica, ¥3.000 al día. Tel. +81 555-73-1391.", "https://www.fujikanko-travel.jp/rental_cycle/", "Web"],
     ["🏠", "Airbnb Tokio", "Noche 5 de 7"]
    ]
-   /*IDA_TREN_111*//*IDA_TREN_110*//*VUELTA_ICOCA_109*//*FUJIBICI_98*/},
+   /*IDA_TREN_111*//*BICIS_114*//*IDA_TREN_110*//*VUELTA_ICOCA_109*//*FUJIBICI_98*/},
   C:{tab:"🏙️ Tokio",city:"Tokio",title:"Tokio · 2 de enero",subtitle:"Salida del Hakone Ekiden · saludo del Emperador · Zojo-ji y Tokyo Tower · Ebisu · <b>*</b> = se puede saltar",cash:6000,cashNote:"Comida, metro y, si se sube, Tokyo Tower.",fuji:null,
    cond:{place:"Tokio",lat:35.6762,lon:139.6503,sunrise:"06:51",sunset:"16:39"},
    timeline:[

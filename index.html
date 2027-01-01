@@ -619,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v109 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v110 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1413,7 +1413,7 @@ const daysData = [
    ["19:00", "Kabukicho Tower", "Un rascacielos de ocio. En la 2ª planta, una nave de puestos de comida de todo Japón con luces y música, que hoy abre. En la 3ª, recreativos.<br><b>Reto:</b> el que saque antes un peluche del gancho."],
    ["19:50", "Santuario Hanazono", "El santuario de Shinjuku, escondido entre edificios. Hoy abre toda la noche por Año Nuevo y suele haber puestos de comida. Para rezar puede haber cola; para verlo, no."],
    ["20:30", "Golden Gai", "Seis callejones con unos doscientos bares del tamaño de un armario, pegados a Hanazono. Hoy abre solo una parte: entrad en uno que ponga el precio de la entrada en la puerta (¥500–1.000)."],
-   ["21:45", "Vuelta", "JR Yamanote de Shinjuku a Takadanobaba, 2 paradas. <b>Mañana se sale a las 6:40 para el Fuji.</b>"]
+   ["21:45", "Vuelta", "JR Yamanote de Shinjuku a Takadanobaba, 2 paradas. <b>Mañana se sale a las 5:40 para el Fuji.</b> Recargad las ICOCA."]
   ],
   routes:[
    ["Día completo · Shinjuku", "Estación de Shinjuku → Gyukatsu Motomura → Suehirotei → Isetan → Tocho → Omoide Yokocho → Godzilla → Kabukicho Tower → Hanazono → Golden Gai. <strong>~5,5 KM ANDANDO</strong> en toda la tarde.", "https://www.google.com/maps/dir/?api=1&origin=%E6%96%B0%E5%AE%BF%E9%A7%85%20%E6%9D%B1%E5%8F%A3&destination=%E6%96%B0%E5%AE%BF%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E8%A1%97&travelmode=walking&waypoints=%E7%89%9B%E3%81%8B%E3%81%A4%E3%82%82%E3%81%A8%E6%9D%91%20%E6%96%B0%E5%AE%BF%E5%8D%97%E5%8F%A3%E5%BA%97%7C%E6%96%B0%E5%AE%BF%E6%9C%AB%E5%BB%A3%E4%BA%AD%7C%E4%BC%8A%E5%8B%A2%E4%B8%B9%E6%96%B0%E5%AE%BF%E5%BA%97%7C%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%BA%81%E7%AC%AC%E4%B8%80%E6%9C%AC%E5%BA%81%E8%88%8E%7C%E6%80%9D%E3%81%84%E5%87%BA%E6%A8%AA%E4%B8%81%7C%E3%82%B4%E3%82%B8%E3%83%A9%E3%83%98%E3%83%83%E3%83%89%20%E6%96%B0%E5%AE%BF%7C%E6%9D%B1%E6%80%A5%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E3%82%BF%E3%83%AF%E3%83%BC%7C%E8%8A%B1%E5%9C%92%E7%A5%9E%E7%A4%BE"]
@@ -1523,9 +1523,9 @@ const daysData = [
    fuji:{"date": "2027-01-02"},
    cond:{"place": "Kawaguchiko", "lat": 35.4983, "lon": 138.7686, "sunrise": "06:53", "sunset": "16:43"},
    timeline:[
-    ["06:40", "Salir del Airbnb", "JR Yamanote de Takadanobaba a Shinjuku, 4 min. La terminal de buses (Busta Shinjuku) está encima de la salida sur, 4ª planta."],
-    ["07:15", "🚌 Busta Shinjuku → Kawaguchiko", "~1 h 45 min, <b>¥2.200 por persona, asiento reservado</b> (highway-buses.jp o FUJIYAMA CONNECT). El vuestro sale de Busta a las 7:15 y llega a las 9:00; hay otros a las 7:05 y a las 7:25. Mejor no más tarde, que luego empieza el atasco de Año Nuevo. Si no hay plaza: tren JR Chuo + Fujikyu, sin reserva y con la ICOCA, ~2 h 30."],
-    ["09:00", "🚲 Recoger las bicis · Fuji Kanko Travel", "En el edificio de enfrente de la estación, a 1 min. <b>Eléctrica: ¥3.000 al día cada una</b>, con tarjeta. Sin reserva: por orden de llegada, así que directos al bajar del bus. Abre de 9:00 a 17:00. Guardan mochilas por ¥300.<br>Si está cerrado o no quedan: <b>Fuji-no-kura</b>, a 2 min, abre a las 8:00 (¥4.000 al día).<br>⚠️ <b>Si no hay bicis en ninguno o hay hielo en la carretera, cambiad a la pestaña «Fuji en bus».</b>"],
+    ["05:40", "Salir del Airbnb", "JR Yamanote de Takadanobaba a Shinjuku, 4 min. Llevad <b>¥6.000 en cada ICOCA</b>: ida y vuelta son ¥5.160."],
+    ["06:14", "Shinjuku → Takao → Kawaguchiko", "<b>Sin reserva y con la ICOCA</b>, ¥2.580 por persona. Los buses están llenos.<br>1. <b>6:14</b>, línea Chuo (la naranja), tren <i>Special Rapid</i> que pone «Takao». Llega a las 7:01.<br>2. <b>7:24</b>, en Takao, el tren que pone <b>«Kawaguchiko»</b>. Va directo y llega a las <b>9:15</b>. Subid en los <b>3 vagones de delante</b>: los de atrás se quedan en Otsuki.<br><b>Si perdéis el de las 6:14:</b> el de las 6:26 llega a Takao a las 7:21, muy justo; con el de las 6:35 se coge en Takao el de las 7:39 hasta Otsuki y allí otro a las 8:50."],
+    ["09:20", "🚲 Recoger las bicis · Fuji Kanko Travel", "En el edificio de enfrente de la estación, a 1 min. <b>Eléctrica: ¥3.000 al día cada una</b>, con tarjeta. Sin reserva: por orden de llegada, así que directos al bajar del tren. Abre de 9:00 a 17:00. Guardan mochilas por ¥300.<br>Si está cerrado o no quedan: <b>Fuji-no-kura</b>, a 2 min, abre a las 8:00 (¥4.000 al día).<br>⚠️ <b>Si no hay bicis en ninguno o hay hielo en la carretera, cambiad a la pestaña «Fuji en bus».</b>"],
     ["09:15", "1. Lawson", "La tienda con el Fuji saliendo por el tejado. Está al lado; foto y seguir, que siempre hay gente."],
     ["09:45", "2. Pagoda Chureito", "~4 km, casi todo cuesta abajo. Las bicis se quedan abajo, y son <b>398 escalones</b> hasta la foto famosa: la pagoda roja con el Fuji detrás. Va de las primeras porque por la mañana es cuando más se ve. Gratis."],
     ["10:50", "3. Calle Honcho", "A 5 min en bici. Carteles antiguos, cables y el Fuji enorme al fondo de la calle. Las fotos, <b>desde la acera</b>."],
@@ -1559,16 +1559,16 @@ const daysData = [
    ],
    transport:[
     ["Takadanobaba", "Shinjuku", "JR Yamanote, 4 min."],
-    ["Busta Shinjuku", "Kawaguchiko", "Bus 07:15 → 09:00 · ¥2.200 · reservado.", "https://www.highway-buses.jp/", "Reservar"],
+    ["Shinjuku", "Kawaguchiko", "Tren de las 6:14 a Takao y allí el directo de las 7:24. Llega a las 9:15. Con la ICOCA, ¥2.580 por persona."],
     ["Kawaguchiko", "Los 8 miradores", "Bici eléctrica, ~27 km."],
     ["Kawaguchiko", "Shinjuku", "Tren de las 16:28 con cambio en Otsuki, ~2 h 30. Con la ICOCA, ¥2.580 por persona."]
    ],
    reservations:[
-    ["🚌", "Bus Shinjuku → Kawaguchiko", "<b>Sin comprar.</b> ¥2.200/persona, asiento reservado.", "https://www.highway-buses.jp/", "Reservar"],
+    ["", "Trenes al Fuji", "Sin reserva, ida y vuelta con la ICOCA. Hay que llevarla cargada."],
     ["🚲", "Bicicletas", "Sin reserva: se alquilan al llegar."],
     ["🏠", "Airbnb Tokio", "Noche 5 de 7"]
    ]
-   /*VUELTA_ICOCA_109*//*FUJIBICI_98*/},
+   /*IDA_TREN_110*//*VUELTA_ICOCA_109*//*FUJIBICI_98*/},
   C:{tab:"🏙️ Tokio",city:"Tokio",title:"Tokio · 2 de enero",subtitle:"Salida del Hakone Ekiden · saludo del Emperador · Zojo-ji y Tokyo Tower · Ebisu · <b>*</b> = se puede saltar",cash:6000,cashNote:"Comida, metro y, si se sube, Tokyo Tower.",fuji:null,
    cond:{place:"Tokio",lat:35.6762,lon:139.6503,sunrise:"06:51",sunset:"16:39"},
    timeline:[

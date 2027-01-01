@@ -619,7 +619,7 @@ select{max-width:100%}
   <!-- ================= VISTA: JUEGOS ================= -->
   <div class="view" data-view="games" hidden><div id="gamesView"></div></div>
 
-  <footer>Viaje a Japón · Vio y Álvaro · v108 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
+  <footer>Viaje a Japón · Vio y Álvaro · v109 · <button class="linkbtn" data-action="open-settings">Ajustes</button></footer>
 </div>
 
 <!-- Diálogo: gasto -->
@@ -1537,8 +1537,8 @@ const daysData = [
     ["13:35", "7. Parque Oishi", "El mirador más conocido del lago. Descanso con café en el Shizen Seikatsukan. Ojo al llegar: hay un túnel y un tramo estrecho."],
     ["14:20", "<b>*</b> 8. Tenku no Torii", "La puerta roja en lo alto del monte con el Fuji enmarcado. Las bicis se dejan en el santuario Kawaguchi Asama y se sube andando 20–30 min <b>con mucha cuesta</b>. Abre de 9:00 a 16:00, ¥200 por persona, y hay cola para la foto. Con nieve o hielo, saltadlo."],
     ["15:50", "Devolver las bicis", "~4 km hasta la estación. <b>Como muy tarde a las 17:00.</b>"],
-    ["16:15", "🚆 Kawaguchiko → Shinjuku", "<b>Mejor en tren que en bus</b>: el día 2 por la tarde la autopista hacia Tokio se atasca con la vuelta de vacaciones. Fujikyu + JR por Otsuki con la ICOCA (~2 h 30, sin reserva) o el especial Fuji Excursion (¥4.200 por persona, con asiento reservado: 16:48 → 18:48 o 17:41 → 19:48)."],
-    ["18:50", "Shinjuku", "Cena por Shinjuku y a casa."]
+    ["16:28", "Kawaguchiko → Otsuki → Shinjuku", "<b>En trenes normales, con la ICOCA</b> y sin reservar nada: <b>¥2.580 por persona</b>, así que llevad al menos ¥3.000 en cada tarjeta. Sale a las <b>16:28</b> y llega a Otsuki hacia las 17:20. Allí, cambio a la línea Chuo: el de las <b>17:30 que pone «Tokyo»</b> sale de Otsuki vacío y va directo a Shinjuku. Si se escapa, hay otro tren de Kawaguchiko a las 17:20.<br>Ojo: el de las 16:48 es el Fuji Excursion y no vale solo con la ICOCA."],
+    ["19:00", "Shinjuku", "Cena por Shinjuku y a casa."]
    ],
    routes:[
     ["Los 8 miradores en bici", "Estación → Lawson → pagoda Chureito → calle Honcho → puente Ohashi → Ubuyagasaki → parque Nagasaki → parque Oishi → santuario Kawaguchi Asama (subida al Tenku no Torii) → estación. <strong>~27 KM · ~2 H 15 PEDALEANDO</strong>. El enlace sale en modo andando porque Maps no suele dar rutas en bici aquí: el camino vale, el tiempo no.", "https://www.google.com/maps/dir/?api=1&origin=%E5%AF%8C%E5%A3%AB%E8%A6%B3%E5%85%89%E3%83%88%E3%83%A9%E3%83%99%E3%83%AB%20%E6%B2%B3%E5%8F%A3%E6%B9%96&destination=%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85&travelmode=walking&waypoints=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3%20%E6%B2%B3%E5%8F%A3%E6%B9%96%E9%A7%85%E5%89%8D%E5%BA%97%7C%E6%96%B0%E5%80%89%E5%B1%B1%E6%B5%85%E9%96%93%E5%85%AC%E5%9C%92%7C%E6%9C%AC%E7%94%BA%E9%80%9A%E3%82%8A%20%E5%AF%8C%E5%A3%AB%E5%90%89%E7%94%B0%7C%E6%B2%B3%E5%8F%A3%E6%B9%96%E5%A4%A7%E6%A9%8B%7C%E7%94%A3%E5%B1%8B%E3%83%B6%E5%B4%8E%7C%E9%95%B7%E5%B4%8E%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%7C%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%7C%E6%B2%B3%E5%8F%A3%E6%B5%85%E9%96%93%E7%A5%9E%E7%A4%BE"]
@@ -1561,14 +1561,14 @@ const daysData = [
     ["Takadanobaba", "Shinjuku", "JR Yamanote, 4 min."],
     ["Busta Shinjuku", "Kawaguchiko", "Bus 07:15 → 09:00 · ¥2.200 · reservado.", "https://www.highway-buses.jp/", "Reservar"],
     ["Kawaguchiko", "Los 8 miradores", "Bici eléctrica, ~27 km."],
-    ["Kawaguchiko", "Shinjuku", "Tren por Otsuki con ICOCA (~2 h 30) o Fuji Excursion reservado."]
+    ["Kawaguchiko", "Shinjuku", "Tren de las 16:28 con cambio en Otsuki, ~2 h 30. Con la ICOCA, ¥2.580 por persona."]
    ],
    reservations:[
     ["🚌", "Bus Shinjuku → Kawaguchiko", "<b>Sin comprar.</b> ¥2.200/persona, asiento reservado.", "https://www.highway-buses.jp/", "Reservar"],
     ["🚲", "Bicicletas", "Sin reserva: se alquilan al llegar."],
     ["🏠", "Airbnb Tokio", "Noche 5 de 7"]
    ]
-   /*FUJIBICI_98*/},
+   /*VUELTA_ICOCA_109*//*FUJIBICI_98*/},
   C:{tab:"🏙️ Tokio",city:"Tokio",title:"Tokio · 2 de enero",subtitle:"Salida del Hakone Ekiden · saludo del Emperador · Zojo-ji y Tokyo Tower · Ebisu · <b>*</b> = se puede saltar",cash:6000,cashNote:"Comida, metro y, si se sube, Tokyo Tower.",fuji:null,
    cond:{place:"Tokio",lat:35.6762,lon:139.6503,sunrise:"06:51",sunset:"16:39"},
    timeline:[
